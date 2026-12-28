@@ -1,4 +1,4 @@
-===================
+﻿===================
 Xcp
 ===================
 
@@ -83,30 +83,26 @@ Xcp
      - ASAM_XCP_Part5-Example-Communication-Sequences.pdf
      - V1-1-0         
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ==================================================================
 
 
-术语 Terms
-------------------------------------------------------------
-None
-
-
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - A2L
      - File Extension for an ASAM 2MC Language File
-     - 上位机和ECU之间的通讯文件
+     - 上位机和ECU之间的通讯文件(Communication file between the host PC and the ECU)
 
    * - ASAM
      - Association for Standardisation of Automation and Measuring Systems
@@ -114,7 +110,7 @@ None
 
    * - MCS
      - measurement and calibration system 
-     - 测量&标定系统，如CanApe/INCA等标定上位机     
+     - 测量&标定系统，如CanApe/INCA等标定上位机(Measurement & calibration system, such as the CanApe/INCA calibration tools)
 
    * - DAQ
      - Data AcQuisition, Data AcQuisition Packet 
@@ -126,11 +122,11 @@ None
 
    * - CTO
      - Packet for transferring generic control commands 
-     - XCP通信数据包，用于传输命令以及响应 
+     - XCP通信数据包，用于传输命令以及响应(XCP communication packet used to transmit commands and responses)
 
    * - DTO
      - Packet for transferring synchronous data 
-     - XCP通信数据包，用于传输DAQ以及STIM数据 
+     - XCP通信数据包，用于传输DAQ以及STIM数据(XCP communication packet used to transmit DAQ and STIM data)
      
 简介 Introduction
 ================================================
@@ -166,6 +162,8 @@ The interactive relationship between Xcp and other modules in AUTOSAR architect
    Xcp模块架构图(Xcp module architecture figure)
 
 如图 :ref:`Xcp_fig_Architecture` 所示，Xcp模块处于AUTOSAR架构中的服务层。
+
+As shown in the figure :ref:`Xcp_fig_Architecture`, the Xcp module is located in the Service Layer of the AUTOSAR architecture.
 
 功能描述 Functional Description
 ========================================================================
@@ -1107,8 +1105,8 @@ The value range of CTO and DTO is as follows:
 
    Xcp传输层配置 (Xcp transfer layer configuration)
 
-- 1: 选择总线类型
-- 2: CTO/DTO长度配置
+- 1: 选择总线类型(Select the bus type)
+- 2: CTO/DTO长度配置(CTO/DTO length configuration)
 
 PDU关联 PDU association
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1155,10 +1153,10 @@ PDU that is quoted by XcpRxPdu and XcpTxPdu through XcpRxPduRef must be quote
 
    Xcp & CanIF PDU关联 (Xcp & CanIF PDU association)
 
-- 1: 配置CanIf Rx Pdu；
-- 2: 关联Xcp Rx Pdu；
-- 3: 配置CanIf Tx Pdu；
-- 4: 关联Xcp Tx Pdu
+- 1: 配置CanIf Rx Pdu(Configure the CanIf Rx Pdu);
+- 2: 关联Xcp Rx Pdu(Associate the Xcp Rx Pdu);
+- 3: 配置CanIf Tx Pdu(Configure the CanIf Tx Pdu);
+- 4: 关联Xcp Tx Pdu(Associate the Xcp Tx Pdu)
 
 XcpOnCanFD配置 XcpOnCanFD configuration
 *****************************************************************************************************************************************
@@ -1197,7 +1195,7 @@ The corresponding dispatch interfaces, such as Xcp_MainFunction and Xcp_EventIn
 
    Xcp分区映射 (Xcp partition mapping)
 
-- 1: Xcp Rx Pdu和Xcp Tx Pdu所在分区需一致
+- 1: Xcp Rx Pdu和Xcp Tx Pdu所在分区需一致(The Xcp Rx Pdu and the Xcp Tx Pdu must be in the same partition)
 
 XcpEvent配置 XcpEvent configuration
 ----------------------------------------------------------------------------------------------------------------
@@ -1257,8 +1255,8 @@ As the carrier that is periodically uploaded by DAQ, XcpEventchannel configurat
 
    Xcp Eventchannel配置 (Xcp Eventchannel configuration)
 
-- 1: 配置Max EventChannel；
-- 2: 配置EventChannel的属性
+- 1: 配置Max EventChannel(Configure Max EventChannel);
+- 2: 配置EventChannel的属性(Configure the attributes of the EventChannel)
 	 
 DAQ配置 DAQ configuration
 --------------------------------------------------------------------------------------------------------------------------------------------
@@ -1383,7 +1381,7 @@ As the feature of static DAQ, the number of DAQ, ODT and ODT Entry needs to be 
 
    静态DAQ关联配置 (Associated configuration of static DAQ)
 
-- 1: 静态DAQ下可配
+- 1: 静态DAQ下可配(Configurable in static DAQ)
 
 DAQ Resume
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1454,8 +1452,8 @@ Xcp protocol stack supports limiting of DAQ observation address. When the observ
 
    Xcp观测地址检测 (Detection of Xcp observation address)
 
-- 1: 可配置0~*个观测地址地址集；
-- 2: 检测起始地址+长度
+- 1: 可配置0~*个观测地址地址集(0 to * observation address sets can be configured);
+- 2: 检测起始地址+长度(Detect the start address + length)
 
 Xcp在线标定 Xcp online calibration
 ----------------------------------------------------------------------------------------
@@ -1494,7 +1492,7 @@ Most of MCU is fitted with hardware unit module (such as Infineon Overlay) for p
 
    Xcp页切换配置 (Configuration of Xcp page switching)	 
 
-- 1: 页切换实现方式（软件或者硬件）
+- 1: 页切换实现方式（软件或者硬件）(Page switching implementation method (software or hardware))
 
 通信模式配置 Configuration of communication model
 ------------------------------------------------------------------------------------------------
@@ -1546,9 +1544,9 @@ The relevant configuration items are as follows:
 
    Xcp通信模式配置 (Configuration of Xcp communication model)
 
-- 1: Slave块传输；
-- 2: Master块传输；
-- 3: 交替通信模式
+- 1: Slave块传输(Slave block transfer);
+- 2: Master块传输(Master block transfer);
+- 3: 交替通信模式(Interleaved communication mode)
 
 其他特性 Other characteristics
 ----------------------------------------------------------------------------------------
@@ -1571,8 +1569,8 @@ When memory alignment is enabled, the transfer address will be subject to memory
 
    Xcp拷贝加速和内存对齐配置 (Configuration of Xcp copy acceleration and memory alignment)
 
-- 1: 加速拷贝使能；
-- 2: 字节对齐使能
+- 1: 加速拷贝使能(Enable accelerated copy);
+- 2: 字节对齐使能(Enable byte alignment)
 
 大小端自检 Big/small end self-check
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1588,4 +1586,4 @@ The memory assembly of Xcp may be affected by the big/small end. When the config
 
    Xcp大小端自检配置 (Configuration of Xcp Big/small-end Self-check)
 
-- 1: 大小端自检
+- 1: 大小端自检(Big/small endian self-check)

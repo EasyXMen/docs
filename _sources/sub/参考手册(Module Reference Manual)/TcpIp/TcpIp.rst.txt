@@ -1,4 +1,4 @@
-====================
+﻿====================
 TcpIp
 ====================
 
@@ -63,67 +63,68 @@ TcpIp
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
 .. 术语 Terms
 .. -------------------------------------------------
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
    * - ARP
      - Address Resolution Protocol
-     - 地址解析协议
+     - 地址解析协议(Address Resolution Protocol)
    * - DHCP
      - Dynamic Host Configuration Protocol
-     - 动态主机配置协议
+     - 动态主机配置协议(Dynamic Host Configuration Protocol)
    * - ICMP
      - Internet Control Message Protocol
-     - 以太网控制消息协议
+     - 以太网控制消息协议(Ethernet Control Message Protocol)
    * - IP
      - Internet Protocol
-     - 以太网协议
+     - 以太网协议(Ethernet Protocol)
    * - MTU
      - Maximum Transmission Unit
-     - 最大传输单元
+     - 最大传输单元(Maximum Transmission Unit)
    * - TCP
      - Transmission Control Protocol
-     - 传输控制协议
+     - 传输控制协议(Transmission Control Protocol)
    * - UDP
      - User Datagram Protocol
-     - 用户数据报协议
+     - 用户数据报协议(User Datagram Protocol)
    * - TCP/IP
      - A family of communication protocols used in computer networks
-     - TCP/IP协议簇
+     - TCP/IP协议簇(TCP/IP protocol suite)
    * - LwIP
      - A Lightweight TCP/IP stack
-     - 一种轻量级TCP/IP协议栈
+     - 一种轻量级TCP/IP协议栈(A lightweight TCP/IP protocol stack)
    * - TLS
      - Transport Layer Security
-     - 传输层安全协议
+     - 传输层安全协议(Transport Layer Security)
    * - MAC
      - Message Authentication Code
-     - 消息认证码，主要用于确保信息在传输或存储过程中的完整性，同时提供对信息来源的身份验证，也称为tag
+     - 消息认证码，主要用于确保信息在传输或存储过程中的完整性，同时提供对信息来源的身份验证，也称为tag(Message Authentication Code, mainly used to ensure the integrity of information during transmission or storage and to authenticate the source of the information; also called tag)
    * - AEAD
      - authenticated encryption with associated data
-     - 种将加密和认证放在一起完成的模式
+     - 种将加密和认证放在一起完成的模式(A mode in which encryption and authentication are performed together)
    * - IKE
      - Internet Key Exchange
-     - 互联网密钥交换协议
+     - 互联网密钥交换协议(Internet Key Exchange Protocol)
    * - IpSec
      - Internet Protocol Security
-     - 互联网安全协议
+     - 互联网安全协议(Internet Protocol Security)
    * - ISAKMP
      - Internet Security Association and Key Management Protocol
-     - 互联网安全关联和密钥管理协议
+     - 互联网安全关联和密钥管理协议(Internet Security Association and Key Management Protocol)
 
 
 简介 Introduction

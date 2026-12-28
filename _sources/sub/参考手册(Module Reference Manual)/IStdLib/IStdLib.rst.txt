@@ -1,4 +1,4 @@
-===================
+﻿===================
 IStdLib
 ===================
 
@@ -38,23 +38,18 @@ None
 ========================================
 
 
-术语(Terms)
-----------------------
-
-None
-
-
 简写(Abbreviation)
 -----------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - IStdLib
      - ISoft Library

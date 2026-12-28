@@ -1,4 +1,4 @@
-Task(Functions)
+﻿Task(Functions)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ORIENTAIS OS提供两种类型的任务:
@@ -77,7 +77,7 @@ The difference between an Extended Task and a Basic Task is that the Extended Ta
    * - **wait**
      - running 
      - waiting 
-     - 过渡到等待状态是由系统服务引起的(例如：WaitEvent)。为了任务能够继续运行，需要为该任务设置一个它所等待的事件。(The transition to the Waiting state is triggered by a system service (e.g., WaitEvent). For the task to resume running, an event that the task is waiting for must be set for it.)
+     - 过渡到等待状态是由系统服务引起的(例如：WaitEvent).为了任务能够继续运行，需要为该任务设置一个它所等待的事件。(The transition to the Waiting state is triggered by a system service (e.g., WaitEvent). For the task to resume running, an event that the task is waiting for must be set for it.)
 
    * - **release**
      - waiting  

@@ -1,4 +1,4 @@
-OS-APP(Functions)
+﻿OS-APP(Functions)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Os能够支持一系列操作系统对象的集合(任务，中断，Alarm，调度表，计数器)。该对象集合称为OS-Application。
@@ -29,7 +29,7 @@ The state of an OS-Application determines the accessibility scope of its operati
 
      Active and accessible (APPLICATION_ACCESSIBLE): Operating system objects can be accessed from other OS-Applications. This is the default state at startup.
 
-   - 当前处于重启阶段(APPLICATION_RESTART)。无法从其他OS-Applications访问操作系统对象。状态有效，直到OS-Application调用AllowAccess。
+   - 当前处于重启阶段(APPLICATION_RESTART).无法从其他OS-Applications访问操作系统对象。状态有效，直到OS-Application调用AllowAccess。
 
      Currently in restart phase (APPLICATION_RESTART): Operating system objects cannot be accessed from other OS-Applications. This state remains valid until the OS-Application calls AllowAccess.
 

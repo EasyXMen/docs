@@ -1,4 +1,4 @@
-====================
+﻿====================
 MemAcc
 ====================
 
@@ -12,11 +12,11 @@ MemAcc
    :widths: 10 10 10 10 20
    :header-rows: 1
 
-   * - 日期
-     - 作者
-     - 版本
-     - 状态
-     - 说明
+   * - 日期(Date)
+     - 作者(Author)
+     - 版本(Version)
+     - 状态(Status)
+     - 说明(Description)
    * - 2025/08/13
      - peng.wu
      - V0.1
@@ -26,8 +26,8 @@ MemAcc
    * - 2025/08/30
      - peng.wu
      - V1.0
-     - 发布
-     - 正式发布
+     - 发布(Release)
+     - 正式发布(Official release)
 
    * - 2025/11/28
      - peng.wu
@@ -63,19 +63,19 @@ MemAcc
      - R23-11
 
 
-术语与简写（Terms and Abbreviations）
+术语与简写(Terms and Abbreviations)
 ========================================================================
 
-术语（Terms）
+术语(Term)
 ----------------------------------------------------------------------------------------------------------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Address Area
      - Contiguous memory area in the logical address space Typically multiple physical memory sectors are combined 
@@ -118,42 +118,43 @@ MemAcc
        the minimum size that needs to be written in one access.
 
 
-简写（Abbreviations）
+简写(Abbreviation)
 --------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 简写 (Abbreviation)
-     - 全称 (Full name)
-     - 解释 (Explanation)
+   * - 简写(Abbreviation)
+     - 全称(Full name)
+     - 解释(Explain)
 
    * - BndM
      - Bulk Non-Volatile Data Manager
-     - 大数据非易失性数据管理器
+     - 大数据非易失性数据管理器(Large Data Non-Volatile Data Manager)
    * - ECC
      - Error Correction Code
-     - 错误纠错码
+     - 错误纠错码(Error Correction Code)
    * - FOTA
      - Firmware Over The Air - remote firmware update using wireless communication
-     - 无线通信进行远程固件更新
+     - 无线通信进行远程固件更新(Remote firmware update via wireless communication)
    * - HSM
      - Hardware Security Module - dedicated security MCU core
-     - 硬件安全模块
+     - 硬件安全模块(Hardware Security Module)
    * - OTA
      - Over The Air - general term for wireless communication betweenOEM backend and vehicle
-     - Over The Air是OEM后端与车辆之间无线通信的总称
+     - Over The Air是OEM后端与车辆之间无线通信的总称(Over The Air is the general term for wireless communication between the OEM backend and the vehicle)
    * - RWW
      - Read While Write - capability of a memory device to perform a read operation in one 
        memory bank while at the same time a write/erase operation takes place in another bank
-     - 写时读-存储设备在一个存储库中执行读操作而同时在另一个存储库中进行写/擦除操作的能力
+     - 写时读-存储设备在一个存储库中执行读操作而同时在另一个存储库中进行写/擦除操作的能力(Read-while-write: the ability of a memory device to perform read operations in one bank while performing write/erase operations in another bank)
    * - EEPROM
      - Electrically Erasable and Programmable ROM (Read Only Memory)
-     - 电可擦可编程只读存储器(只读型存储器)
+     - 电可擦可编程只读存储器(只读型存储器)(Electrically Erasable Programmable Read-Only Memory (read-only memory))
    * - SOTA
      - Software Over The Air - remote software update using wireless communication
-     - 无线通信的远程软件更新
+     - 无线通信的远程软件更新(Remote software update using wireless communication)
 
 
 简介（Introduction）

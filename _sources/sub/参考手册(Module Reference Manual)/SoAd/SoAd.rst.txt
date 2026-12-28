@@ -1,4 +1,4 @@
-===================
+﻿===================
 SoAd
 ===================
 .. 标题标识符“===”的长度必须要大于其内容的长度，否则会报错，其他标题亦是如此
@@ -63,132 +63,133 @@ SoAd
 ====================================================================
 
 
-术语(Terms)
+术语(Term)
 --------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - AUTOSAR Connetor
      - SoAd(Socket Adaptor)充当不同PDU(协议数据单元)源/供应者与TCP/IP协议栈之间以及TCP/IP协议栈与不同PDU接收者/消费者之间的(解)复用器。术语AUTOSAR连接器指的是PDU的源/供应者或接收者/消费者。(SoAd (Socket Adaptor) serves as a (solution) multiplexer between different PDU (Protocol Data Unit) sources/providers and the TCP/IP protocol stack, as well as between the TCP/IP protocol stack and different PDU receivers/consumers.)  The term AUTOSAR connector refers to the source/supplier or receiver/consumer of PDU.)
 
    * - TCP socket connection
-     - TCP传输协议的套接字连接
+     - TCP传输协议的套接字连接(Socket connection of the TCP transport protocol)
 
    * - UDP socket connection(UDP socket connection)
-     - UDP传输协议的套接字连接
+     - UDP传输协议的套接字连接(Socket connection of the UDP transport protocol)
 
    * - IF-PDU(IF-PDU is the PDU sent/received via SoAd's IF-API)
-     - IF-PDU是通过SoAd的IF-API发送/接收的PDU
+     - IF-PDU是通过SoAd的IF-API发送/接收的PDU(IF-PDU is the PDU sent/received through the IF-API of SoAd)
 
    * - TP-PDU(TP-PDU is the PDU sent/received via SoAd's TP-API)
-     - TP-PDU是通过SoAd的TP-API发送/接收的PDU
+     - TP-PDU是通过SoAd的TP-API发送/接收的PDU(TP-PDU is the PDU sent/received through the TP-API of SoAd)
 
-简写(Abbreviations)
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - ARP
      - Address Resolution Protocol
-     - 地址解析协议
+     - 地址解析协议(Address Resolution Protocol)
 
    * - DEM
      - Diagnostic Event Manager
-     - 诊断事件管理器
+     - 诊断事件管理器(Diagnostic Event Manager)
 
    * - DET
      - Default Error Tracer
-     - 默认错误跟踪
+     - 默认错误跟踪(Default Error Tracking)
 
    * - DHCPv4
      - Dynamic Host Configuration Protocol
-     - 动态主机配置协议
+     - 动态主机配置协议(Dynamic Host Configuration Protocol)
 
    * - DHCPv6
      - Dynamic Host Configuration Protocol for Internet Protocol Version 6
-     - IPv6版的动态主机配置协议
+     - IPv6版的动态主机配置协议(Dynamic Host Configuration Protocol for IPv6)
 
    * - DoIP
      - Diagnostics over IP
-     - IP的诊断
+     - IP的诊断(Diagnostics over IP)
 
    * - HTTP
      - HyperText Transfer Protocol
-     - 超文本传输协议
+     - 超文本传输协议(Hypertext Transfer Protocol)
 
    * - IANA
      - Internet Assigned Numbers Authority
-     - 互联网分配号码机构
+     - 互联网分配号码机构(Internet Assigned Numbers Authority)
 
    * - ICMPv4
      - Internet Control Message Protocol
-     - Internet v4控制消息协议
+     - Internet v4控制消息协议(Internet Control Message Protocol v4)
 
    * - ICMPv6
      - Internet Control Message Protocol for Internet Protocol Version 6
-     - Internet v6控制消息协议
+     - Internet v6控制消息协议(Internet Control Message Protocol v6)
 
    * - IETF
      - Internet Engineering Task Force
-     - 互联网工程任务组
+     - 互联网工程任务组(Internet Engineering Task Force)
 
    * - IP
      - Internet Protocol
-     - 互联网协议
+     - 互联网协议(Internet Protocol)
 
    * - IPv4
      - Internet Protocol version 4
-     - 互联网协议版本4
+     - 互联网协议版本4(Internet Protocol Version 4)
 
    * - IPv6
      - Internet Protocol version 6
-     - 互联网协议版本6
+     - 互联网协议版本6(Internet Protocol Version 6)
 
    * - NDP
      - Neighbor Discovery Protocol
-     - IPv6邻居发现协议
+     - IPv6邻居发现协议(IPv6 Neighbor Discovery Protocol)
 
    * - Sd
      - Service Discovery
-     - 服务发现
+     - 服务发现(Service Discovery)
 
    * - TCP
      - Transmission Control Protocol
-     - 传输控制协议
+     - 传输控制协议(Transmission Control Protocol)
 
    * - TCP/IP
      - A family of communication protocols used in computer networks
-     - 计算机网络中使用的通信协议家族
+     - 计算机网络中使用的通信协议家族(A family of communication protocols used in computer networks)
 
    * - TLS
      - Transport Layer Security
-     - 安全传输层协议
+     - 安全传输层协议(Transport Layer Security)
 
    * - TP
      - Transport Protocol
-     - 传输协议
+     - 传输协议(Transport Protocol)
 
    * - UDP
      - User Datagram Protocol
-     - 用户数据报协议
+     - 用户数据报协议(User Datagram Protocol)
 
    * - UdpNm
      - AUTOSAR UDP Network Management
-     - AUTOSAR UDP网络管理
+     - AUTOSAR UDP网络管理(AUTOSAR UDP Network Management)
 
 简介(Introduction)
 ===================================================

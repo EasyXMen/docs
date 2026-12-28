@@ -1,4 +1,4 @@
-========================
+﻿========================
 Sd
 ========================
 
@@ -66,65 +66,67 @@ Sd
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
-==================================
+术语与简写(Terms and Abbreviations)
+===================================
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 缩写词(Abbreviation)
-     - 英文全称(Full English name)
-     - 中文解释(Chinese explanation)
+   * - 简写(Abbreviation)
+     - 全称(Full name)
+     - 解释(Explain)
 
    * - BswM
      - Basis software manager
-     - 基础软件管理模块
+     - 基础软件管理模块(Basic Software Manager)
      
    * - ECU
      - Electronic Control Unit
-     - 电子控制单元
+     - 电子控制单元(Electronic Control Unit)
      
    * - DEM
      - Diagnostic Event Manager
-     - 诊断事件管理器
+     - 诊断事件管理器(Diagnostic Event Manager)
      
    * - DET
      - Default Error Tracer
-     - 默认错误追踪器
+     - 默认错误追踪器(Default Error Tracer)
      
    * - SD
      - Service Discovery
-     - 服务发现
+     - 服务发现(Service Discovery)
      
    * - Sd
      - Service Discovery Module in AUTOSARAUTOSAR
-     - 架构中的服务发现模块
+     - 架构中的服务发现模块(Service Discovery module in the architecture)
      
    * - SoAd
      - Socket Adaptor
-     - 套接字适配器
+     - 套接字适配器(Socket Adaptor)
      
    * - SOME/IP
      - Scalable service-Oriented MiddlwarE over IP
-     - 基于IP的可扩展服务导向中间件
+     - 基于IP的可扩展服务导向中间件(Scalable service-Oriented MiddlewarE over IP)
      
    * - SOME/IP-SD
      - SOME/IP Service Discovery
-     - SOME/IP 服务发现
+     - SOME/IP 服务发现(SOME/IP Service Discovery)
 
-术语 Terms
+术语(Term)
 ---------------------------------------------------
 
 .. list-table::
    :widths: 25 75
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 描述(Description)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Service
      - 提供接口的功能实体。(The functional entity that provides interfaces.)
@@ -154,10 +156,10 @@ Sd
      - 使用服务。(Services used.)
 
    * - Server
-     - 提供服务器服务的电子控制单元(ECU)。(Electronic control unit (ECU) for providing server service.)
+     - 提供服务器服务的电子控制单元(ECU).(Electronic control unit (ECU) for providing server service.)
 
    * - Client
-     - 提供客户端服务的电子控制单元(ECU)。(Electronic control unit (ECU) for providing client service.)
+     - 提供客户端服务的电子控制单元(ECU).(Electronic control unit (ECU) for providing client service.)
 
    * - Endpoint Option
      - 端点选项用于发布单播地址和端口号的组合。(For publishing the combinations of unicast addresses and port numbers.)
@@ -166,7 +168,7 @@ Sd
      - 多播选项用于发布多播地址和端口号的组合。(For publishing the combinations of multicast addresses and port numbers.)
 
    * - Unicast event
-     - 由托管 SdServerService 的 ECU 发送到单播端点的事件。该单播端点由特定的 SdClientService 提供，该 SdClientService 已在引用的 Endpoint Option 中订阅了此 SdServerService(参见已使用事件组的单播端点)。(The event sent by the ECU hosting SdServerService to the unicast endpoint.) This unicast endpoint is provided by the specific SdClientService, which has been subscribed in the referenced Endpoint Option (see unicast endpoints of the used event groups for details).
+     - 由托管 SdServerService 的 ECU 发送到单播端点的事件。该单播端点由特定的 SdClientService 提供，该 SdClientService 已在引用的 Endpoint Option 中订阅了此 SdServerService(参见已使用事件组的单播端点).(The event sent by the ECU hosting SdServerService to the unicast endpoint.) This unicast endpoint is provided by the specific SdClientService, which has been subscribed in the referenced Endpoint Option (see unicast endpoints of the used event groups for details).
 
    * - Multicast event
      - 由托管 SdServerService 的 ECU 发送到多播端点的事件。多播端点可以由 SdServerService(参见事件处理器多播端点)和 SdClientService(参见已使用事件组多播端点)提供。(The event sent by the ECU hosting SdServerService to the multicast endpoint.) The multicast endpoints can be provided by SdServerService (see Event Processor Multicast Endpoint for details) and SdClientService (see Used Event Group Multicast Endpoint for details).

@@ -1,4 +1,4 @@
-===================
+﻿===================
 Ea
 ===================
 
@@ -80,19 +80,19 @@ Ea
      - R23-11 
 
 
-术语与简写（Terms and Abbreviations）
+术语与简写(Terms and Abbreviations)
 ========================================================================
 
-术语（Terms）
+术语(Term)
 ----------------------------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - (Logical) block
      - 模块用户可见的最小可写/可擦除单元。由一个或多个虚拟页(virtual pages)构成。(The minimum writable/erasable unit visible to the module user. It is composed of one or more virtual pages.)
@@ -107,41 +107,42 @@ Ea
      - 设备特定格式的地址信息(取决于底层EEPROM驱动程序和设备)用于访问逻辑块。(Address information in a device-specific format (depending on the underlying EEPROM driver and device) used to access logical blocks.)
 
    * - Dataset
-     - 非易失性内存管理器(NVRAM manager)中的概念：用户可寻址的、由相同大小块组成的数组。例如，对于应用软件(如车门模块)完全相同的ECU，该数组可用于为CAN驱动程序提供不同的配置设置(如CAN标识符、过滤器设置等)。(A concept in the NVRAM (Non-Volatile RAM) Manager: an array of blocks of the same size that can be addressed by the user. For example, for ECUs with identical application software (such as door modules), this array can be used to provide different configuration settings (such as CAN identifiers, filter settings, etc.) for the CAN driver.)
+     - 非易失性内存管理器(NVRAM manager)中的概念：用户可寻址的、由相同大小块组成的数组。例如，对于应用软件(如车门模块)完全相同的ECU，该数组可用于为CAN驱动程序提供不同的配置设置(如CAN标识符、过滤器设置等).(A concept in the NVRAM (Non-Volatile RAM) Manager: an array of blocks of the same size that can be addressed by the user. For example, for ECUs with identical application software (such as door modules), this array can be used to provide different configuration settings (such as CAN identifiers, filter settings, etc.) for the CAN driver.)
 
    * - Redundant copy
      - 非易失性内存管理器(NVRAM manager)中的概念：将相同信息存储两次，以提高数据存储的可靠性。(A concept in the NVRAM (Non-Volatile RAM) Manager: storing the same information twice to improve the reliability of data storage.)
 
-简写（Abbreviations）
+简写(Abbreviation)
 --------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - EA
      - EEPROM Abstraction
-     - EEPROM抽象.
+     - EEPROM抽象(EEPROM Abstraction).
 
    * - EEPROM
      - Electrically Erasable and Programmable ROM (Read Only Memory).
-     - 电可擦可编程只读存储器(只读型存储器)
+     - 电可擦可编程只读存储器(只读型存储器)(Electrically Erasable Programmable Read-Only Memory (read-only memory))
 
    * - MemIf
      - Memory Abstraction Interface
-     - 内存抽象接口.
+     - 内存抽象接口(Memory Abstraction Interface).
 
    * - NvM
      - NVRAM Manager
-     - 非易失RAM管理.
+     - 非易失RAM管理(Non-Volatile RAM Manager).
 
    * - MemAcc
      - Module name of ECU State Manager
-     - AUTOSAR基本软件模块存储器访问.
+     - AUTOSAR基本软件模块存储器访问(AUTOSAR BSW Memory Access).
 
 
 简介（Introduction）
@@ -541,6 +542,8 @@ EaEepDriverName
 
 如图 :ref:`EaEepDriverName` 所示，可以关联底层Eep/MemAcc模块，并设置底层Eep/MemAcc模块对应的接口。
 对底层驱动的使用，需要设置对应的驱动名称，如使用Eep，则设置为Eep的驱动名称，若使用MemAcc，则设置为MemAcc
+
+The underlying Eep/MemAcc module can be associated and the corresponding interface of the underlying Eep/MemAcc module can be set, as shown in the figure :ref:`EaEepDriverName`. To use the underlying driver, the corresponding driver name must be set: if Eep is used, set the driver name of Eep; if MemAcc is used, set that of MemAcc.
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/Ea/EaEepDriverName.png
    :alt: Ea模块接口关系图 (EaEepDriverName Configuration Diagram)

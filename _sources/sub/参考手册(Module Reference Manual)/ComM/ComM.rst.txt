@@ -1,4 +1,4 @@
-===================
+﻿===================
 ComM
 ===================
 
@@ -54,17 +54,17 @@ ComM
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - DCM Active Diagnostic Indication
      - DCM指示一个激活的会话。DCM因诊断目的需要通道处于COMM_FULL_COMMUNICATION(DCM indicates an active session. The DCM requires the channel to be in COMM_FULL_COMMUNICATION for diagnostic purposes)
@@ -110,77 +110,78 @@ ComM
    * - Managing channel
      - Managing 通道可以通过 ECU 参数 ComMManageReference 引用 1..n 个其他通道。(A Managing channel can reference 1..n other channels through the ECU parameter ComMManageReference)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - API
      - Application Programming Interface
-     - 应用程序接口
+     - 应用程序接口(Application Programming Interface)
 
    * - BswM
      - Basic Software Manager
-     - 基础软件管理模块
+     - 基础软件管理模块(Basic Software Manager)
 
    * - BusSM
      - Bus State Manger
-     - 与总线相关的状态管理模块
+     - 与总线相关的状态管理模块(Bus-specific State Management Module)
 
    * - CanSM
      - Can State Manger
-     - Can 总线状态管理模块
+     - Can 总线状态管理模块(CAN Bus State Manager)
 
    * - DET
      - Default Error Tracer
-     - 默认错误检测模块
+     - 默认错误检测模块(Default Error Detection Module)
 
    * - NM
      - Network Management
-     - 网络管理
+     - 网络管理(Network Management)
 
    * - PDU
      - Protocol Data Unit
-     - 协议数据单元
+     - 协议数据单元(Protocol Data Unit)
 
    * - PN
      - Partial Network
-     - 部分网络
+     - 部分网络(Partial Network)
 
    * - PNC
      - Partial Network Cluster
-     - 部分网络集群
+     - 部分网络集群(Partial Network Cluster)
 
    * - ERA
      - External Request Array
-     - 外部请求集合
+     - 外部请求集合(External Request Array)
 
    * - EIRA
      - External and Internal Request Array
-     - 外部和内部请求集合
+     - 外部和内部请求集合(External and Internal Request Array)
 
    * - ComM
      - Communication Manager
-     - 通讯管理模块
+     - 通讯管理模块(Communication Manager)
 
    * - DCM
      - Diagnostic Communication Manager
-     - 诊断通讯管理模块
+     - 诊断通讯管理模块(Diagnostic Communication Manager)
 
    * - BusNm
      - Bus Network Management
-     - 与总线相关的网络管理模块
+     - 与总线相关的网络管理模块(Bus-specific Network Management Module)
 
    * - NvM
      - Non-Volatile Manager
-     - 非易失性管理器
+     - 非易失性管理器(Non-Volatile Manager)
 
 .. 缩写词英文全称中文解释
 
@@ -208,7 +209,7 @@ The purpose of the ComM module is to:
 
      Simplify the use of the bus communication stack for users, including simplified network management processing.
 
-   - 协调一个ECU上多个独立软件组件的总线通信栈的可用性(允许发送和接收信号)。
+   - 协调一个ECU上多个独立软件组件的总线通信栈的可用性(允许发送和接收信号).
 
      Coordinate the availability of the bus communication stack (allowing signal transmission and receipt) for multiple independent software components on an ECU.
 

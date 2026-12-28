@@ -1,4 +1,4 @@
-===================
+﻿===================
 Det
 ===================
 
@@ -60,17 +60,17 @@ Det
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ----------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - DevelopError
      - 开发过程中常见的错误类型包括语法错误、空指针异常、类型错误、除以零错误、内存溢出错误、文件未找到错误、无效参数错误、超时错误、并发修改异常和导入错误等‌‌。这些错误通常由编程语言的使用不当、代码逻辑错误或环境配置问题引起。(Common error types during development include syntax errors, null pointer exceptions, type errors, division by zero errors, memory overflow errors, file not found errors, invalid parameter errors, timeout errors, concurrent modification exceptions, and import errors)
@@ -87,41 +87,42 @@ Det
    * - Callout
      - 开发过程中向Det报告运行时错误或瞬时故障后,向其他BSW或SWC-RTE模块通知处理措施的回调函数(A callback function that notifies other BSW or SWC-RTE modules of handling measures after reporting runtime errors or transient faults to Det during development)
 
-简写(Abbreviations)
+简写(Abbreviation)
 --------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - DET
      - Default Error Tracer
-     - 默认错误跟踪
+     - 默认错误跟踪(Default Error Tracking)
 
    * - DLT
      - Diagnostic Log And Trace
-     - 诊断日志与跟踪
+     - 诊断日志与跟踪(Diagnostic Log and Trace)
 
    * - BSW
      - Basic Software Module
-     - 基础软件模块
+     - 基础软件模块(Basic Software Module)
 
    * - EcuM
      - ECU State Management
-     - ECU状态管理
+     - ECU状态管理(ECU State Management)
 
    * - SWC
      - Software Component
-     - 软件组件
+     - 软件组件(Software Component)
 
    * - RTE
      - Run-Time Environment
-     - 运行时环境
+     - 运行时环境(Run-Time Environment)
 
 简介(Introduction)
 ==========================

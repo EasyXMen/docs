@@ -1,671 +1,805 @@
-============
+===================
 XCP
-============
+===================
+
+1 术语与简写 (Terms and Abbreviations)
+============================================================================
+
+1.1 术语 (Terms)
+--------------------------------
+
+.. list-table::
+    :header-rows: 1
 
-目标
-====
+    * - 术语(Term)
+      - 解释(Explanation)
+    * - 测量变量(Measurement Variable)
+      - Measurement Variable，应用层中用于观测的变量，XCP通过DAQ列表异步上传(Measurement Variable: a variable in the application layer used for observation, uploaded asynchronously by XCP through the DAQ list)
+    * - 标定变量(Calibration Variable)
+      - Calibration Variable，应用层中可被标定的参数，XCP通过内存地址读写(Calibration Variable: a parameter in the application layer that can be calibrated, read and written by XCP through memory addresses)
+    * - DAQ列表(DAQ List)
+      - Data Acquisition List，测量变量异步上传的数据采集列表(Data Acquisition List: a data acquisition list for asynchronous upload of measurement variables)
+    * - STIM列表(STIM List)
+      - Stimulation List，激励数据异步下发的数据激励列表(Stimulation List: a data stimulation list for asynchronous download of stimulation data)
+    * - 萃取文件(Extraction File)
+      - EcuExtract，SWC工具导出的应用层组件描述文件(EcuExtract: an application layer component description file exported by the SWC tool)
 
-本集成手册用于指导客户进行XCP集成，文档主要包括的内容为：协议栈集成指导、基于普通应用的集成示例讲解、项目集成特殊说明。
+1.2 简写 (Abbreviations)
+------------------------------------------------
 
-由于各项目的需求不同，集成示例不会针对于特定的商业项目做详细讲解。
+.. list-table::
+    :header-rows: 1
 
-缩写词和术语
-============
+    * - 简写(Abbreviation)
+      - 全称(Full name)
+      - 解释(Explanation)
+    * - BSW
+      - Basic Software
+      - 基础软件层(Basic software layer)
+    * - SWC
+      - Software Component
+      - 应用层软件组件(Application layer software components)
+    * - XCP
+      - Universal Measurement and Calibration Protocol
+      - 通用测量与标定协议(Universal Measurement and Calibration Protocol)
+    * - A2L
+      - ASAM 2MC ECU Description
+      - ECU测量标定描述文件(ECU measurement and calibration description file)
+    * - DAQ
+      - Data Acquisition
+      - 数据采集，异步上传测量变量(Data acquisition, asynchronously uploading measurement variables)
+    * - STIM
+      - Stimulation
+      - 数据激励，异步下发激励数据(Data stimulation, asynchronously downloading stimulation data)
+    * - MTA
+      - Memory Transfer Address
+      - 内存传输地址(Memory transfer address)
+    * - ODT
+      - Object Descriptor Table
+      - 对象描述表，DAQ列表的组成单元(Object Descriptor Table, a constituent unit of a DAQ list)
+    * - CANIF
+      - CAN Interface module
+      - CAN接口模块(CAN interface module)
+    * - ETHIF
+      - Ethernet Interface module
+      - 以太网接口模块(Ethernet interface module)
 
-.. table:: 表 缩写词和术语
+2 简介 (Introduction)
+==========================================
 
-   +-----------------+------------------------------------------------------+
-   | **缩写词/术语** | **描述**                                             |
-   +-----------------+------------------------------------------------------+
-   | CanIf           | Can Interface Can通信的接口模块                      |
-   +-----------------+------------------------------------------------------+
-   | XCP             | Universal Calibration Protocol 标定协议栈模块        |
-   +-----------------+------------------------------------------------------+
+2.1 文档简介 (Document Introduction)
+------------------------------------------------------------------------
 
-参考文档
-========
+本集成手册用于指导客户进行 XCP 标定协议栈集成，涵盖SWC配置、BSW配置、测试代码集成、状态机排查及常见问题调试。由于各项目的需求不同，集成示例不会针对特定的商业项目做详细讲解。
 
-[1] 参考手册_XCP.pdf
+This integration manual is used to guide customers in integrating the XCP calibration protocol stack, covering SWC configuration, BSW configuration, test code integration, state machine troubleshooting, and debugging of common problems. Since the requirements of different projects vary, the integration examples do not provide detailed explanations for specific commercial projects.
 
-[2] 集成手册_CAN通信.pdf
 
-协议栈集成
-==========
+2.2 协议栈模块介绍 (Protocol Stack Module Introduction)
+--------------------------------------------------------------------------------------------------------------
 
-项目交付的内容为：XCP标定协议栈源码和ORIENTAIS
-Studio配置工具。协议栈细分为协议栈的各模块及其对应的配置工具模块。
+介绍协议栈各模块的功能。
 
-XCP标定协议栈各配置模块的功能介绍。
+This section introduces the functions of each protocol stack module.
 
-使用协议栈源码和配置工具，进行协议栈的集成的步骤，参见表
-XCP标定协议栈集成的步骤。
 
-.. table:: 表 XCP标定协议栈各配置模块介绍
+.. list-table::
+    :header-rows: 1
 
-   +------------+-----------------------------------------------------------------------------------------------------+
-   | **模块名** | **功能**                                                                                            |
-   +------------+-----------------------------------------------------------------------------------------------------+
-   | Can        | CAN驱动配置。                                                                                       |
-   +------------+-----------------------------------------------------------------------------------------------------+
-   | CanIf      | CanIf模块主要处理上层模块与底层驱动的之间PDU的传递，为上层模块提供统一的接口来管理不同的CAN硬件模块 |
-   +------------+-----------------------------------------------------------------------------------------------------+
-   | EcuC       | 用于辅助配置工具完成配置的模块。主要提供Pdu的定义，其它模块通过关联EcuC中Pdu，相互关联起来。        |
-   +------------+-----------------------------------------------------------------------------------------------------+
-   | Xcp        | Xcp模块是标定协议栈                                                                                 |
-   +------------+-----------------------------------------------------------------------------------------------------+
+    * - 模块名(Module name)
+      - 功能(Features)
+    * - Xcp
+      - XCP 协议核心层，实现命令处理、标定页管理、DAQ/STIM列表管理、Seed&Key校验及BUILD_CHECKSUM等。(The XCP protocol core layer, implementing command processing, calibration page management, DAQ/STIM list management, Seed & Key verification, BUILD_CHECKSUM, and so on.)
 
-.. table:: 表 XCP标定协议栈集成的步骤
+2.3 集成介绍 (Introduction to Integration)
+--------------------------------------------------------------------------------------
 
-   +----------+----------------------------------------+------------------------------------------------------+
-   | **步骤** | **操作**                               | **说明**                                             |
-   +----------+----------------------------------------+------------------------------------------------------+
-   | 1        | ORIENTAIS                              | 若配置工具已经搭建，则仅需进行协议栈模块的加载操作。 |
-   |          | Stuido配置工具工程搭建和协议栈模块加载 |                                                      |
-   +----------+----------------------------------------+------------------------------------------------------+
-   | 2        | 模块配置及配置文件生成                 | NA                                                   |
-   +----------+----------------------------------------+------------------------------------------------------+
-   | 3        | 代码集成                               | 现有工程、协议栈源代码和配置生成文件的集成。         |
-   +----------+----------------------------------------+------------------------------------------------------+
-   | 4        | 验证测试                               | NA                                                   |
-   +----------+----------------------------------------+------------------------------------------------------+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc000.png
+    :align: center
 
-.. note::
-   **协议栈集成之前，用户须确保已经有基础工程，且本协议栈相关的其他协议栈能正常工作。**
+集成XCP协议栈有 3 个关键步骤：
 
-新建ORIENTAIS Studio配置工程及模块加载
---------------------------------------
+There are 3 key steps to integrate the XCP protocol stack:
 
-#. 安装ORIENTAIS Studio软件后，双击软件图标打开软件。
 
-   |image1|
+1.在 SWC 工具中导入应用组件、连接端口、导出萃取文件；
 
-   图 新建工程-1
+1.Import application components, connect ports, and export the extraction file in the SWC tool;
 
-#. 菜单栏File🡪New🡪Project，新建工程。
+2.在 BSW 工具中导入萃取文件、配置协议栈模块、同步 RTE 与 OS，生成配置代码、A2L 文件；
 
-   |image2|
+2.Import the extraction file in the BSW tool, configure the protocol stack modules, synchronize RTE and OS, and generate the configuration code and A2L file;
 
-   图 新建工程-2
+3.编译 BSW 基础软件、SWC 应用软件、配置代码生成可执行文件。
 
-#. 在弹出的新建窗口中选择Autosar下的 [BSW Project]，选择Next。
+3.Compile the BSW basic software, SWC application software, and the configuration code to generate an executable file.
 
-   |image3|
 
-   图 新建工程-3
+3 协议栈配置及代码生成 (Protocol Stack Configuration and Code Generation)
+==================================================================================================================================================
 
-#. 在弹出的窗口中输入工程名，选择Finish。
+3.1 集成方式说明 (Description of Integration Methods)
+----------------------------------------------------------------------------------------------------------
 
-   |image4|
+XCP 协议栈的集成由 SWC 工具与 BSW 工具配合完成：SWC 工具用于定义应用层测量/标定变量并导出萃取文件；BSW 工具用于导入萃取文件、配置协议栈模块、同步 RTE 与 OS，最终生成 RTE 代码及 A2L 文件。具体流程参见 4.2 ～ 4.4 章节。
 
-   图 新建工程-4
+The integration of the XCP protocol stack is completed jointly by the SWC tool and the BSW tool: the SWC tool is used to define application-layer measurement/calibration variables and export the extraction file; the BSW tool is used to import the extraction file, configure the protocol stack modules, synchronize RTE and OS, and finally generate the RTE code and A2L file. For the specific flow, refer to sections 4.2 to 4.4.
 
-#. 在弹出的窗口中选择Yes。
 
-   |image5|
+3.2 协议栈SWC配置 (Protocol Stack SWC Configuration)
+--------------------------------------------------------------------------------------------------------
 
-   图 新建工程-5
+3.2.1 应用组件导入 (Application Component Import)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. 选择[Bsw_Builder]，右键单击，选择New ECU Configuration。
+在 ORIENTAIS SWC Builder 主界面上方，左键单击 Import arxml 按钮，导入应用组件.arxml。
 
-   |image6|
+In the upper part of the main interface of ORIENTAIS SWC Builder, left-click the Import arxml button to import the application component .arxml.
 
-   图 新建工程-6
 
-#. 在弹出的窗口中输入ECU名，然后选择Next。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc001.png
+    :align: center
 
-   |image7|
+3.2.2 连接端口 (Connect Ports)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   此处以TC397为例，
+在 Composition 组件中实例化 SWC 原型，并连接标定端口；也可点击 Auto Connect 按钮自动连接。
 
-   用户根据项目芯片进行选择。
+Instantiate the SWC prototype in the Composition component and connect the calibration ports; alternatively, you can click the Auto Connect button to connect automatically.
 
-   图 新建工程-7
 
-#. 在弹出的窗口中勾选需添加的模块，点击Finish。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc002.png
+    :align: center
 
-   |image8|
+3.2.3 萃取文件导出 (Extraction File Export)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   图 新建工程-8
+将组件拖至 EcuInstance 栏后，右键点击 ECU，并选择 Create EcuExtract 选项。
 
-#. 新建工程如下所示，上一步添加的模块已经被加入到工程中。
+After dragging the component to the EcuInstance column, right-click the ECU and select the Create EcuExtract option.
 
-   |image9|
 
-   图 新建工程-9
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc003.png
+    :align: center
 
-模块配置及生产代码
-------------------
+3.3 协议栈BSW配置 (Protocol Stack BSW Configuration)
+--------------------------------------------------------------------------------------------------------
 
-模块配置
-~~~~~~~~
+3.3.1 RTE配置 (RTE Configuration)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-模块的具体配置，取决于具体的项目需求。该协议栈各模块配置项的详细介绍，参见\ **错误!未找到引用源。**\ 。
+3.3.1.1 萃取文件导入 (Extraction File Import)
+******************************************************************************************
 
-.. table:: 表 协议栈各模块配置参考文档
+右键 ECU，点击 Import EcuExtract File。
 
-   +----------+----------------------------------------+-------------------+
-   | **模块** | **参考文档**                           | **说明**          |
-   +----------+----------------------------------------+-------------------+
-   | Can      | MCAL对应的Can配置手册                  |                   |
-   +----------+----------------------------------------+-------------------+
-   | CanIf    | 参考手册_Can通信.pdf                   |                   |
-   +----------+----------------------------------------+-------------------+
-   | EcuC     | 参考手册_Can通信.pdf                   |                   |
-   +----------+----------------------------------------+-------------------+
-   | XCP      | 参考手册_XCP.pdf                       |                   |
-   +----------+----------------------------------------+-------------------+
+Right-click the ECU and click Import EcuExtract File.
 
-配置代码生成
-~~~~~~~~~~~~
 
-#. 在ORIENTAIS Stuido主界面左方，选择对应的协议栈，单击右键弹出Validate
-   All和Generate All菜单。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc004.png
+    :align: center
 
-   |image10|
+右键点击 RTE 模块，选择 Open With Rte Editor，将 Unmapped Runnable 拖拽至对应的 Runnable 中。
 
-   图 配置代码的生成-1
+Right-click the RTE module, select Open With Rte Editor, and drag the Unmapped Runnable to the corresponding Runnable.
 
-#. 选择Validate
-   All对本协议栈各配置选项进行校验，没有错误提示信息即校验通过。若有错误信息，请按照错误提示修改。
 
-#. 选择Generate
-   All，生成配置文件。右下角的Console窗口输出生成的配置文件信息。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc005.png
+    :align: center
 
-   |image11|
+3.3.1.2 RTE-OS同步 (RTE-OS Synchronization)
+**************************************************************************************
 
-   图 配置代码的生成-2
+在 ORIENTAIS Studio 主界面左方，选择 MCU 芯片，单击右键弹出菜单，选择 Configure 选项中的 Synchronized Rte/IRte-Os 选项。
 
-#. 将ORIENTAIS Studio切换到Resource模式，即可查看生成的配置文件。
+In the left part of the main interface of ORIENTAIS Studio, select the MCU chip, right-click to open the context menu, and select the Synchronized Rte/IRte-Os option under Configure.
 
-   |image12|
 
-   图 配置代码的生成-3
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc006.png
+    :align: center
 
-功能集成
---------
+选择 OS 模块，在 OsTask 中根据实际需求修改堆栈大小和任务优先级。
 
-代码集成
-~~~~~~~~
+Select the OS module and modify the stack size and task priority in OsTask according to actual requirements.
 
-协议栈代码包括两部分：项目提供的协议栈源码和ORIENTAIS
-Studio配置生成代码。
 
-用户须将协议栈源码和章节（配置代码生成）生成的源代码添加到集成开发工具的对应文件夹。协议栈集成的文件结构，见章节（源代码集成）。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc007.png
+    :align: center
 
-.. note::
-   **协议栈集成之前，用户须确保已经有基础工程，且本协议栈相关的其他协议栈能正常工作。**
+3.3.1.3 A2L文件生成配置 (A2L File Generation Configuration)
+**********************************************************************************************************************
 
-集成注意事项
-~~~~~~~~~~~~
+RTE 配置项目 RteGeneration-RteMeasurementSupport 需要勾选，RteCalibrationSupport 选择 INITIALIZED_RAM 选项以生成携带测量变量和标定变量的 A2L 文件。
 
-对于集成过程中，协议栈特殊要求和用户经常出现的问题，归类总结形成 表
-协议栈集成约束清单。用户需逐一排查表中的约束项，以避免集成问题出现。
+The RTE configuration item RteGeneration-RteMeasurementSupport needs to be checked, and RteCalibrationSupport should be set to the INITIALIZED_RAM option, so as to generate an A2L file containing measurement variables and calibration variables.
 
-.. table:: 表 XCP标定协议栈集成约束清单
-
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **编号** | **类别**      | **约束限制**                                                                                                                      |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **1**    | 堆栈          | 用户需确保为任务堆栈和中断堆栈分配足够的堆栈空间。尤其是需要使用RAM来实现页切换功能                                               |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **2**    | 头文件        | - 添加协议栈代码之后，用户需更新集成开发工具中的头文件路径。                                                                      |
-   |          |               |                                                                                                                                   |
-   |          |               | - 调用协议栈API的源文件，需要包含协议栈的头文件。                                                                                 |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **3**    | 初始化        | Xcp_Init，这个初始化没有实际上的顺序，只需要保证在周期函数调用前被调用即可。                                                      |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **4**    | 周期函数      | Xcp_MainFunction需要保证是在10ms或者更短周期任务内被调用，Xcp_EventIndication这个API需要被所配置的DAQ的时间周期的周期性任务调用。 |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **5**    | 系统文件(.ld) | 需要在系统文件内，将标定协议栈所使用的RAM和FLASH独立出来，并且将FLASH的地址重载到RAM。                                            |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-   | **6**    | A2L文件       | 合成CANape能使用的A2L文件                                                                                                         |
-   +----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------+
-
-集成示例
-========
-
-本章节通过XCP标定协议栈为例，向用户展示XCP标定协议栈的集成过程。用户可以据此熟悉XCP标定协议栈配置工具的配置过程，以及如何应用配置工具生成的配置文件。
-
-为让用户更清晰的了解工具的使用，所用的配置均逐一手动完成。关于Can驱动的配置，请参考Can配置手册。CanIf配置的具体操作请参照《参考手册_XCP.pdf》。
-
-.. note::
-   **本示例不代表用户的实际配置情况，用户需要根据自己的实际需求，决定各个参数的配置。**
-
-集成目标
---------
-
-客户能通过第三方标定工具（CANape或INCA）对汽车电子电控单元进行参数标定，为其提供数据标定、数据上传及相关通信服务的软件模块。同时，还可以为用户提供基于XCP协议的Flash刷写功能。软件模块运行在汽车电子电控单元系统中，实现标定工具与电控单元的主-从通讯，执行标定工具发出的各项命令，完成基于CAN通信协议的数据上传和数据标定。
-
-XCP模块必须实现参数在线标定、数据同步上传、数据同步（STIM）下载三大功能组；支持DAQ列表动态配置、数据时间戳传输、数据块传输模式、Bypassing、Seed&Key解锁和Resume等功能。同时支持Flash刷写命令组。根据AUTOSAR标准及开发目的XCP协议栈需要实现的命令如下表所示。其中命令名后有*的是可选命令。标定协议栈主要包含三个部分\ **：**
-
-.. table:: 表 XCP标定协议栈命令实现清单
-
-   +--------------------+-----------------------------------------+-------------+
-   | 命令组             | 命令名                                  | 是否实现    |
-   +--------------------+-----------------------------------------+-------------+
-   | 标准命令组         | CONNECT                                 | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | DISCONNECT                              | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_STATUS                              | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SYNCH                                   | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_COMM_MODE_INFO\*                    | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_ID\*                                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SET_REQUEST\*                           | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_SEED\*                              | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | UNLOCK\*                                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SET_MTA\*                               | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | UPLOAD\*                                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SHORT_UPLOAD\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | BUILD_CHECKSUM\*                        | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | TRANSPORT_LAYER_CMD\*                   | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_SLAVE_ID\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_ID\*                            | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SET_DAQ_ID\*                            | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | USER_CMD\*                              | 否          |
-   +--------------------+-----------------------------------------+-------------+
-   | 标定命令组         | DOWNLOAD                                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | DOWNLOAD_NEXT\*                         | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | DOWNLOAD_MAX\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SHORT_DOWNLOAD\*                        | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | MODIFY_BITS\*                           | 是          |
-   +--------------------+-----------------------------------------+-------------+
-   | 页切换命令组       | SET_CAL_PAGE\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_CAL_PAGE\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_PAG_PROCESSOR_INFO\*                | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_SEGMENT_INFO\*                      | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_PAGE_INFO\*                         | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SET_SEGMENT_MODE\*                      | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_SEGMENT_MODE\*                      | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | COPY_CAL_PAGE\*                         | 否          |
-   +--------------------+-----------------------------------------+-------------+
-   | DAQ/STIM基本命令组 | SET_DAQ_PTR                             | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | WRITE_DAQ                               | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | SET_DAQ_LIST_MODE                       | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | START_STOP_DAQ_LIST                     | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | START_STOP_SYNCH                        | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | WRITE_DAQ_MULTIPLE\*                    | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | READ_DAQ\*                              | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_CLOCK\*                         | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_PROCESSOR_INFO\*                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_RESOLUTION_INFO\*               | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_LIST_MODE\*                     | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_EVENT_INFO\*                    | 是          |
-   +--------------------+-----------------------------------------+-------------+
-   | 静态DAQ配置命令组  | CLEAR_DAQ_LIST                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_DAQ_LIST_INFO\*                     | 是          |
-   +--------------------+-----------------------------------------+-------------+
-   | 动态DAQ配置命令组  | FREE_DAQ                                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | ALLOC_DAQ                               | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | ALLOC_ODT                               | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | ALLOC_ODT_ENTRY                         | 是          |
-   +--------------------+-----------------------------------------+-------------+
-   | Flash刷写命令组    | PROGRAM_START                           | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_CLEAR                           | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM                                 | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_RESET                           | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_PGM_PROCESSOR_INFO\*                | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | GET_SECTOR_INFO\*                       | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_PREPARE\*                       | 否          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_FORMAT\*                        | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_NEXT\*                          | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_MAX\*                           | 是          |
-   |                    +-----------------------------------------+-------------+
-   |                    | PROGRAM_VERIFY\*                        | 否          |
-   +--------------------+-----------------------------------------+-------------+
 
-备注:PROGRAM这部分的命令适用于基于XCP的Bootloader。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc016.png
+    :align: center
 
-模块的配置
-----------
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc017.png
+    :align: center
 
-新建配置工程及模块加载操作，请参考本文档章节（模块配置及代码生成）。
+3.3.1.4 APP文件生成 (APP File Generation)
+**********************************************************************************
 
-XCP模块配置
-~~~~~~~~~~~
+用户代码可编写在生成的 APP 文件中。
 
-#. 双击XCP模块，打开XCP模块的配置界面。
+User code can be written in the generated APP file.
 
-   |image13|
 
-   图 XcpGeneral配置界面
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc011.png
+    :align: center
 
-#. 在XcpGeneral下，有Bus Interface Select、Optional API、DAQ
-   Format和General Settings四个配置项。
+生成 RTE 模块的文件，同时会生成 A2L 文件。
 
-   如果总线类型为ETH,则XcpSupportType则需要选择XcpOnEthernetEnabl
-   ed，且XcpMaxCto和XcpMaxDto也需要同步适配为ETH报文长度。
+When the files of the RTE module are generated, the A2L file is generated at the same time.
 
-   在DAQ Format和General Settings中，按照图示配置DAQ为动态，保存
-   的buffer为1024。DAQ的overload不需要Indication。XCP的配置生成的
-   a2l文件是供CANape使用。不需要timestamp。
 
-   若需要使用polling模式，则需要打开XcpMeasurementPollingSupport开关，
-   同时需要在XcpSegmentInfo页中配置观测地址。
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc027.png
+    :align: center
 
-   |image14|
+A2L 文件生成在 Config 文件夹的 A2L 文件夹下。
 
-   图 XcpCommand配置界面
+The A2L file is generated in the A2L folder under the Config folder.
 
-#. XcpCommand配置，该配置是根据情况勾选所需要的实现的XCP的命令。一般为了安全起见，PGM的功能都是不需要的。该功能是供XCP的Bootloader使用的。
 
-   |image15|
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc015.png
+    :align: center
 
-   图 XcpConfig配置界面-1
+3.4 配置代码生成 (Configuration Code Generation)
+------------------------------------------------------------------------------------------------
 
-#. XcpComfig中XcpPdus配置：
+3.4.1 代码生成 (Code Generation)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   XcpRxPdu中的XcpRxPduRef选择Xcp_Cmd(配置在EcuC中)
+在 ORIENTAIS Studio 主界面左方，选择对应的 XCP 协议栈，单击右键弹出 Validate All 和 Generate All 菜单。
 
-   XcpTxPdu中的XcpTxPduRef选择Xcp_Rsp(配置在EcuC中)
+In the left part of the main interface of ORIENTAIS Studio, select the corresponding XCP protocol stack, and right-click to open the Validate All and Generate All menus.
 
-#. XcpComfig中XcpDaqList配置：
+左键单击 Validate All 对本协议栈各配置选项进行校验，没有错误提示信息即校验通过。若有错误信息，请按照错误提示修改。
 
-   将XcpDaqList->XcpDtos->XcpDto中的XcpDto2PduMapping选择XcpTxPdu。
+Left-click Validate All to validate the configuration options of this protocol stack. If no error message appears, the validation passes. If there are error messages, modify the configuration according to the error prompts.
 
-   |image16|
 
-   图 XcpConfig配置界面-2
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc012.png
+    :align: center
 
-   |image17|
+左键单击 Generate All 生成配置文件。Console 窗口输出生成的配置文件信息。
 
-   图 XcpSegmentInfo配置界面-1
+Left-click Generate All to generate the configuration files. The Console window outputs the information of the generated configuration files.
 
-   |image18|
 
-   图 XcpSegmentInfo配置界面-2
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc013.png
+    :align: center
 
-#. XcpMeasuremenAddr的地址是当前芯片RAM的所有观测量有效地址。默认是整个RAM如图5-5，在有观测区间或者打开polling模式时，需要根据实际情况填写，如5-6。
+将 ORIENTAIS Studio 切换到 Resource 模式，即可查看生成的配置文件。
 
-   XcpSegmentInfo标签页下有一个顶层的容器[XcpSegmentInfos]，容器 [X
-   cpSegmentInfos]有一个子容器[XcpSegmentInfo]。在子容器[XcpSegm en
-   tInfo]右边的配置项根据客户需要进行填写。
+Switch ORIENTAIS Studio to Resource mode to view the generated configuration files.
 
-   |image19|
 
-   图 XcpSegmentInfo配置界面-3
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc014.png
+    :align: center
 
-   在容器[XcpSegmentInfo]下有子容器[XcpPageInfo],右边的配置项根据客户
-   需求进行填写。右边填写的是，标定变量在FLASH和RAM中的地址以及 大小。
+4 协议栈代码集成注意事项 (Protocol Stack Code Integration Precautions)
+============================================================================================================================================
 
-   |image20|
+针对集成过程中 XCP 协议栈的特殊要求和用户经常出现的问题，归类总结形成XCP协议栈集成约束清单。用户需逐一排查表中的约束项，以避免集成问题出现。
 
-   图 XcpSectorInfo配置界面
+For the special requirements of the XCP protocol stack and the problems frequently encountered by users during integration, classify and summarize them to form an XCP protocol stack integration constraint checklist. Users need to troubleshoot the constraint items in the table one by one to avoid integration problems.
 
-#. XcpSectorInfo标签页下有一个顶层的容器[XcpSectorInfos]，点右边可以新建子容器[XcpSectorInfo]。
 
-   |image21|
+.. list-table::
+    :header-rows: 1
 
-   图 XcpSectorInfo配置界面
+    * - 编号(Number)
+      - 类别(Category)
+      - 约束限制(Constraint limitations)
+    * - 1
+      - 初始化(Initialization)
+      - 以 XCP 为例，XCP 协议栈的初始化顺序为：Can_Init/Eth_Init，CanIf_Init/EthIf_Init，Xcp_Init。(Taking XCP as an example, the initialization sequence of the XCP protocol stack is: Can_Init/Eth_Init, CanIf_Init/EthIf_Init, Xcp_Init.)
+    * - 2
+      - 周期函数(Periodic function)
+      - Xcp_MainFunction 需要被周期性调度。DAQ/STIM列表在 Xcp_MainFunction 或中断中处理。(Xcp_MainFunction needs to be scheduled periodically. DAQ/STIM lists are processed in Xcp_MainFunction or in an interrupt.)
+    * - 3
+      - 栈(Stack)
+      - 根据 XCP 模块所在 OS 任务，需分配足够栈空间。(According to the OS task where the XCP module resides, sufficient stack space needs to be allocated.)
+    * - 4
+      - 头文件(Header file)
+      - 添加 XCP 协议栈代码之后，用户需更新集成开发工具中的头文件路径。调用 XCP 协议栈 API 的源文件，需包含 XCP 协议栈的头文件。(After adding the XCP protocol stack code, users need to update the header file path in the integrated development tool. Source files that call the XCP protocol stack API must include the header file of the XCP protocol stack.)
+    * - 5
+      - A2L
+      - A2L 文件中测量/标定变量的地址需与编译生成的 elf/map 文件一致。标定变量若配置为 INITIALIZED_RAM，A2L 地址指向 RAM；若使用标定页机制，A2L 地址指向 Flash 标定页或 RAM 镜像页，并确保链接脚本正确分配标定段。(The addresses of measurement/calibration variables in the A2L file must be consistent with the compiled elf/map file. If a calibration variable is configured as INITIALIZED_RAM, the A2L address points to RAM; if the calibration page mechanism is used, the A2L address points to the Flash calibration page or the RAM mirror page, and the linker script must correctly allocate the calibration section.)
 
-#. 点击容器[XcpSectorInfo]，右边的配置项根据客户需要进行配置。Sector的界面主要是配置FLASH的擦写的地址信息。由于Flash擦除的时候需要整个sector擦除，因此有可能存在擦除的地址长度跟标定的使用的地址长度不一致的情况。
+5 协议栈调度及测试代码集成 (Protocol Stack Scheduling and Test Code Integration)
+================================================================================================================================================================
 
-源代码集成
-----------
+5.1 测试代码集成 (Test Code Integration)
+--------------------------------------------------------------------------------
 
-项目交付给用户的工程结构如下：
+本节分别介绍IRte工程与Rte工程下测试代码的集成方式：6.1.1 节为 IRte 工程，由用户手动声明测量/标定变量并限定段属性；6.1.2 节为 Rte 工程，由 RTE 生成器自动生成变量与接口，应用层通过 RTE 接口访问。两工程的ComApp_Step函数以同一套测量/标定逻辑（Mea_A自增，超Calib_A阈值后复位为Calib_B）演示XCP标定/观测功能的验证方式。
 
-   |image22|
-
-   图 工程结构目录
-
-- Bsw_Config目录，这个目录用来存放配置工具生成的配置文件，Xcp有关的配置文件放在Bsw_Config文件夹下。
-
-- BSW目录，存放BSW相关模块的源代码.
-
-XCP标定协议栈源代码集成步骤如下：
-
-#. 将章节中MCAL生成的CAN模块配置文件和ORIENTAIS Studio生成
-   的配置文件复制到Config\\Mcal_Config文件夹中；
-
-#. 将MCAL提供的CAN模块源码和项目提供的协议栈源代码文件复制到BS
-   W\\Mcal文件夹中。
-
-协议栈调度集成
---------------
+This section introduces the integration methods of test code in IRte projects and Rte projects respectively: Section 6.1.1 is for the IRte project, where users manually declare measurement/calibration variables and define section attributes; Section 6.1.2 is for the Rte project, where variables and interfaces are automatically generated by the RTE generator and the application layer accesses them through RTE interfaces. The ComApp_Step function in both projects uses the same measurement/calibration logic (Mea_A increments and resets to Calib_B when it exceeds the Calib_A threshold) to demonstrate the verification method of XCP calibration/observation functions.
 
 XCP标定协议栈调度集成步骤如下：
 
-#. 协议栈调度集成，需要逐一排查并实现表 协议栈集成约束清单
-   所罗列的问题，以避免集成出现差错。
+The steps for scheduling and integrating the XCP calibration protocol stack are as follows:
 
-#. 编译链接代码，将生成的elf文件烧写进芯片。
 
-XCP标定协议栈有关的代码，在下方的main.c文件中给出重点标注。
+1.遵循集成约束清单逐一核查并落实相关要求，确保集成过程无差错。
 
-.. note::
-   **本示例中， XCP标定协议栈初始化的代码和启动通信的代码置于main.c文件，并不代表其他项目同样适用于将其置于main.c文件中。**
+1.Follow the integration constraint checklist to verify and implement the relevant requirements one by one, so as to ensure error-free integration.
+
+2.编译链接代码，将生成的 ELF 文件烧写进芯片。
+
+2.Compile and link the code, and flash the generated ELF file into the chip.
+
+
+5.1.1 IRte工程测试代码 (IRte Project Test Code)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+IRte 工程无 SWC 配置流程，测量/标定变量需由用户声明为全局变量，并通过段属性手动限定到标定/测量段；应用逻辑在用户自定义函数 ComApp_Step 中实现，由周期任务 OsTask_core0_5ms 调用，任务内同时调度 Xcp_MainFunction 处理 XCP 命令与 DAQ/STIM。
+
+The IRte project has no SWC configuration flow. Measurement/calibration variables need to be declared as global variables by the user and manually limited to the calibration/measurement sections through section attributes; the application logic is implemented in the user-defined function ComApp_Step, called by the periodic task OsTask_core0_5ms, which also schedules Xcp_MainFunction to process XCP commands and DAQ/STIM.
+
 
 .. code-block:: c
-   :linenos:
-   :emphasize-lines: 6-9, 20-23, 25, 42, 45, 48
 
-   #include <machine/wdtcon.h>
-   #include "Mcu.h"
-   #include "Port.h"
+        //测量/标定变量（全局变量，供XCP访问）
+        // Measurement/calibration variables (global variables, accessed by XCP)
+        __attribute__((section(".bsw.caldata.32bit"))) const volatile uint8_T Calib_A = 5U;
+        __attribute__((section(".bsw.caldata.32bit"))) const volatile uint8_T Calib_B = 10U;
+        __attribute__((section(".bsw.meadata.32bit"))) volatile uint32_T Mea_A;
 
-   // XCP标定协议栈相关模块头文件
-   #include "Can_17_MCanP.h"   // CAN硬件驱动
-   #include "CanIf.h"          // CAN接口适配
-   #include "Xcp.h"            // XCP核心模块
-   #include "Xcp_Test.h"       // XCP测试模块
+        //该函数为用户自定义，模拟应用层更新测量变量。
+        // This function is user-defined and simulates the application layer updating measurement variables.
+        void ComApp_Step(void)
+        {
+          Mea_A++;
+          if (Mea_A > Calib_A)
+          {
+            Mea_A = Calib_B;
+          }
+        }
 
-   int main(void)
-   {
-       /* 初始化ECUM模块 */
-       EcuM_Init(&EcuM_ConfigAlternative[0]);
+        //这是IRTE生成周期函数
+        // This is the periodic function generated by IRTE.
+        TASK(OsTask_core0_5ms)/* PRQA S 6010, 6080, 6070 */ /* VL_MTR_Rte_STCYC, VL_MTR_Rte_STPTH, VL_MTR_Rte_STCAL */
+        {
+            
+            /** DO NOT CHANGE THIS COMMENT!
+            * <USERBLOCK OsTask_core0_5ms>
+            */
+            (void)ComApp_Step();
+            Xcp_MainFunction();
+            /** DO NOT CHANGE THIS COMMENT!
+            * </USERBLOCK>
+            */
+            if (E_OK != TerminateTask())
+            {
+                while(1) /* PRQA S 2740 */ /* VL_Rte_CodeUnreachable */
+                {
+                    /* dead loop */
+                }
+            }
+            
+        }
 
-       /* 初始化FlsLoader */
-       FlsLoader_Init(NULL_PTR);
+5.1.2 Rte工程测试代码 (Rte Project Test Code)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-       // 初始化Can、CanIf、Xcp模块
-       Can_17_MCanP_Init(&Can_17_MCanP_ConfigRoot[0]);  // CAN硬件初始化
-       CanIf_Init(&CanIf_InitCfgSet);                   // CAN接口初始化
-       Xcp_Init(&XcpConfig);                            // XCP模块初始化
+Rte 工程基于 SWC 配置由 RTE 生成器自动生成测量/标定变量及访问接口，变量通过 RTE_START/STOP_SEC 宏与 Rte_MemMap.h 自动限定到 CALIB/VAR 段；应用逻辑在 ComApp_Step 中通过 Rte_Write/Rte_CData 接口访问测量/标定变量，由周期任务 iSoft_Auto_OsTask_100ms 调用，任务内同时调度 Xcp_MainFunction。
 
-       // 打开通信（启动CAN控制器）
-       CanIf_SetControllerMode(0, CANIF_CS_STARTED);
+The Rte project is based on the SWC configuration, with measurement/calibration variables and access interfaces automatically generated by the RTE generator. The variables are automatically limited to the CALIB/VAR sections through the RTE_START/STOP_SEC macros and Rte_MemMap.h; the application logic accesses measurement/calibration variables through Rte_Write/Rte_CData interfaces in ComApp_Step, which is called by the periodic task iSoft_Auto_OsTask_100ms, and Xcp_MainFunction is also scheduled within the task.
 
-       // 配置1ms定时器
-       Gpt_EnableNotification(GptConf_GptChannel_Gpt_1ms);
-       Gpt_StartTimer(GptConf_GptChannel_Gpt_1ms, 100000);
 
-       /* 无限循环 */
-       while (1)
-       {
-           if (Gpt_1msFlag == TRUE)
-           {
-               Gpt_1msFlag = FALSE;
-           }
+.. code-block:: c
 
-           if (Gpt_10msFlag == TRUE)
-           {
-               // XCP模块周期处理函数
-               Xcp_MainFunction();  // 处理XCP协议栈周期任务
+        /* 标定变量Calib_A、Calib_B，自动生成于 Rte.c，落到CALIB段 */
+        /* Calibration variables Calib_A and Calib_B, automatically generated in Rte.c and placed in the CALIB section */
+        #define RTE_START_SEC_CALIB_8
+        #include "Rte_MemMap.h"
+        const volatile uint8_T Calib_A = 5U;
+        const volatile uint8_T Calib_B = 10U;
+        #define RTE_STOP_SEC_CALIB_8
+        #include "Rte_MemMap.h"
 
-               // 测试代码：根据标定数据计算观测数据大小
-               DaqChangeTest();
+        /* 测量变量Mea_A，自动生成于 Rte_ComApp.c，落到VAR段 */
+        /* Measurement variable Mea_A, automatically generated in Rte_ComApp.c and placed in the VAR section */
+        #define RTE_START_SEC_VAR_CLEARED_GLOBAL_32
+        #include "Rte_MemMap.h"
+        volatile uint32_T Mea_A;
+        #define RTE_STOP_SEC_VAR_CLEARED_GLOBAL_32
+        #include "Rte_MemMap.h"
 
-               // DAQ10ms的周期处理函数
-               Xcp_EventIndication(0);
+        //RTE生成的测量变量写接口，供应用层更新Mea_A。
+        // Measurement variable write interface generated by RTE, used by the application layer to update Mea_A.
+        #define RTE_START_SEC_CODE_GLOBAL
+        #include "Rte_MemMap.h"
+        Std_ReturnType Rte_Write_Mea_A_Proxy_Mea_A_ComApp(uint32 data)
+        {
+            Mea_A = data;
+            return RTE_E_OK;
+        }
+        #define RTE_STOP_SEC_CODE_GLOBAL
+        #include "Rte_MemMap.h"
 
-               Gpt_10msFlag = FALSE;
-           }
-       }
-       return 1;
-   }
+        //该函数是通过应用组件生成的ComApp.c内自行定义的接口。
+        // This function is a self-defined interface in ComApp.c generated from the application component.
+        void ComApp_Step(void)
+        {
+          uint8 calA = Rte_CData_Calib_A_GetValue();
+          uint8 calB = Rte_CData_Calib_B_GetValue();
+          uint32 meaVal = Mea_A + 1U;
 
-代码集成过程中会涉及到标定变量ROM和RAM的区域划分，标定变量需要设置ROM和RAM两个区域，观测量只涉及RAM区域，将划分好地址区域放到工程的链接文件Lcf_Gnuc_Tricore_Tc.ld中。以下是地址划分时需要注意的项（配置工具ORIENTAIS
-Studio V4.2，编译器HighTec Development Platform Version 2.3.1）。
+          /* 更新测量变量Mea_A，XCP Master可通过DAQ周期采样 */
+          /* Update the measurement variable Mea_A, which can be periodically sampled by the XCP Master through DAQ */
+          (void)Rte_Write_Mea_A_Proxy_Mea_A_ComApp(meaVal);
 
-#. Memory中根据标定所需的大小划分RAM和ROM起始地址及地址长度。
+          if (meaVal > (uint32)calA)
+          {
+            (void)Rte_Write_Mea_A_Proxy_Mea_A_ComApp((uint32)calB);
+          }
+        }
 
-   |image23|
+        //这是RTE生成周期函数
+        // This is the periodic function generated by RTE.
+        TASK(iSoft_Auto_OsTask_100ms)
+        {
+            
+            EventMaskType eventMask;
+            while (1) /* PRQA S 2740 */ /* VL_Rte_Standard */
+            {
+                (void)WaitEvent(iSoft_Auto_OsEvent_100ms_0);
+                GetEvent(iSoft_Auto_OsTask_100ms,&eventMask);/* PRQA S 3200 */ /* VL_Rte_ReturnValNoUsed_GetEvent */
+                (void)ClearEvent(eventMask);
+                
+                /* Position:0 */
+                if ((eventMask &  iSoft_Auto_OsEvent_100ms_0) != 0U )
+                {
+                    /* SWC:ComApp */
+                    (void)ComApp_Step();
+                    Xcp_MainFunction();
+                }
+            }
+        }
 
-   图 标定量和观测量RAM和ROM划分参考图
+5.2 验证结果 (Verification Results)
+----------------------------------------------------------------------
 
-V在链接文件中标定对象地址要定义为禁止软件优化且不可更改的地址，
-   观测对象要配置为禁止软件优化的变量，为了防止代码被工具优化，可
-   以使用volatile定义标定和观察量；
+本示例配置了 1 个 DAQ 列表（含 2 个 ODT，采集 Mea_A 等变量），1 个 STIM 列表（用于激励Calib_A）。
 
-   |image24|
+This example configures one DAQ list (containing 2 ODTs, collecting variables such as Mea_A) and one STIM list (used to stimulate Calib_A).
 
-   图 标定量和观测量定义参考图
 
-#. 在链接文件中创建clear和copy表，分别告诉启动代码要清除和复制的
+1.Master工具连接后通过CONNECT建立会话，BUILD_CHECKSUM校验A2L与ECU变量地址一致性。
 
-..
+1.After the Master tool connects, a session is established through CONNECT, and BUILD_CHECKSUM verifies the consistency between the A2L and ECU variable addresses.
 
-   地址区域。
+2.Master通过GET_DAQ_ID/START_STOP_SEQ启动DAQ，周期采样Mea_A，可在工具界面实时观测锯齿波曲线（Mea_A自增，超过Calib_A后复位为Calib_B）。
 
-   |image25|
+2.The Master starts DAQ through GET_DAQ_ID/START_STOP_SEQ and periodically samples Mea_A; the sawtooth waveform can be observed in real time in the tool interface (Mea_A increments and resets to Calib_B after exceeding Calib_A).
 
-   图 clear和copy表创建参考图
+3.Master通过SET_MTA+DOWNLOAD修改Calib_A，验证标定阈值生效（Mea_A复位阈值随之变化）；修改Calib_B，验证复位值生效（Mea_A复位后的起点值随之变化）。
 
-   |image26|
+3.The Master modifies Calib_A through SET_MTA+DOWNLOAD to verify that the calibration threshold takes effect (the reset threshold of Mea_A changes accordingly); modifies Calib_B to verify that the reset value takes effect (the starting value of Mea_A after reset changes accordingly).
 
-   图 相关地址名称定义参考图
 
-.. note::
-   **本章节属于不同的编译器或者同一种编译不同版本都会不一样，在此仅供参考**
+6 常用状态机以及常见问题调试指导 (Common State Machines and FAQ Debugging Guide)
+================================================================================================================================================================
 
-验证结果
---------
+6.1 通信相关的状态机 (Communication-Related State Machines)
+----------------------------------------------------------------------------------------------------------------------
 
-根据集成目标，能够跟CANape正常通信，以下是验证结果：
+6.1.1 XCP收发链路状态机 (XCP Transceiver Link State Machine)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   |image27|
+6.1.1.1 连接状态机 (Connection State Machine)
+******************************************************************************************
 
-   图 时间同步模块验证结果
+通过 Xcp 全局变量 Xcp_ChannelCommonData 中的 ConnectionStatus 成员（Xcp_StatusType 类型）判断，Slave 需处于 XCP_CONNECT 状态方可处理除CONNECT外的命令。
 
-.. |image1| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image2.png
-   :width: 5.76736in
-   :height: 3.10347in
-.. |image2| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image3.png
-   :width: 5.76736in
-   :height: 3.10694in
-.. |image3| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image4.png
-   :width: 3.79528in
-   :height: 3.62205in
-.. |image4| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image5.png
-   :width: 3.8072in
-   :height: 2.92887in
-.. |image5| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image6.png
-   :width: 3.82677in
-   :height: 3.51969in
-.. |image6| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image7.png
-   :width: 5.76736in
-   :height: 3.10694in
-.. |image7| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image8.png
-   :width: 4.96934in
-   :height: 8.30117in
-.. |image8| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image9.jpeg
-   :width: 5.76736in
-   :height: 3.10347in
-.. |image9| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image10.png
-   :width: 5.76736in
-   :height: 3.10694in
-.. |image10| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image11.png
-   :width: 5.76736in
-   :height: 3.10347in
-.. |image11| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image12.jpeg
-   :width: 5.76736in
-   :height: 3.10347in
-.. |image12| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image13.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image13| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image14.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image14| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image15.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image15| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image16.jpeg
-   :width: 5.76736in
-   :height: 2.61111in
-.. |image16| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image17.jpeg
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image17| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image18.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image18| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image19.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image19| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image20.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image20| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image21.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image21| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image22.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image22| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image23.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image23| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image24.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image24| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image25.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image25| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image26.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image26| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image27.png
-   :width: 5.76736in
-   :height: 2.60694in
-.. |image27| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_XCP/image28.jpeg
-   :width: 5.76736in
-   :height: 2.60694in
+This is determined by the ConnectionStatus member (of type Xcp_StatusType) in the Xcp global variable Xcp_ChannelCommonData. The Slave must be in the XCP_CONNECT state to process commands other than CONNECT.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态(State)
+      - 通用说明(General description)
+    * - XCP_DISCONNECT
+      - 未连接状态，Slave仅响应CONNECT命令，其余命令返回ERR_CMD_SYNCHRONIZED。中心状态，会话由此进入和退出。(Disconnected state. The Slave only responds to the CONNECT command, and all other commands return ERR_CMD_SYNCHRONIZED. It is the central state, and sessions enter and exit from here.)
+    * - XCP_PRE_CONNECT
+      - 预连接状态，CONNECT命令处理过程中的中间状态。(Pre-connected state, an intermediate state during the processing of the CONNECT command.)
+    * - XCP_CONNECT
+      - 已连接状态，可执行命令/响应、UPLOAD/DOWNLOAD、SET_MTA、BUILD_CHECKSUM等，DAQ/STIM启动的前提。(Connected state. Commands/responses, UPLOAD/DOWNLOAD, SET_MTA, BUILD_CHECKSUM, etc. can be executed. It is the prerequisite for starting DAQ/STIM.)
+    * - XCP_PRE_USERDEFINE
+      - 预用户定义状态，进入USERDEFINE会话前的中间状态。(Pre-user-defined state, an intermediate state before entering the USERDEFINE session.)
+    * - XCP_USERDEFINE
+      - 用户自定义会话状态，用于用户自定义命令集。(User-defined session state, used for user-defined command sets.)
+
+6.1.1.2会话状态位 (Session Status Bits)
+******************************************************************************
+
+通过 Xcp 全局变量 Xcp_ChannelCommonData 中的 SessionStatus 位掩码判断，位定义如下。
+
+This is determined by the SessionStatus bit mask in the Xcp global variable Xcp_ChannelCommonData. The bit definitions are as follows.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态位(Status bit)
+      - 通用说明(General description)
+    * - XCP_SESSION_STATE_DAQ_RUNNING(0x40)
+      - DAQ运行中，按事件通道周期上传测量变量数据。(DAQ is running, uploading measurement variable data periodically according to the event channel.)
+    * - XCP_SESSION_STATE_RESUME(0x80)
+      - 恢复模式，Slave在RESUME模式下恢复上次的DAQ配置与标定页。(Resume mode. In RESUME mode, the Slave restores the last DAQ configuration and calibration page.)
+    * - XCP_SESSION_STATE_STORE_CAL(0x01)
+      - 待存储标定页，Master通过SET_REQUEST(0xF9)置位，Slave存储完成后清除并发送EV_STORE_CAL(0x03)。(Calibration page pending storage. The Master sets this bit through SET_REQUEST(0xF9); after the Slave completes storage, the bit is cleared and EV_STORE_CAL(0x03) is sent.)
+    * - XCP_SESSION_STATE_STORE_DAQ(0x04)
+      - 待存储DAQ配置，Master通过SET_REQUEST(0xF9)置位，Slave存储完成后清除并发送EV_STORE_DAQ(0x02)。(DAQ configuration pending storage. The Master sets this bit through SET_REQUEST(0xF9); after the Slave completes storage, the bit is cleared and EV_STORE_DAQ(0x02) is sent.)
+    * - XCP_SESSION_STATE_CLEAR_DAQ(0x08)
+      - 待清除DAQ配置，Master通过SET_REQUEST(0xF9)置位，Slave清除完成后清除并发送EV_CLEAR_DAQ(0x01)。(DAQ configuration pending clearing. The Master sets this bit through SET_REQUEST(0xF9); after the Slave completes clearing, the bit is cleared and EV_CLEAR_DAQ(0x01) is sent.)
+
+6.1.1.3 DAQ/STIM列表状态机 (DAQ/STIM List State Machine)
+****************************************************************************************************************
+
+通过 DAQ 列表运行时变量 Xcp_DaqType 中的 mode 位掩码判断，数据周期采样需置位 XCP_DAQ_MOD_RUNNING。
+
+This is determined by the mode bit mask in the DAQ list runtime variable Xcp_DaqType. Periodic data sampling requires the XCP_DAQ_MOD_RUNNING bit to be set.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态位(Status bit)
+      - 通用说明(General description)
+    * - XCP_DAQ_MOD_RUNNING(0x40)
+      - 运行状态，列表按事件通道周期上传测量数据（DAQ）或接收激励数据（STIM）。(Running state. The list periodically uploads measurement data (DAQ) or receives stimulation data (STIM) according to the event channel.)
+    * - XCP_DAQ_MOD_SELE(0x01)
+      - 已选择状态，DAQ列表已通过SET_DAQ_PTR/WRITE_DAQ配置ODT，待SELECT后启动。(Selected state. The DAQ list has configured ODTs through SET_DAQ_PTR/WRITE_DAQ and is ready to start after SELECT.)
+    * - XCP_DAQ_MOD_DIR_DAQ(0x00)
+      - DAQ方向（方向位清零），Slave按事件通道周期向Master上传测量数据。(DAQ direction (direction bit cleared). The Slave uploads measurement data to the Master periodically according to the event channel.)
+    * - XCP_DAQ_MOD_DIR_STIM(0x02)
+      - STIM方向（方向位置位），Slave按事件通道周期接收Master下发的激励数据。(STIM direction (direction bit set). The Slave receives stimulation data sent by the Master periodically according to the event channel.)
+    * - XCP_DAQ_MOD_RESUME(0x80)
+      - 恢复位，置位表示该列表属于恢复模式下的列表。(Resume bit. When set, it indicates that the list belongs to the list under resume mode.)
+    * - XCP_DAQ_MOD_PIDOFF(0x20)
+      - PID关闭位，置位表示上传数据时不携带PID标识字节。(PID off bit. When set, it indicates that the uploaded data does not carry the PID identification byte.)
+    * - XCP_DAQ_MOD_TS(0x10)
+      - 时间戳位，置位表示上传数据时携带时间戳。(Timestamp bit. When set, it indicates that the uploaded data carries a timestamp.)
+
+6.1.2 CanIf/EthIf状态机 (CanIf/EthIf State Machines)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+6.1.2.1 CanIf控制器状态机 (CanIf Controller State Machine)
+********************************************************************************************************************
+
+通过 CanIf Runtime 变量 CanIf_ControllerInformation[ctrlIdx].CtrlMode 可以判断，CAN报文正常收发需要处于 CANIF_CS_STARTED 状态。
+
+This can be determined by the CanIf Runtime variable CanIf_ControllerInformation[ctrlIdx].CtrlMode. Normal transmission and reception of CAN messages requires the CANIF_CS_STARTED state.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态(State)
+      - 通用说明(General description)
+    * - CANIF_CS_UNINIT
+      - 未初始化，控制器未启动，不能收发报文。(Uninitialized. The controller is not started and cannot send or receive messages.)
+    * - CANIF_CS_STARTED
+      - 控制器处于启动状态，可以进行接收和发送操作。XCP over CAN正常收发的前提。(The controller is in the started state and can perform receive and send operations. It is the prerequisite for normal XCP over CAN communication.)
+    * - CANIF_CS_STOPPED
+      - 控制器处于停止状态，仅可接收不能发送，报文发送被中止。(The controller is in the stopped state. It can only receive but not send, and message transmission is aborted.)
+    * - CANIF_CS_SLEEP
+      - 控制器处于睡眠状态，在唤醒前无法收发，唤醒后继续进入CANIF_CS_STARTED状态。(The controller is in the sleep state and cannot send or receive until wake-up. After wake-up, it continues to enter the CANIF_CS_STARTED state.)
+
+6.1.2.2 CanIf Pdu通道状态机 (CanIf Pdu Channel State Machine)
+****************************************************************************************************************************
+
+通过 CanIf Runtime 变量 CanIf_PduRuntimeInfo[pduIdx].PduMode 可以判断，XCP PDU正常收发需要处于 CANIF_ONLINE 状态。
+
+This can be determined by the CanIf Runtime variable CanIf_PduRuntimeInfo[pduIdx].PduMode. Normal transmission and reception of XCP PDUs requires the CANIF_ONLINE state.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态(State)
+      - 通用说明(General description)
+    * - CANIF_OFFLINE
+      - 关闭Pdu通道，不允许进行Pdu的接收与发送操作。(Close the Pdu channel. Pdu reception and transmission operations are not allowed.)
+    * - CANIF_TX_OFFLINE
+      - 关闭Pdu发送通道，开启Pdu接收通道，允许接收但不允许发送Pdu。(Close the Pdu transmission channel and open the Pdu reception channel. Reception is allowed but Pdu transmission is not allowed.)
+    * - CANIF_TX_OFFLINE_ACTIVE
+      - 模拟成功传输模式，不真正发送报文到总线，但会向上层反馈Txconfirmation，用于脱机调试。(Simulated successful transmission mode. Messages are not actually sent to the bus, but Txconfirmation is fed back to the upper layer, used for offline debugging.)
+    * - CANIF_ONLINE
+      - 开启Pdu通道，允许进行Pdu的接收与发送操作。(Open the Pdu channel. Pdu reception and transmission operations are allowed.)
+
+6.1.2.3 Eth控制器模式状态机 (Eth Controller Mode State Machine)
+******************************************************************************************************************************
+
+通过 EthIf Runtime 变量 EthIf_ControllerInformation[ctrlIdx].CtrlMode 可以判断，以太网控制器正常收发需要处于 ETH_MODE_ACTIVE 状态。
+
+This can be determined by the EthIf Runtime variable EthIf_ControllerInformation[ctrlIdx].CtrlMode. Normal transmission and reception of the Ethernet controller requires the ETH_MODE_ACTIVE state.
+
+
+.. list-table::
+    :header-rows: 1
+
+    * - 状态(State)
+      - 通用说明(General description)
+    * - ETH_MODE_DOWN
+      - 控制器关闭，不收发以太网帧。(The controller is off and does not send or receive Ethernet frames.)
+    * - ETH_MODE_ACTIVE
+      - 控制器处于激活状态，可正常收发以太网帧。XCP over Eth正常收发的前提。(The controller is in the active state and can normally send and receive Ethernet frames. It is the prerequisite for normal XCP over Eth communication.)
+    * - ETH_MODE_ACTIVE_WITH_WAKEUP_REQUEST
+      - 带唤醒请求的激活状态，在激活的同时发出唤醒请求，用于网络唤醒场景。(Active state with a wake-up request. A wake-up request is issued while activating, used for network wake-up scenarios.)
+    * - ETH_MODE_ACTIVE_TX_OFFLINE
+      - 激活但发送离线状态，允许接收以太网帧但禁止发送，XCP over Eth在此状态下无法发送响应与DAQ数据。(Active but transmission-offline state. Ethernet frames can be received but not sent. In this state, XCP over Eth cannot send responses and DAQ data.)
+
+6.2 常见问题调试指导 (Common Problem Debugging Guide)
+----------------------------------------------------------------------------------------------------------
+
+1. XCP Master无法连接 (XCP Master cannot connect)
+
+   在接线正确和波特率设置正常的情况下，首先排查controller的模式是否处于CANIF_CS_STARTED，其次排查Pdu通道模式是否是CANIF_ONLINE。如果正常，检查XCP初始化是否执行（Xcp_Init），CAN ID是否配置正确，Xcp_MainFunction是否周期调用。确认CONNECT命令是否正常进入Xcp_ProcessCommand。
+
+   Under the condition of correct wiring and normal baud rate settings, first check whether the controller mode is CANIF_CS_STARTED, then check whether the Pdu channel mode is CANIF_ONLINE. If normal, check whether XCP initialization (Xcp_Init) has been executed, whether the CAN ID is configured correctly, and whether Xcp_MainFunction is called periodically. Confirm whether the CONNECT command normally enters Xcp_ProcessCommand.
+
+2. DAQ数据不上传 (DAQ data is not uploaded)
+
+   检查DAQ列表配置与ODT/EventChannel关联关系：抓包核对WRITE_DAQ(0xE1)的ADDR字段与A2L变量地址是否一致，确认测量变量为全局变量。确认START_STOP_SEQ是否执行，SessionStatus中XCP_SESSION_STATE_DAQ_RUNNING位是否置位。
+
+   Check the DAQ list configuration and the association with ODT/EventChannel: capture packets to verify whether the ADDR field of WRITE_DAQ(0xE1) is consistent with the A2L variable address, and confirm that the measurement variable is a global variable. Confirm whether START_STOP_SEQ is executed and whether the XCP_SESSION_STATE_DAQ_RUNNING bit in SessionStatus is set.
+
+3. 标定变量写入失败 (Calibration variable write fails)
+
+   检查SET_MTA设置的地址是否正确，标定变量是否声明为const（只读）导致写入无效。检查标定页CAL_PAGE是否配置与切换是否正常，DOWNLOAD是否返回E_OK。确认变量为全局可写变量。
+
+   Check whether the address set by SET_MTA is correct, and whether the calibration variable is declared as const (read-only), resulting in an invalid write. Check whether the calibration page CAL_PAGE is configured and switched normally, and whether DOWNLOAD returns E_OK. Confirm that the variable is a globally writable variable.
+
+4. UPLOAD返回错误数据 (UPLOAD returns incorrect data)
+
+   检查A2L中变量地址与ECU实际map地址是否一致，通过BUILD_CHECKSUM校验。检查变量类型与字节序(Endianness)配置是否与A2L一致。
+
+   Check whether the variable address in the A2L is consistent with the actual map address of the ECU, and verify it through BUILD_CHECKSUM. Check whether the variable type and byte order (Endianness) configuration are consistent with the A2L.
+
+5. A2L解析异常 (A2L parsing exception)
+
+   检查变量名是否超过32字符，是否使用了C关键字。检查变量地址是否有效（非局部变量），A2L中变量地址与编译后实际地址是否匹配。
+
+   Check whether the variable name exceeds 32 characters and whether a C keyword is used. Check whether the variable address is valid (not a local variable) and whether the variable address in the A2L matches the actual address after compilation.
+
+通用排查办法：
+
+General troubleshooting methods:
+
+
+1.先排除硬件问题，检查硬件接线如CAN高CAN低是否正确接线，排查有无短路情况。确认收发两方的波特率是否一致包括采样点等参数。
+
+1.First, eliminate hardware problems. Check whether the hardware wiring, such as CAN high and CAN low, is correctly connected, and check for short circuits. Confirm whether the baud rates of both the transmitter and receiver are consistent, including parameters such as the sampling point.
+
+2.排查控制器和通道状态。依次排查控制器的模式是否为CANIF_CS_STARTED，Pdu模式是否为CANIF_ONLINE，Eth控制器模式是否为ETH_MODE_ACTIVE等。
+
+2.Check the controller and channel status. Check in sequence whether the controller mode is CANIF_CS_STARTED, whether the Pdu mode is CANIF_ONLINE, and whether the Eth controller mode is ETH_MODE_ACTIVE, and so on.
+
+3.排查中断和调度问题，首先可以通过Debug断点的方式查看收发中断是否能正常进入以及Xcp_MainFunction是否正常调度。
+
+3.Check interrupt and scheduling issues. First, you can use Debug breakpoints to check whether the transmit/receive interrupts can be entered normally and whether Xcp_MainFunction is scheduled normally.
+
+4.XCP链路排查：
+
+4.XCP link troubleshooting:
+
+   命令方向：CONNECT命令是否能依次进入到CanIf_RxIndication、Xcp_RxIndication、Xcp_ProcessCommand函数，响应是否能经由Xcp_Transmit、CanIf_Transmit返回。
+
+   Command direction: Whether the CONNECT command can sequentially enter the CanIf_RxIndication, Xcp_RxIndication, and Xcp_ProcessCommand functions, and whether the response can be returned via Xcp_Transmit and CanIf_Transmit.
+
+   数据方向：DAQ上传时是否能进入Xcp_MainFunction的DAQ处理路径，ODT打包的变量地址是否与A2L一致，EventChannel触发周期是否配置；标定DOWNLOAD写入后变量地址是否被正确修改。
+
+   Data direction: Whether DAQ upload can enter the DAQ processing path of Xcp_MainFunction, whether the variable addresses packed by ODT are consistent with the A2L, whether the EventChannel trigger period is configured; and whether the variable address is correctly modified after the calibration DOWNLOAD write.
+
+
+附录 A - 变体 (Appendix A - Variants)
+==========================================================================
+
+1 为什么要使用变体 (Why Use Variants)
+----------------------------------------------------------------------------
+
+以 XcpRxPdu 配置为例，同一 ECU 软件逻辑在不同变体下仅 XCP 接收 PDU 的配置参数不同，差异在于：
+
+Taking the XcpRxPdu configuration as an example, the same ECU software logic differs only in the configuration parameters of the XCP receive PDU under different variants. The differences are as follows:
+
+
+1.不同 CAN 通道接入时，XcpRxPdu 引用的 CanIfRxPduCfg 不同（变体 A 走 CAN0，变体 B 走 CAN1）；
+
+1.When different CAN channels are connected, the CanIfRxPduCfg referenced by XcpRxPdu is different (Variant A uses CAN0, Variant B uses CAN1);
+
+2.不同 Master 工具对接时，XcpRxPdu 的 CAN ID 不同（变体 A 用 0x7E0，变体 B 用 0x7E5）；
+
+2.When interfacing with different Master tools, the CAN ID of XcpRxPdu is different (Variant A uses 0x7E0, Variant B uses 0x7E5);
+
+3.个别配置项存在/不存在（变体 A 启用 XCP over CAN 需配置 XcpRxPdu，变体 B 改用 XCP over Eth 时无 XcpRxPdu）。
+
+3.Some configuration items exist or do not exist (Variant A needs to configure XcpRxPdu when enabling XCP over CAN, while Variant B has no XcpRxPdu when switching to XCP over Eth).
+
+
+不使用变体时需维护多套独立工程；使用变体时只需一套工程配合多组变体配置，编译时根据变体选择对应配置。
+
+Without variants, multiple independent projects need to be maintained; with variants, only one project is needed together with multiple sets of variant configurations, and the corresponding configuration is selected according to the variant at compile time.
+
+
+2 默认情况如下图所示，Variants 选择框为灰色，表示未开启变体 (Default: the Variants box is grayed out, indicating variants are disabled)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc018.png
+    :align: center
+
+3 开启变体 (Enable Variants)
+----------------------------------------------------------
+
+步骤 1：右键芯片选择 Configure Variants
+
+Step 1: Right-click the chip and select Configure Variants.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc019.png
+    :align: center
+
+步骤 2：在新弹出的窗口中点击 Add 按钮添加变体，并勾选需要支持变体的模块。
+
+Step 2: In the newly popped-up window, click the Add button to add variants, and check the modules that need to support variants.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc021.png
+    :align: center
+
+以添加两个变体为例：Value_0、Value_1。
+
+Take adding two variants as an example: Value_0 and Value_1.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc022.png
+    :align: center
+
+这里用 XCP 示范。
+
+XCP is used here as an example.
+
+此时，可通过变体选择框，选择要配置的变体，如下图所示。
+
+At this point, you can select the variant to be configured through the variant selection box, as shown in the figure below.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc023.png
+    :align: center
+
+步骤 3：可按如下步骤配置变体。
+
+Step 3: Configure the variants according to the following steps.
+
+右键具体配置项(这里以 XcpRxPdu 配置举例)，如果 Edit Variants 选项为亮色，则表示支持变体，否则不支持变体。
+
+Right-click a specific configuration item (here, the XcpRxPdu configuration is taken as an example). If the Edit Variants option is highlighted, it means variants are supported; otherwise, variants are not supported.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc024.png
+    :align: center
+
+在弹窗中选择 Detailed configuration of variance，然后点击 Finish。
+
+Select Detailed configuration of variance in the pop-up window, and then click Finish.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc025.png
+    :align: center
+
+此时可看到 XcpRxPdu 多了一个红色 V，表示已启用变体，此时是配置 Value_0 变体。若需要配置其他变体，可以更换工具界面左上角的变体信息。
+
+At this point, you can see that a red V has been added to XcpRxPdu, indicating that the variant is enabled, and the Value_0 variant is being configured. To configure other variants, you can change the variant information in the upper left corner of the tool interface.
+
+
+.. image:: ../../_static/集成手册(Integration_Instruction_Manual)/XCP/swc026.png
+    :align: center

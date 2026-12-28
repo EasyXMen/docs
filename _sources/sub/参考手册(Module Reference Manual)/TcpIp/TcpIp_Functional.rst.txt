@@ -1,4 +1,4 @@
-功能描述(Functional Description)
+﻿功能描述(Functional Description)
 ===================================================================================================
 
 
@@ -11,7 +11,11 @@
 
 - TcpIp模块支持多核单分区部署，即每个核上最多只能部署一个分区。
 
+  The TcpIp module supports multi-core single-partition deployment, that is, at most one partition can be deployed on each core.
+
 - 由TcpIpCtrl/TcpIpEthIfCtrlRef所关联的EthIfController所在分区，来决定TcpIp所部署的所有分区。
+
+  All partitions in which the TcpIp is deployed are determined by the partition of the EthIfController associated with TcpIpCtrl/TcpIpEthIfCtrlRef.
 
 
 .. only:: doc_pbs

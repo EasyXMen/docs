@@ -1,4 +1,4 @@
-===================
+﻿===================
 Dem
 ===================
 
@@ -97,16 +97,17 @@ Dem
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ------------------------
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Aging
      - 老化，在达到一定操作循环的条件后从存储空间中移除(Aging: Removal from storage space after reaching a certain number of operation cycle conditions)
@@ -186,142 +187,143 @@ Dem
    * - UDS Service
      - UDS服务 (UDS Service)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ---------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name) 
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - BSW
      - Basic Software
-     - 基础软件
+     - 基础软件(Basic Software)
 
    * - CDD
      - Complex Device Driver
-     - 复杂驱动
+     - 复杂驱动(Complex Driver)
    * - CRC
      - Cyclic Redundancy Checkcrc
-     - 校验模块
+     - 校验模块(Checksum Module)
    * - Dcm
      - Diagnostic Communication Manager
-     - 诊断通信模块
+     - 诊断通信模块(Diagnostic Communication Manager)
    * - Dem
      - Diagnostic Event Manager
-     - 诊断故障管理模块
+     - 诊断故障管理模块(Diagnostic Event Manager)
    * - Det
      - Default Error Tracer
-     - 错误跟踪模块
+     - 错误跟踪模块(Error Tracer Module)
    * - DID
      - Data Identifier
-     - 数据ID
+     - 数据ID(Data ID)
    * - DTC
      - Diagnostic Trouble Code
-     - 诊断故障码
+     - 诊断故障码(Diagnostic Trouble Code)
    * - DTR
      - Diagnostic Test Result
-     - 诊断测试结果
+     - 诊断测试结果(Diagnostic Test Result)
    * - DYC 
      - OBD Term: Driving Cycle
      - (OBD Term)驾驶循环
    * - ECU
      - Electronic Control Unit
-     - 电控单元
+     - 电控单元(Electronic Control Unit)
    * - EcuM
      - Electronic Control Unit Manager
-     - 电控单元管理模块
+     - 电控单元管理模块(ECU State Manager)
    * - FDC
      - Fault Detection Counter
-     - 故障检测计数值
+     - 故障检测计数值(Fault Detection Counter)
    * - Fim
      - Function Inhibition Manager
-     - 功能抑制管理模块
+     - 功能抑制管理模块(Function Inhibition Manager)
    * - FMI
      - Failure Mode Indicator (SAE J1939)
-     - 失败模式灯
+     - 失败模式灯(Malfunction Indicator Lamp)
    * - FTB
      - Failure Type Byte
-     - 失败类型字节
+     - 失败类型字节(Failure Type Byte)
    * - HW
      - Hardware
-     - 硬件
+     - 硬件(Hardware)
    * - ID
      - Identification/Identifier
-     - 识别号
+     - 识别号(Identifier)
    * - ISO
      - International Standardization Organization
-     - 国际标准组织
+     - 国际标准组织(International Organization for Standardization)
    * - IUMPR
      - In Use Monitoring Performance Ratio (OBD Term)
-     - 故障检测率
+     - 故障检测率(Fault Detection Ratio)
    * - J1939Dcm
      - SAEJ1939 Diagnostic Communication ManagerJ1939
-     - 诊断通信管理模块
+     - 诊断通信管理模块(Diagnostic Communication Manager)
    * - MIL
      - Malfunction Indicator Light (SAE J1979) or Lamp (SAE J1939)
-     - 故障灯
+     - 故障灯(Warning Indicator Lamp)
    * - NVRAM
      - Non volatile RAM
-     - 非易失存储
+     - 非易失存储(Non-Volatile Memory)
    * - OBD
      - On-Board-Diagnostics
-     - 车上诊断
+     - 车上诊断(On-Board Diagnostics)
    * - OC
      - Occurrence Count (SAE J1939)
-     - 发生计数器
+     - 发生计数器(Occurrence Counter)
    * - OEM
      - Original Equipment Manufacturer (Automotive Manufacturer)
-     - 整车厂
+     - 整车厂(Original Equipment Manufacturer)
    * - OS
      - Operating System
-     - 操作系统
+     - 操作系统(Operating System)
    * - PID
      - Parameter Identification (SAE J1587 or SAE J1979)
-     - 参数识别号
+     - 参数识别号(Parameter Identification)
    * - PTO
      - Power Take Off
-     - 电源下电
+     - 电源下电(Power Down)
    * - RAM
      - Random Access Memory
-     - 易失储存
+     - 易失储存(Volatile Memory)
    * - ROM
      - Read-only Memory
-     - 只读存储
+     - 只读存储(Read-Only Memory)
    * - RTE
      - Runtime Environment
-     - 运行时环境
+     - 运行时环境(Run-Time Environment)
    * - SPN
      - Suspect Parameter Number (SAE J1939)
-     - 参数编号
+     - 参数编号(Parameter Number)
    * - SSCP
      - synchronous server call point
-     - 同步调用点
+     - 同步调用点(Synchronization Point)
    * - SW
      - Software
-     - 软件
+     - 软件(Software)
    * - SW-C
      - Software Component
-     - 软件组件
+     - 软件组件(Software Component)
    * - UDS
      - Unified Diagnostic Services
-     - 统一诊断服务
+     - 统一诊断服务(Unified Diagnostic Services)
    * - VOBD
      - Vehicle On-Board-Diagnostic
-     - 车载诊断
+     - 车载诊断(On-Board Diagnostics)
    * - WUC
      - OBD Term: Warm up cycle (OBD Term)
-     - 暖机循环
+     - 暖机循环(Warm-up Cycle)
    * - WIR
      - Warning Indicator Request
-     - 警告灯请求
+     - 警告灯请求(Warning Indicator Request)
    * - WWH-OBD
      - World Wide Harmonized On-Board-Diagnostic
-     - 全球统一车载诊断系统
+     - 全球统一车载诊断系统(World Wide Harmonized On-Board Diagnostic)
 
 简介(Introduction)
 ===========================
@@ -446,9 +448,15 @@ Both the Dem main partition and satellite partitions run in trusted partitions. 
 
    注：在实际项目集成时EcuM配置Dem初始化有以下约束
 
+   Note: When integrating in an actual project, the following constraints apply when EcuM configures the Dem initialization:
+
    1.PB变体使能时，Dem_Init()、Dem_PreInit()不能配置在Init zero阶段。
 
+   1. When the PB variant is enabled, Dem_Init() and Dem_PreInit() cannot be configured in the Init zero phase.
+
    2.PB变体不使能时，无限制。
+
+   2. When the PB variant is not enabled, there is no restriction.
 
 Memmap功能(Memmap Features)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -457,9 +465,9 @@ memmap文件是动态的。存在DEM_START_SEC_CODE、DEM_STOP_SEC_CODE、DEM_ST
 
 The memmap file is dynamic. There are DEM_START_SEC_CODE、DEM_STOP_SEC_CODE、DEM_START_SEC_CONFIG_DATA_16、DEM_STOP_SEC_CONFIG_DATA_16、DEM_START_SEC_CONFIG_DATA_32、DEM_STOP_SEC_CONFIG_DATA_32、DEM_START_SEC_CONFIG_DATA_8、DEM_STOP_SEC_CONFIG_DATA_8、DEM_START_SEC_CONFIG_DATA_UNSPECIFIED、DEM_STOP_SEC_CONFIG_DATA_UNSPECIFIED、DEM_START_SEC_CONST_UNSPECIFIED、DEM_STOP_SEC_CONST_UNSPECIFIED、DEM_START_SEC_VAR_CLEARED_16、DEM_STOP_SEC_VAR_CLEARED_16、DEM_START_SEC_VAR_CLEARED_32、DEM_STOP_SEC_VAR_CLEARED_32、DEM_START_SEC_VAR_CLEARED_8、DEM_STOP_SEC_VAR_CLEARED_8、DEM_START_SEC_VAR_CLEARED_BOOLEAN、DEM_STOP_SEC_VAR_CLEARED_BOOLEAN、DEM_START_SEC_VAR_CLEARED_UNSPECIFIED、DEM_STOP_SEC_VAR_CLEARED_UNSPECIFIED、DEM_START_SEC_VAR_INIT_8、DEM_STOP_SEC_VAR_INIT_8、DEM_START_SEC_VAR_INIT_UNSPECIFIED、DEM_STOP_SEC_VAR_INIT_UNSPECIFIED DEM_START_SEC_VAR_CLEARED_{{EcucPartition}}_UNSPECIFIED 、DEM_STOP_SEC_VAR_CLEARED_{{EcucPartition}}_UNSPECIFIED  fields.
 
-.. rubric:: 说明
+.. rubric:: 说明(Note)
 
-.. [#f1] 根据DemEventEcucPartitionRef配置，未配置时认为与DemMasterEcucPartitionRef一致。
+.. [#f1] 根据DemEventEcucPartitionRef配置，未配置时认为与DemMasterEcucPartitionRef一致。(According to the DemEventEcucPartitionRef configuration; if it is not configured, it is considered consistent with DemMasterEcucPartitionRef.)
 
 独占区功能(Exclusive Area Features)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

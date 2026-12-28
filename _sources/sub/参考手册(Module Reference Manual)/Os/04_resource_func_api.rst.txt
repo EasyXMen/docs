@@ -1,4 +1,4 @@
-Resource(Functions)
+﻿Resource(Functions)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 资源管理用于协调具有不同优先级的多个任务对共享资源的并发访问，例如：管理的实体(调度器)，程序，内存或硬件区域。
@@ -116,7 +116,7 @@ This call serves to enter critical sections in the code that are assigned to the
 
      It is recommended that calls to GetResource and ReleaseResource appear within the same function whenever possible.
 
-   - 任务获取资源后，系统不允许为不可抢占任务的发起重调度的服务(例如：TerminateTask，ChainTask，Schedule和WaitEvent)。
+   - 任务获取资源后，系统不允许为不可抢占任务的发起重调度的服务(例如：TerminateTask，ChainTask，Schedule和WaitEvent).
 
      After a task acquires a resource, the system does not allow services that trigger rescheduling for non-preemptive tasks (e.g., TerminateTask, ChainTask, Schedule, and WaitEvent).
 

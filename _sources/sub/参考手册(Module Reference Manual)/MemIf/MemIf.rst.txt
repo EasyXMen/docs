@@ -1,4 +1,4 @@
-===================
+﻿===================
 MemIf
 ===================
 
@@ -60,16 +60,16 @@ MemIf
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 -------------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Address area
      - Contiguous memory area in the logical address space. Typically, multiple physical memory sectors are combined to one logical address area.
@@ -83,47 +83,48 @@ MemIf
    * - Vendor specific library
      - A vendor specific library is an ICC-2 implementation of the FEE/FLS and EA/EEP modules respectively. It provides the same upper layer interface (API) and functionality as the corresponding ICC-3 implementation.
 
-简写(Abbreviations)
+简写(Abbreviation)
 -------------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - LSB
      - Least significant bit / byte (depending on context).
-     - 最低有效位/字节(取决于上下文)
+     - 最低有效位/字节(取决于上下文)(Least significant bit / byte (depending on context))
    * - Mem
      - AUTOSAR Basic Software Module Memory Driver
-     - AUTOSAR基本软件模块内存驱动程序.
+     - AUTOSAR基本软件模块内存驱动程序(AUTOSAR BSW Memory Driver).
    * - FEE
      - Flash EEPROM Emulation.
-     - Flash EEPROM仿真
+     - Flash EEPROM仿真(Flash EEPROM Emulation)
    * - EA
      - EEPROM Abstraction
-     - EEPROM抽象.
+     - EEPROM抽象(EEPROM Abstraction).
    * - EEPROM
      - Electrically Erasable and Programmable ROM (Read Only Memory)
-     - 电可擦可编程只读存储器(只读型存储器).
+     - 电可擦可编程只读存储器(只读型存储器)(Electrically Erasable Programmable Read-Only Memory (read-only memory)).
    * - MemIf
      - Memory Abstraction Interface
-     - 内存抽象接口.
+     - 内存抽象接口(Memory Abstraction Interface).
    * - NvM
      - NVRAM Manager
-     - 非易失RAM管理.
+     - 非易失RAM管理(Non-Volatile RAM Manager).
    * - MemAcc
      - Memory Access- AUTOSAR Basic Software module for memory access
-     - AUTOSAR基本软件模块存储器访问.
+     - AUTOSAR基本软件模块存储器访问(AUTOSAR BSW Memory Access).
    * - MSB
      - Most significant bit / byte (depending on context)
-     - 最高有效位/字节(取决于上下文).
+     - 最高有效位/字节(取决于上下文)(Most significant bit / byte (depending on context)).
    * - NVRAM
      - Non-volatile RAM (Random Access Memory)
-     - 非易失性RAM(随机存取存储器).
+     - 非易失性RAM(随机存取存储器)(Non-Volatile RAM (Random Access Memory)).
 
 简介(Introduction)
 ===========================

@@ -1,4 +1,4 @@
-===================
+﻿===================
 EcuM
 ===================
 
@@ -64,16 +64,16 @@ EcuM
 ========================================
 
 
-术语(Terms)
+术语(Term)
 --------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Mode
      - 模式是车辆中运行的各种状态机(不仅仅是 ECU 管理器)的一组特定状态，与特定实体、应用程序或整个车辆相关(A mode is a set of specific states of various state machines (not just the ECU manager) running in the vehicle, which is related to a specific entity, application, or the entire vehicle)
@@ -94,37 +94,38 @@ EcuM
      - 导致唤醒的物理事件。CAN 消息或切换 IO 线可以是唤醒事件。同样，内部 SW 表示(例如中断)也可以称为唤醒事件。 (A physical event that causes wakeup. A CAN message or a switched IO line can be a wakeup event. Similarly, an internal software representation (such as an interrupt) can also be called a wakeup event)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 -------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - BswM
      - Basic Software Mode Manager
-     - 基础软件模式管理器
+     - 基础软件模式管理器(Basic Software Mode Manager)
 
    * - Dem
      - Diagnostic Event Manager
-     - 诊断事件管理器
+     - 诊断事件管理器(Diagnostic Event Manager)
 
    * - Det
      - Default Error Tracer
-     - 默认错误追踪器
+     - 默认错误追踪器(Default Error Tracer)
 
    * - Mcu
      - Microcontroller Unit
-     - 微控制器单元
+     - 微控制器单元(Microcontroller Unit)
 
    * - Os
      - Operating System
-     - 操作系统
+     - 操作系统(Operating System)
 
 
 简介(Introduction)
@@ -384,7 +385,7 @@ The ECU Manager module can manage up to 32 wake-up sources, each occupying 1 bit
 
      * - ECUM_WKSOURCE_RESET
        - 0x02
-       - 硬件复位(位 1)。如果 Mcu 驱动程序无法区分电源循环和复位原因，则这应为默认唤醒源。 (Hardware reset (bit 1). If the MCU driver cannot distinguish between power cycles and reset causes, this shall be the default wake-up source.)
+       - 硬件复位(位 1).如果 Mcu 驱动程序无法区分电源循环和复位原因，则这应为默认唤醒源。 (Hardware reset (bit 1). If the MCU driver cannot distinguish between power cycles and reset causes, this shall be the default wake-up source.)
 
      * - ECUM_WKSOURCE_INTERNAL_RESET
        - 0x04

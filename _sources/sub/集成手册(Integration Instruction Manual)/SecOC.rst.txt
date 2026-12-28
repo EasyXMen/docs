@@ -1,1658 +1,979 @@
-================
+﻿==========
 SecOC
-================
+==========
+
+1 术语与简写 (Terms and Abbreviations)
+==============================================================================
 
-目标
-====
+1.1 术语 (Terms)
+------------------------------------
 
-本集成手册用于指导用户进行SecOC模块集成，文档主要包括的内容为：SecOC模块集成指导、基于示例应用的集成讲解。
+.. list-table::
+    :header-rows: 1
 
-由于各项目的需求不同，集成示例不会针对于特定的商业项目做详细讲解。
+    * - 术语(Term)
+      - 解释(Explanation)
+    * - Data ID
+      - 标识受保护的 IPDU(Identify protected IPDUs)
+    * - 新鲜值(Freshness value)
+      - 一直累加的整数(An integer that keeps accumulating)
+    * - 密钥(Key)
+      - 参与加解密计算(Participate in encryption and decryption calculations)
+    * - MAC
+      - 消息认证码(Message Authentication Code)
 
-缩写词和术语
-============
+1.2 简写 (Abbreviations)
+----------------------------------------------------
 
-.. table:: 表
+.. list-table::
+    :header-rows: 1
 
-   +-----------------+------------------------------------------------------+
-   | **缩写词/术语** | **描述**                                             |
-   +-----------------+------------------------------------------------------+
-   | SecOC           | Security On board Communication安全板载通信          |
-   +-----------------+------------------------------------------------------+
-   | MCAL            | Microcontroller Abstraction Layer微控制器抽象层      |
-   +-----------------+------------------------------------------------------+
-   | CryIf           | Crypto Interface Crypto接口                          |
-   +-----------------+------------------------------------------------------+
-   | Csm             | Crypto ServiceManager Crypto服务管理                 |
-   +-----------------+------------------------------------------------------+
-   | MAC             | Message Authentication Code消息认证码                |
-   +-----------------+------------------------------------------------------+
+    * - 简写(Abbreviation)
+      - 全称(Full name)
+      - 解释(Explanation)
+    * - SWC
+      - Software Component
+      - 应用层软件组件(Application layer software components)
+    * - BSW
+      - Basic Software
+      - 基础软件层(Basic software layer)
+    * - CryIf
+      - Crypto Interface
+      - 加密驱动抽象接口(Cryptographic driver abstraction interface)
+    * - Csm
+      - Crypto Service Manager
+      - 加密服务管理(Crypto service management)
+    * - FvM
+      - Freshness Value Manager
+      - 新鲜值管理(Freshness value management)
+    * - SecOC
+      - Secure Onboard Communication
+      - 车载安全通信(Secure Onboard Communication)
 
-参考文档
-========
+2 简介 (Introduction)
+================================================
 
-[1]《参考手册_CryIf.pdf》
+2.1 文档简介 (Document Introduction)
+------------------------------------------------------------------------------
 
-[2]《参考手册_CSM.pdf》
+本集成手册用于指导客户进行 SecOC 集成，文档主要包括： SWC 配置、BSW 配置、测试代码集成及常见问题调试。由于各项目的需求不同，集成示例不会针对于特定的商业项目做详细讲解。
 
-[3]《参考手册_Crypto.pdf》
+This integration manual is intended to guide customers in SecOC integration. The document mainly includes: SWC configuration, BSW configuration, test code integration, and common issue debugging. Due to the different requirements of various projects, the integration examples will not provide detailed explanations for specific commercial projects.
 
-[4]《参考手册_SecOC.pdf》
 
-SecOC集成
-=========
+2.2 协议栈模块介绍 (Introduction to Protocol Stack Modules)
+--------------------------------------------------------------------------------------------------------------------------
 
-项目交付的内容为：SecOC源码和ORIENTAIS Studio配置工具。
+介绍协议栈各模块的功能
 
-SecOC相关配置模块的功能介绍，参见表 SecOC相关配置模块介绍。
+Introduce the functions of each module in the protocol stack.
 
-使用SecOC源码和配置工具，进行SecOC的集成的步骤，参见表
-SecOC集成的步骤。
 
-.. table:: 表 SecOC相关配置模块介绍
+.. list-table::
+    :header-rows: 1
 
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | **模块名** | **功能**                                                                                                         |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | Can        | 提供SecOC所需要的邮箱                                                                                            |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | CANIf      | CANIf模块主要处理上层模块与底层驱动的之间PDU的传递，为上层模块提供统一的接口来管理不同的CAN硬件模块              |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | EcuC       | 用于辅助配置工具完成配置的模块。主要提供PDU的定义，其它模块通过关联EcuC中PDU，相互关联起来。                     |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | PduR       | PDU Router主要为通讯接口模块（CANIf）、传输协议模块（CAN TP、J1939                                               |
-   |            | TP）、诊断通讯管理模块（DCM、J1939DCM）以及通讯模块（COM、LDCOM）以及IPDUM、SECOC等模块提供基于I-PDU的路由服务。 |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | Com        | COM模块主要提供I-PDU和信号相关管理功能                                                                           |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | Crypto     | 为SecOC提供底层加密驱动程序                                                                                      |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | Csm        | Csm模块为Crypto进行抽象并为上层提供标准化接口                                                                    |
-   +------------+------------------------------------------------------------------------------------------------------------------+
-   | SecOC      | SecOC模块主要管理参与信息安全收发的PDU及相关属性                                                                 |
-   +------------+------------------------------------------------------------------------------------------------------------------+
+    * - 模块名(Module name)
+      - 功能(Features)
+    * - Crypto_62
+      - 驱动程序，操作 HSM 硬件，或实现软件加密算法。(Drivers, operating HSM hardware, or implementing software encryption algorithms.)
+    * - CryIf
+      - Csm 访问不同加密驱动的接口抽象层。(Csm accesses the interface abstraction layer of different cryptographic drivers.)
+    * - Csm
+      - 提供加解密服务。(Provide encryption and decryption services.)
+    * - KeyM
+      - 管理密钥与证书。(Manage keys and certificates.)
+    * - FvM
+      - 为 SecOC 提供一个永远累加的整数。(Provide an always-incrementing integer for SecOC.)
+    * - SecOC
+      - 通过加密协议栈实现安全通信。(Implement secure communication through the encryption protocol stack.)
 
-.. table:: 表 SecOC集成的步骤
+2.3 集成介绍 (Introduction to Integration)
+----------------------------------------------------------------------------------------
 
-   +----------+-------------------------------------------+---------------------------------------------------------+
-   | **步骤** | **操作**                                  | **说明**                                                |
-   +----------+-------------------------------------------+---------------------------------------------------------+
-   | 1        | ORIENTAIS                                 | 若配置工具已经搭建，则仅需进行SecOC相关模块的加载操作。 |
-   |          | Studio配置工具工程搭建和SecOC相关模块加载 |                                                         |
-   +----------+-------------------------------------------+---------------------------------------------------------+
-   | 2        | 模块配置及配置文件生成                    | NA                                                      |
-   +----------+-------------------------------------------+---------------------------------------------------------+
-   | 3        | 代码集成                                  | 现有工程、SecOC相关模块源代码和配置生成文件的集成。     |
-   +----------+-------------------------------------------+---------------------------------------------------------+
-   | 4        | 验证测试                                  | NA                                                      |
-   +----------+-------------------------------------------+---------------------------------------------------------+
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_201.png
+    :align: center
 
-.. note::
-   **SecOC模块集成之前，用户须确保已经有基础工程。**
+SecOC 集成有 3 个关键步骤：
 
-新建ORIENTAIS Studio配置工程及模块加载
---------------------------------------
+The SecOC integration has 3 key steps:
 
-#. 安装ORIENTAIS Studio软件后，双击软件图标打开软件。
 
-   |image1|
+1.在 BSW 工具配置 SecOC。涉及导出服务封装文件、导入萃取文件、生成配置代码；
 
-   图 新建工程-1
+1.Configure SecOC in the BSW tool. This involves exporting service encapsulation files, importing extraction files, and generating configuration code;
 
-#. 菜单栏File🡪New🡪Project，新建工程。
+2.在 SWC 工具连接端口。涉及导入应用组件，导入服务组件，导出萃取文件；
 
-   |image2|
+2.Connect ports in the SWC tool. This involves importing application components, importing service components, and exporting extraction files;
 
-   图 新建工程-2
+3.编译 BSW 基础软件、SWC 应用软件、配置代码生成可执行文件。
 
-#. 在弹出的新建窗口中选择Autosar下的 [BSW Project]，选择Next。
+3.Compile the BSW basic software, SWC application software, and configuration code to generate an executable file.
 
-   |image3|
 
-   图 新建工程-3
 
-#. 在弹出的窗口中输入工程名，选择Finish。
+3 SecOC 配置及代码生成 (SecOC Configuration and Code Generation)
+====================================================================================================================================
 
-   |image4|
+3.1 集成方式说明 (Description of Integration Methods)
+----------------------------------------------------------------------------------------------------------------
 
-   图 新建工程-4
+SecOC 的集成分为两种方式：若具备 SWC 工具的使用权限，可参照 SecOC SWC 配置章节进行相应操作；反之，则请参照 SecOC BSW 配置章节完成。
 
-#. 在弹出的窗口中选择Yes。
+The integration of SecOC is divided into two approaches: if you have access to the SWC tool, you can perform the corresponding operations according to the SecOC SWC configuration chapter; otherwise, please complete it according to the SecOC BSW configuration chapter.
 
-   |image5|
 
-   图 新建工程-5
+3.2 协议栈 SWC 配置 (Protocol Stack SWC Configuration)
+----------------------------------------------------------------------------------------------------------------
 
-#. 选择[Bsw_Builder]，右键单击，选择New ECU Configuration。
+3.2.1 需求文件导入或服务组件导入 (Import of requirement documents or service components)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   |image6|
+可在 BSW 工具通过右键具体模块单独更新服务组件文件，也可为所有模块一起更新。
 
-   图 新建工程-6
+In the BSW tool, you can update service component files individually by right-clicking on a specific module, or update them all together for all modules.
 
-#. 在弹出的窗口中输入ECU名，然后选择Next。
 
-   |image7|
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_202.png
+    :align: center
 
-   图 新建工程-7
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_203.png
+    :align: center
 
-#. 在弹出的窗口中勾选需添加的模块，点击Finish。
+在 ORIENTAIS SWC Builder 主界面上方，左键单击 Import arxml 按钮，导入服务组件.arxml。
 
-   |image8|
+On the main interface of ORIENTAIS SWC Builder, left-click the Import arxml button to import the service component.arxml.
 
-   图 新建工程-8
 
-#. 新建工程如下所示，上一步添加的模块已经被加入到工程中。
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_101.png
+    :align: center
 
-   |image9|
+3.2.2 应用组件导入与生成 (Application Component Import and Generation)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   图 新建工程-9
+在 ORIENTAIS SWC Builder 主界面上方，左键单击 Import arxml 按钮，导入应用组件.arxml。
 
-#. MCAL配置导入，BSW模块需要依赖MCAL生成的CAN模块
+On the main interface of ORIENTAIS SWC Builder, left-click the Import arxml button to import the application component.arxml.
 
-   #. 从MCAL配置工具生成arxml
 
-      |image10|
-      
-      图 新建工程-10
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_102.png
+    :align: center
 
-      |image11|
+3.2.3 连接应用组件、SecOC 组件端口 (Connect application components and SecOC component ports)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-      图 新建工程-11
+在 Composition component 连接应用组件端口与 SecOC 组件端口。如下图，将 SecOC 组件的 FreshnessManagement、VerificationStatusNotification 端口分别与 SecOCApp 应用组件的 FreshnessManagement、VerificationStatusIndication 端口连接。
 
-   #. 导入BSW工具
+In the Composition component, connect the application component ports with the SecOC component ports. As shown in the figure below, connect the FreshnessManagement and VerificationStatusNotification ports of the SecOC component to the FreshnessManagement and VerificationStatusIndication ports of the SecOCApp application component, respectively.
 
-      |image12|
-      
-      图 新建工程-12
 
-      |image13|
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_103.png
+    :align: center
 
-      图 新建工程-13
+可点击 Auto Connect 按钮，自动批量连接应用组件与 SecOC 组件端口。关于自动连接的规则，可参考 SWC Builder 用户手册。
 
-      |image14|
+You can click the Auto Connect button to automatically connect the application component and SecOC component ports in batches. For the rules of automatic connection, refer to the SWC Builder User Manual.
 
-      图 新建工程-14
 
-模块配置及生成代码
-------------------
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_200.png
+    :align: center
 
-该章节主要介绍SecOC模块的配置参数，列举配置项在配置界面显示的名称、可能的取值、默认的取值、参数描述及依赖关系，旨在指导用户如何使用配置工具进行SecOC模块参数的配置。
+3.2.4 Arxml文件导出 (Export of Arxml Files)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-目标：配置一组报文进行SecOC的正常收发
+将组件拖至 EcuInstance 栏后，右键点击 ECU，并选择 Create EcuExtract 选项。
 
-.. table:: 表 配置目标
+After dragging the component to the EcuInstance column, right-click the ECU and select the Create EcuExtract option.
 
-   +---------+---------+---------+------------+------------+------------+
-   | 类型    | CANID   | Date    | 新鲜度长度 | MAC值长度  | SecOCID    |
-   +---------+---------+---------+------------+------------+------------+
-   | TX      | 0x3E0   | 6Bytes  | 2Bytes     | 16Bytes    | 2Bytes     |
-   +---------+---------+---------+------------+------------+------------+
-   | RX      | 0x2E0   | 6Bytes  | 2Bytes     | 16Bytes    | 2Bytes     |
-   +---------+---------+---------+------------+------------+------------+
 
-表格名词解析如下表介绍
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_104.png
+    :align: center
 
-.. table:: 表 属性描述
+3.2.5 Os-Rte 同步 (Os-Rte Synchronization)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   +-----------+----------------------------------------------------------+
-   | UI名称    | 该配置项在配置工具界面显示的名称                         |
-   +-----------+----------------------------------------------------------+
-   | 取值范围  | 该配置项允许的取值区间                                   |
-   +-----------+----------------------------------------------------------+
-   | 默认取值  | 该配置项默认的配置值                                     |
-   +-----------+----------------------------------------------------------+
-   | 参数描述  | 该配置项在标准的AUTOSAR_EcucParamDef.arxml文件中的描述   |
-   +-----------+----------------------------------------------------------+
-   | 依赖关系  | 该配置项与其他模块或配置项的关系                         |
-   +-----------+----------------------------------------------------------+
+3.2.5.1 Arxml 文件导入 (Arxml File Import)
+******************************************************************************************
 
-Ecuc配置
---------
+在 ORIENTAIS Stuido 主界面左方，选择 MCU 芯片，右键单击弹出菜单，选择 Import 选项中的 Import EcuExtract File 选项。
 
-一帧SecOC报文对应于四组ECUC和PDUR的两组路由组，分别对应于CANIf和COM使用。
+On the left side of the ORIENTAIS Studio main interface, select the MCU chip, right-click to bring up the menu, and choose the Import EcuExtract File option under Import.
 
-EcucConfigSet
-~~~~~~~~~~~~~~
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_105.png
+    :align: center
 
-如表
-配置目标，示例中使用CANFD，数据整体长度是24Bytes（此长度不包含SecOCID）。
+右键单击 Rte 模块，选择 Open With Rte Editor，并选择 Synchronize Ecu Extract 将萃取文件内容同步至 BSW 工程内。
 
-配置Ecuc包含的发送、接收信息
+Right-click the Rte module, select Open With Rte Editor, and choose Synchronize Ecu Extract to synchronize the extracted file content into the BSW project.
 
-COM -> SecOC_Authentic_Tx -> SecOC_Secured_Tx -> SecOC_Tx
 
-SecOC_Rx -> SecOC_Secured_Rx -> SecOC_Authentic_Rx -> COM
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_106.png
+    :align: center
 
-|image15|
+3.2.5.2 Rte-Os 同步 (Rte-Os synchronization)
+**********************************************************************************************
 
-图 EcucConfigSet
+在 ORIENTAIS Stuido 主界面左方，选择 MCU 芯片，右键单击弹出菜单，选择 Configure 选项中的 Synchronized Rte/IRte-Os 选项。
 
-#. 配置COM发送、接收信息:
+On the left side of the ORIENTAIS Studio main interface, select the MCU chip, right-click to bring up the menu, and choose the Synchronized Rte/IRte-Os option under Configure.
 
-   COM_CAN1_Rx_0x2E0_SecOC/COM_CAN1_Tx_0x3E0_SecOC，长度为6
 
-#. 配置CANIf的发送、接收信息：
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_107.png
+    :align: center
 
-   CANIF_CAN1_Rx_0x2E0_SecOC/CANIF_CAN1_Tx_0x3E0_SecOC，长度为24
+选择 OS 模块，在 OsIsr 和 OsTask 中根据实际需求修改堆栈大小和任务优先级。
 
-#. 配置SecOC的加密、真实的发送、接收信息：
+Select the OS module, and modify the stack size and task priority in OsIsr and OsTask according to actual requirements.
 
-   #. 加密数据：
-   
-      CAN1_Tx_0x3E0_SecOC_Authentic/CAN1_Rx_0x2E0_SecOC_Authentic，长度为6
 
-   #. 安全数据：
-   
-      CAN1_Tx_0x3E0_SecOC_Secured/CAN1_Rx_0x2E0_SecOC_Secured，长度为24
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_108.png
+    :align: center
 
-CanIf的配置
------------
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_109.png
+    :align: center
 
-CanIfRx
-~~~~~~~~
+3.2.6 协议栈 BSW 配置 (Protocol Stack BSW Configuration)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-CanIf主要是对报文属性的定义，包含了CANID和DLC以及帧类型等重要数据。
+模块的具体配置详细介绍，参见下表内各模块配置参考文档。
 
-|image16|
+For detailed information on the specific configuration of modules, refer to the configuration reference documents for each module in the table below.
 
-图 CanIfInitCfgRX配置
 
-#. 配置接收报文的ID 0x2E0这个信息和底层的邮箱信息相匹配。
+.. list-table::
+    :header-rows: 1
 
-#. 配置帧类型是STANDARD_FD_CAN。
+    * - 模块(Module)
+      - 参考文档及其章节(Reference documents and their chapters)
+    * - Crypto
+      - Crypto_62_参考手册(Crypto_62_Reference_Manual)
+    * - CryIf
+      - CryIf_参考手册(CryIf_Reference_Manual)
+    * - Csm
+      - Csm_参考手册(Csm_Reference_Manual)
+    * - KeyM
+      - KeyM_参考手册(KeyM_Reference_Manual)
+    * - FvM
+      - FvM_参考手册(FvM_Reference_Manual)
+    * - SecOC
+      - SecOC_参考手册(SecOC_Reference_Manual)
 
-#. DLC的长度，接收数据为24字节。
+3.3 协议栈 BSW 配置 (Protocol Stack BSW Configuration)
+------------------------------------------------------------------------------------------------------------------
 
-填写接收报文的ID，确定数据帧的类型以及数据长度，选择此数据的PDUHrH，以及CanIfRxPduRef。
+参考本文档 3.2.6 节。
 
-表 CanIfRx界面配置说明
+Refer to Section 3.2.6 of this document.
 
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **UI名称**                       | **描述**                                                                   |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduCanId**              | 取值范围        | 0-0x7FF            | 默认取值         | 0x00             |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 报文的ID                                                 |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduCanIdType**          | 取值范围        | 无                 | 默认取值         | STABDARD_CAN     |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 帧类型                                                   |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduDlc**                | 取值范围        | 0-32               | 默认取值         | 8                |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 报文长度                                                 |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduUserRxIndicationUL** | 取值范围        | 无                 | 默认取值         | PDUR             |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 接收报文所属的规范类型                                   |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduHrhIdRef**           | 取值范围        | 无                 | 默认取值         | HRH              |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | Rx L-PDU所属的HRH通过该参数引用                          |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfRxPduRef**                | 取值范围        | 无                 | 默认取值         | -                |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 引用“全局”Pdu结构，以允许协调com堆栈中的句柄id           |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+----------------------------------------------------------+
 
-CanIfTx
-~~~~~~~~
+3.3.1 IRte-Os 同步 (IRte-Os Synchronization)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-|image17|
+参考本文档 3.2.5 节。
 
-图 CanIfInitCfgTX配置
+Refer to Section .2.5 of this document.
 
-#. 配置发送报文的ID 0x3E0这个信息和底层的邮箱信息相匹配。
 
-#. 配置帧类型STANDARD_FD_CAN。。
+3.4 驱动配置 (Drive Configuration)
+--------------------------------------------------------------------------
 
-填写发送报文的ID，确定数据帧的类型，选择此数据的PDUHrH，以及CanIfTxPduRef。
+无。
 
-表 CanIfTx界面配置说明
+None.
 
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **UI名称**                       | **描述**                                                                   |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduType**               | 取值范围        | 0-0x7FF            | 默认取值         | 0x00             |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 报文的ID                                                 |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduCanIdType**          | 取值范围        | 无                 | 默认取值         | STABDARD_CAN     |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 帧类型                                                   |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduType**               | 取值范围        | 无                 | 默认取值         | STATIC           |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 是否可以更改CANID                                        |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduUserRxIndicationUL** | 取值范围        | 无                 | 默认取值         | PDUR             |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 接收报文所属的规范类型                                   |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduBufferRef**          | 取值范围        | 无                 | 默认取值         | -                |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 对CanIf缓冲区配置的可配置引用                            |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+--------------------+------------------+------------------+
-| **CanIfTxPduRef**                | 取值范围        | 无                 | 默认取值         | -                |
-|                                  +-----------------+--------------------+------------------+------------------+
-|                                  | 参数描述        | 引用“全局”PDU结构，以允许协调com堆栈中的句柄id           |
-|                                  +-----------------+----------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                       |
-+----------------------------------+-----------------+----------------------------------------------------------+
 
-PDUR
-----
+3.5 配置代码生成 (Configure code generation)
+--------------------------------------------------------------------------------------------
 
-PduRBswModules
-~~~~~~~~~~~~~~~
+3.5.1 代码生成 (Code Generation)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-|image18|
+在 ORIENTAIS Stuido 主界面左方，右键单击 CRYPTO 弹出 Validate All 和 Generate All。
 
-图 PduRBswModules配置
+On the left side of the ORIENTAIS Stuido main interface, right-click CRYPTO to pop up Validate All and Generate All.
 
-#. 打开发送确认(PduRTxConfirmation)。
+左键单击 Validate All 对加密栈各配置选项进行校验，没有错误提示信息即校验通过。若有错误信息，请按照错误提示修改。
 
-#. Module引用SecOC模块。
+Left-click Validate All to validate the configuration options of the encryption stack. If there is no error prompt information, the validation is passed. If there is error information, please modify it according to the error prompt.
 
-此界面包含函数接口的宏开关以及PDU路由器模块应使用传输协议接口指定的API参数。PduRBswModuleRef需要在添加SecOC模块之后才可出现选择项。
 
-表 PduRBswModules界面配置说明
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_112.png
+    :align: center
 
-+------------------------+-----------------+--------------------+------------------+------------------+
-| **UI名称**             | **描述**                                                                   |
-+------------------------+-----------------+--------------------+------------------+------------------+
-| **PduRCancelTransmit** | 取值范围        | True / False       | 默认取值         | False            |
-|                        +-----------------+--------------------+------------------+------------------+
-|                        | 参数描述        | 取消发送函数的宏开关                                     |
-|                        +-----------------+----------------------------------------------------------+
-|                        | 依赖关系        | 无                                                       |
-+------------------------+-----------------+--------------------+------------------+------------------+
-| **PduRTxConfirmation** | 取值范围        | True / False       | 默认取值         | False            |
-|                        +-----------------+--------------------+------------------+------------------+
-|                        | 参数描述        | 发送确认函数的宏开关                                     |
-|                        +-----------------+----------------------------------------------------------+
-|                        | 依赖关系        | 无                                                       |
-+------------------------+-----------------+--------------------+------------------+------------------+
-| **PduRBswModuleRef**   | 取值范围        | 无                 | 默认取值         | 无               |
-|                        +-----------------+--------------------+------------------+------------------+
-|                        | 参数描述        | 这是对一个BSW模块配置的引用                              |
-|                        +-----------------+----------------------------------------------------------+
-|                        | 依赖关系        | 无                                                       |
-+------------------------+-----------------+----------------------------------------------------------+
+参考上述描述单独校验 SecOC 模块。
 
-PduRRoutingTables
-~~~~~~~~~~~~~~~~~~
+Refer to the above description to separately verify the SecOC module.
 
-在界面配置路由表，包含在ECUC里面配置的句柄信息以及数据流向，本文档中在此只关注SecOC报文。
 
-|image19|
+左键单击 Generate All 生成配置文件。Console 窗口输出生成的配置文件信息。
 
-图 路由表配置
+Left-click Generate All to generate the configuration file. The Console window outputs the generated configuration file information.
 
-如上述的章节（Ecuc配置）里面已经描述SecOC配置的ECUC的分组信息，在此配置发送是两组，接收是两组，分别在CanIf和COM里面进行传输，普通报文仅只有COM和CanIf两者之间传输而已，并不包含SecOC的附加信息。
+注：编译时如果出现相关符号未定义，则还需重新生成 RTE。
 
-发送路由表
-^^^^^^^^^^
+Note: If undefined symbols occur during compilation, the RTE also needs to be regenerated.
 
-发送的数据信息的传输如下图所示：
 
-|image20|
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_113.png
+    :align: center
 
-图 发送数据流
+参考上述描述单独为 SecOC 模块生成配置文件。
 
-分析路由表的配置以下：
+Referring to the above description, generate a configuration file separately for the SecOC module.
 
-一、真实数据发送PduR组
 
-源发送数据（此数据和下面的数据为一组，在COM往下发的时候传输使用，和安全的数据不一样，此为真实数据组8Bytes）。
+将 ORIENTAIS Studio 切换到 Resource 模式，即可查看生成的配置文件。
 
-|image21|
+Switch ORIENTAIS Studio to Resource mode to view the generated configuration file.
 
-图 COM发送数据流Src
 
-#. 启动传输需要打开，否则无法传输。
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_114.png
+    :align: center
 
-#. 目的PDU参考为COM来的PDU，选择COM_CAN1_Tx_0x3E0_SecOC\发送的时候数据从COM源发送真实数据到真实数据配置的ECUC\PduRSrcPdus -> PduRDestPdus
+4 协议栈代码集成注意事项 (Precautions for Protocol Stack Code Integration)
+====================================================================================================================================================
 
-表 PduRSrcPdus界面配置说明TxCom
+对于集成过程中，SecOC 特殊要求和用户经常出现的问题，归类总结形成 SecOC 集成约束清单。用户需逐一排查表中的约束项，以避免集成问题出现。
 
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **UI名称**             | **描述**                                                                             |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduUpTxConf** | 取值范围        | True / False         | 默认取值             | True                 |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 启动传输                                                           |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduRef**      | 取值范围        | 无                   | 默认取值             | 无                   |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 源PDU参考;引用唯一的PDU标识符，应使用用于请求的PDU路由器操作       |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+--------------------------------------------------------------------+
+During the integration process, special requirements for SecOC and common user issues are categorized and summarized to form a SecOC integration constraint checklist. Users need to check the constraint items in the table one by one to avoid integration problems.
 
-目的发送数据（此数据和上面的数据为一组6Bytes）
 
-|image22|
+.. list-table::
+    :header-rows: 1
 
-图 COM发送数据流Dest
+    * - 编号(Number)
+      - 类别(Category)
+      - 约束限制(Constraint limitations)
+    * - 1
+      - 初始化(Initialization)
+      - 初始化顺序从低到高，各模块初始化顺序分别为：Crypto_62_Init，CryIf_Init，Csm_Init，KeyM_Init，SecOC_Init，CDD_FVM_Init。(The initialization sequence goes from low to high, with the initialization order of each module as follows: Crypto_62_Init, CryIf_Init, Csm_Init, KeyM_Init, SecOC_Init, CDD_FVM_Init.)
+    * - 2
+      - 周期函数(Periodic function)
+      - Crypto_62_MainFunction，Csm_MainFunction，KeyM_MainFunction，SecOC_MainFunctionTx，SecOC_MainFunctionRx，CDD_FVM_MainFunctionMaster( 多主多重 )需要被周期性调度。(Crypto_62_MainFunction，Csm_MainFunction，KeyM_MainFunction，SecOC_MainFunctionTx，SecOC_MainFunctionRx，CDD_FVM_MainFunctionMaster( 多主多重 )需要被周期性调度。 (- Crypto_62_MainFunction, Csm_MainFunction, KeyM_MainFunction, SecOC_MainFunctionTx, SecOC_MainFunctionRx, CDD_FVM_MainFunctionMaster (multi-master multi-redundant) need to be scheduled periodically.))
+    * - 3
+      - 栈(Stack)
+      - 根据 SecOC 相关模块所在 OS 任务，需分配足够栈空间。(According to the OS task where the SecOC related modules are located, sufficient stack space needs to be allocated.)
+    * - 4
+      - 头文件(Header file)
+      - 添加 SecOC 相关代码之后，用户需更新集成开发工具中的头文件路径。(After adding the SecOC-related code, users need to update the header file paths in the integrated development tool.)
 
-#. 选择数据的传输方式为直接传输。
+5 协议栈调度及测试代码集成 (Protocol Stack Scheduling and Test Code Integration)
+================================================================================================================================================================
 
-#. 此路由和TP无关报文走的是If，不需勾选PduRTpThreshold。
+5.1 测试代码集成 (Test Code Integration)
+--------------------------------------------------------------------------------
 
-#. 目的PDU参考为真实PDU，选择CAN1_Tx_0x3E0_SecOC_Authentic。
+SecOC 调度集成步骤如下：
 
-表 PduRSrcPdus界面配置说明TxCom
+The steps for SecOC scheduling integration are as follows:
 
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **UI名称**                       | **描述**                                                                                                                    |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduDataProvision**     | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 指定如何提供数据:direct(作为传输调用的一部分)或via                                                        |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTpThreshold**              | 取值范围        | 0…255                             | 默认取值                          | 0                                 |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅与TP路由相关。                                                                                    |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTransmissionConfirmation** | 取值范围        | True / False                      | 默认取值                          | True                              |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅用于通信接口。传输协议模块将始终调用TxConfirmation函数                                            |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduRef**               | 取值范围        | 无                                | 默认取值                          | SecOC_Authentic_Tx0               |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 目的地PDU参考;当调用目标模块的相关函数时，由PDU路由器引用唯一的PDU标识符应使用而不是源PDU标识符           |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------------------------------------------------------------------------------+
+1.SecOC 调度集成，需要逐一排查并实现集成约束清单所罗列的问题，以避免集成出现差错。
 
-二、安全数据PduR组
+1.For SecOC scheduling integration, it is necessary to investigate and implement the issues listed in the integration constraint checklist one by one to avoid errors during integration.
 
-CAN1_Tx_0x3E0_SecOC_Secured -> CANIF_CAN1_Tx_0x3E0_SecOC为PduR的数据流向
+2.编译链接代码，将生成的 elf 文件烧写进芯片。
 
-安全PduR源目的的数据如下：
+2.Compile and link the code, and flash the generated elf file into the chip.
 
-源发送数据（此数据和下面的数据为一组，在CanIf往外发的时候传输使用，和真实的数据不一样，此为安全数据组24Bytes）。
 
-|image23|
+.. code-block:: c
 
-图 CanIf发送数据流Src
+    /* 位于 EcuM_Callout_Stubs.c, 初始化 Crypto_62、CryIf、Csm、SecOC、FVM（Located in EcuM_Callout_Stubs.c; initializes Crypto_62, CryIf, Csm, SecOC, and FVM） * /
+    void EcuM_AL_DriverInitBswM(uint8 drvInitIdx)
+    {
+        const EcuM_GenBSWPbCfgType * pbCfg = EcuM_ConfigPtr->modulePBCfg;
+        if (EcuMDriverInitListBswM_0 == drvInitIdx)
+        {
+            ...
+            
+            Crypto_62_Init(pbCfg->crypto_62Bsw0Item15PbCfg);
+            CryIf_Init(pbCfg->cryIfBsw0Item16PbCfg);
+            Csm_Init(pbCfg->csmBsw0Item17PbCfg);
+            SecOC_Init(pbCfg->secOCBsw0Item18PbCfg);
+            CDD_FVM_Init(pbCfg->cDD_FVMBsw0Item19PbCfg);
+            
+            ...
+        }
+    }
 
-#. 启动传输需要打开，否则无法传输。
+    /* 位于 BswM_Ext.c, 执行启动流程时执行（Located in BswM_Ext.c; it is executed during the startup procedure） * /
+    void UserCallout_NvM_ReadAll(void)
+    {
+        uint16 ReadAllCircle = 0;
+        uint16 Init_ReadALL_Timeout = READ_ALL_INIT_TIME;
+        NvM_RequestResultType InitNvMReadAllStatus = NVM_REQ_NOT_OK;
 
-#. PDU参考为安全的PDU，选择CAN1_Tx_0x3E0_SecOC_Secured
+        NvM_ReadAll();
+        do
+        {
+            ReadAllCircle++;
 
-表 PduRSrcPdus界面配置说明TxCanIf
+            /* 为保证读效率，需严格按照如下顺序调用（To ensure reading efficiency, they must be called strictly in the following order） */
+            NvM_MainFunction();
+            Fee_MainFunction();
+            Fls_17_Dmu_MainFunction();
 
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **UI名称**             | **描述**                                                                             |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduUpTxConf** | 取值范围        | True / False         | 默认取值             | True                 |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 启动传输                                                           |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduRef**      | 取值范围        | 无                   | 默认取值             | 无                   |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 源PDU参考;引用唯一的PDU标识符，应使用用于请求的PDU路由器操作       |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+--------------------------------------------------------------------+
+            NvM_GetErrorStatus(0,&InitNvMReadAllStatus);
+            if(Init_ReadALL_Timeout < ReadAllCircle)
+                break;
+        }while(InitNvMReadAllStatus == NVM_REQ_PENDING);
+    }
 
-安全PduR目的数据如下：
+    /* 位于 BswM_Ext.c, 执行休眠流程时执行（Located in BswM_Ext.c; it is executed during the sleep procedure） * /
+    void UserCallout_NvM_WriteAll(void)
+    {
+        uint16 WriteAllCircle = 0u;
+        uint16 Init_WriteALL_Timeout = WRITE_ALL_INIT_TIME;
+        NvM_RequestResultType InitNvMWriteAllStatus = NVM_REQ_NOT_OK;
 
-目的发送数据（此数据和上面的数据为一组24Bytes）
+        Dem_Shutdown();
+        NvM_WriteAll();
+        do
+        {
+            WriteAllCircle++;
 
-|image24|
+            /* 为保证写效率，需严格按照如下顺序调用（To ensure writing efficiency, they must be called strictly in the following order） */
+            NvM_MainFunction();
+            Fee_MainFunction();
+            Fls_17_Dmu_MainFunction();
 
-图 CanIf发送数据流Dest
+            NvM_GetErrorStatus(0,&InitNvMWriteAllStatus);
+            if(Init_WriteALL_Timeout < WriteAllCircle)
+                break;
+        }while(NVM_REQ_PENDING == InitNvMWriteAllStatus);
+    }
 
-#. 选择数据的传输方式为直接传输。
+    /* 位于 Rte.c, 周期调度 NvM_MainFunction（Located in Rte.c; NvM_MainFunction is scheduled cyclically） * /
+    TASK(iSoft_Auto_OsTask_5ms)
+    {
+        EventMaskType eventMask;
+        while (1) 
+        {
+            (void)WaitEvent(iSoft_Auto_OsEvent_5ms_0);
+            GetEvent(iSoft_Auto_OsTask_5ms, &eventMask);
 
-#. 和TP无关报文走的是If，填写0.
+            (void)ClearEvent(eventMask);
+            
+            if ((eventMask &  iSoft_Auto_OsEvent_5ms_0) != 0U )
+            {
+                (void)NvM_MainFunction();
+            }
+        }
+    }
 
-#. 目的PDU参考为CanIf的PDU，选择CANIF_CAN1_Tx_0x3E0_SecOC
+    /* 位于 Rte.c, 周期调度 SecOC_MainFunctionRx、SecOC_MainFunctionTx、Crypto_62_MainFunction、Csm_MainFunction（Located in Rte.c; periodically schedules SecOC_MainFunctionRx, SecOC_MainFunctionTx, Crypto_62_MainFunction, and Csm_MainFunction） */
+    TASK(iSoft_Auto_OsTask_10ms_BSW)
+    {
+        EventMaskType eventMask;
+        while (1) 
+        {
+            (void)WaitEvent(iSoft_Auto_OsEvent_10ms_0);
+            GetEvent(iSoft_Auto_OsTask_10ms, &eventMask);
 
-表 PduRSrcPdus界面配置说明TxCom
+            (void)ClearEvent(eventMask);
+            
+            ...
+            
+            if ((eventMask &  iSoft_Auto_OsEvent_10ms_BSW_0) != 0U )
+            {
+                SecOC_MainFunctionRx();
+            }
 
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **UI名称**                       | **描述**                                                                                                                    |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduDataProvision**     | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 指定如何提供数据:direct(作为传输调用的一部分)或via                                                        |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTpThreshold**              | 取值范围        | 0…255                             | 默认取值                          | 0                                 |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅与TP路由相关。                                                                                    |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTransmissionConfirmation** | 取值范围        | True / False                      | 默认取值                          | True                              |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅用于通信接口。传输协议模块将始终调用TxConfirmation函数                                            |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduRef**               | 取值范围        | 无                                | 默认取值                          | SecOC_Authentic_Tx0               |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 目的地PDU参考;当调用目标模块的相关函数时，由PDU路由器引用唯一的PDU标识符应使用而不是源PDU标识符           |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------------------------------------------------------------------------------+
+            /* Position:10 */
+            if ((eventMask &  iSoft_Auto_OsEvent_10ms_BSW_0) != 0U )
+            {
+                SecOC_MainFunctionTx();
+            }
 
-.. note::
-   如果已在DBC里面配置SecOC报文，需要删除工具里生成的这一层的PduR，手动的去配置。因为目前DBC需求中没有明确信息表明是SecOC报文，所以会按照非加密报文生成通信栈里面的信息，需要按照本文档写的配置说明去手动更改配置的信息（Ecuc-CanIf-PduR-COM-SecOC的顺序配置）或者在DBC中删除多余信号。
+            /* Position:11 */
+            if ((eventMask &  iSoft_Auto_OsEvent_10ms_BSW_0) != 0U )
+            {
+                Crypto_62_MainFunction();
+            }
 
-接收路由表
-^^^^^^^^^^
+            /* Position:12 */
+            if ((eventMask &  iSoft_Auto_OsEvent_10ms_BSW_0) != 0U )
+            {
+                Csm_MainFunction();
+            }
+            
+            ...
+        }
+    }
+    
+    /* 位于 Rte.c, 周期调度 RE_SendSec，以 5s 为周期发送 0x3E0 CAN 安全消息（Located in Rte.c; it periodically schedules RE_SendSec to send the 0x3E0 CAN security message every 5 seconds） */
+    TASK(iSoft_Auto_OsTask_5000ms)
+    {
+        EventMaskType eventMask;
+        while (1)
+        {
+            (void)WaitEvent(iSoft_Auto_OsEvent_5000ms_0);
+            (void)GetEvent(iSoft_Auto_OsTask_5000ms, &eventMask);
 
-接收数据信息的传输如下图所示：
+            (void)ClearEvent(eventMask);
+            
+            if ((eventMask &  iSoft_Auto_OsEvent_5000ms_0) != 0U )
+            {
+                (void)RE_SendSec();
+            }
+        }
+    }
+    
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数获取接收方向新鲜值，用于验证收到的安全消息（Located in Rte_SecOC.c; SecOC calls this function to obtain the receive-direction freshness value, which is used to verify received secure messages） */
+    Std_ReturnType Rte_Call_FreshnessManagement_GetRxFreshness_SecOC(uint16 freshnessValueId, const SecOC_FreshnessArrayType truncatedFreshnessValue, uint32 truncatedFreshnessValueLength, uint16 authVerifyAttempts, SecOC_FreshnessArrayType freshnessValue, uint32* freshnessValueLength)
+    {
+        RE_GetRxFv(freshnessValueId, truncatedFreshnessValue, truncatedFreshnessValueLength, authVerifyAttempts, freshnessValue, freshnessValueLength); 
+    }
+    
+    /* 位于 Rte_SecOC.c，SecOC 通过调用该函数将验证结果通知给 SWC（Located in Rte_SecOC.c; SecOC calls this function to notify the SWC of the verification result） */
+    Std_ReturnType Rte_Call_VerificationStatusNotification_VerifyStatus_SecOC(const SecOC_VerificationStatusType* verificationStatus)
+    {
+        RE_VerificationStatus(verificationStatus);
+    }
+    
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数获取发送方向新鲜值，用于对原始数据进行认证（Located in Rte_SecOC.c; SecOC calls this function to obtain the transmit-direction freshness value, which is used to authenticate the original data） */
+    Std_ReturnType Rte_Call_FreshnessManagement_GetTxFreshness_SecOC(uint16 freshnessValueId, SecOC_FreshnessArrayType freshnessValue, uint32* freshnessValueLength)
+    {
+        RE_GetTxFv(freshnessValueId, freshnessValue, freshnessValueLength);
+    }
 
-|image25|
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数通知 SWC 已成功发送安全消息（Located in Rte_SecOC.c; SecOC calls this function to notify the SWC that the secure message has been successfully sent） */
+    Std_ReturnType Rte_Call_FreshnessManagement_SPduTxConfirmation_SecOC(uint16 freshnessValueId)
+    {
+        RE_TxConfirmation(freshnessValueId); 
+    }
 
-图 接收数据流
+    /* 位于 SecOCApp.c，最终被 SecOC 调用，返回接收方向新鲜值（Located in SecOCApp.c; it is ultimately called by SecOC and returns the receive-direction freshness value） */
+    Std_ReturnType RE_GetRxFv(
+    uint16                         freshnessValueId,
+    const SecOC_FreshnessArrayType truncatedFreshnessValue,
+    uint32                         truncatedFreshnessValueLength,
+    uint16                         authVerifyAttempts,
+    SecOC_FreshnessArrayType       freshnessValue,
+    uint32*                        freshnessValueLength)
+    {
+        // 从 FvM 获取接收方向新鲜值（Obtain the receive-direction freshness value from FvM）
+        return CDD_FVM_GetRxFreshness(
+            freshnessValueId,
+            truncatedFreshnessValue,
+            truncatedFreshnessValueLength,
+            authVerifyAttempts,
+            freshnessValue,
+            freshnessValueLength);
+    }
+    
+    /* 位于 SecOCApp.c，最终被 SecOC 调用，返回发送方向新鲜值（Located in SecOCApp.c; it is ultimately called by SecOC and returns the transmit-direction freshness value） */
+    Std_ReturnType RE_GetTxFv(uint16 freshnessValueId, SecOC_FreshnessArrayType freshnessValue, uint32* freshnessValueLength)
+    {
+        // 从 FvM 获取发送方向新鲜值（Obtain the transmit-direction freshness value from FvM）
+        return CDD_FVM_GetTxFreshness(freshnessValueId, freshnessValue, freshnessValueLength);
+    }
+    
+    /* 位于 SecOCApp.c，最终被 SecOC 调用，通知已成功发送安全消息（Located in SecOCApp.c; it is ultimately called by SecOC to notify that the secure message has been successfully sent） */
+    Std_ReturnType RE_TxConfirmation(uint16 freshnessValueId)
+    {
+        // 通知 FvM 累加发送方向新鲜值（Notify FvM to increment the transmit-direction freshness value）
+        (void)CDD_FVM_SPduTxConfirmation(freshnessValueId);
+    }
+    
+    /* 位于 SecOCApp.c，最终被 SecOC 调用，通知对收到的安全消息的验证结果（Located in SecOCApp.c; ultimately called by SecOC to notify the verification result of received secure messages） */
+    Std_ReturnType RE_VerificationStatus(const SecOC_VerificationStatusType* verificationStatus)
+    {
+        return E_OK;
+    }
+    
+    /* 位于 SecOCApp.c，被 RTE 周期性调用，以 0x3E0 CAN 消息周期对外发送安全消息（Located in SecOCApp.c; it is called periodically by the RTE to send secure messages externally at the 0x3E0 CAN message period） */
+    void RE_SendSec(void)
+    {
+        static uint64 data = 0;
 
-路由表的配置如下：
+        Com_SendSignal(CAN1_Tx_0x3E0_Sig_1_U48_CAN1_Tx_0x3E0_SecOC, &data);
+        
+        data++;
+    }
 
-一、加密数据接收PduR组
+5.2 验证结果 (Verification Results)
+----------------------------------------------------------------------
 
-源发送数据（此数据和下面的数据为一组，在Can接收的时候传输使用，和真实的数据不一样，此为安全数据组24Bytes）。
+根据集成，开发板会以 5s 为周期对外发送安全消息：
 
-|image26|
+Based on the integration, the development board will send safety messages externally at a cycle of 5s:
 
-图 CanIf接收数据流Src
 
-#. 启动传输需要打开，否则无法传输。
 
-#. 源PDU参考为CanIf的PDU，选择CANIF_CAN1_Rx_0x2E0_SecOC
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_130.png
+    :align: center
 
-表 PduRSrcPdus界面配置说明RxCanIf
+红框部分 6 个字节是原始数据，绿框部分 2 个字节是新鲜值，蓝框部分是 MAC。
 
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **UI名称**             | **描述**                                                                             |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduUpTxConf** | 取值范围        | True / False         | 默认取值             | True                 |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 启动传输                                                           |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduRef**      | 取值范围        | 无                   | 默认取值             | 无                   |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 源PDU参考;引用唯一的PDU标识符，应使用用于请求的PDU路由器操作       |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+--------------------------------------------------------------------+
+The 6 bytes in the red box are the original data, the 2 bytes in the green box are the freshness value, and the blue box is the MAC.
 
-接收时,安全数据从CanIf源接收外部的数据，路由到SecOC安全的数据配置的ECUC。
 
-|image27|
+1.对开发板发送一条安全消息
 
-图 CanIf接收数据流Dest
+1.Send a secure message to the development board.
 
-#. 选择数据的传输方式为直接传输。
 
-#. 和TP无关报文走的是If，填写0.
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_131.png
+    :align: center
 
-#. 目的PDU参考为安全的PDU，选择CAN1_Rx_0x2E0_SecOC_Secured
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_132.png
+    :align: center    
 
-表 PduRSrcPdus界面配置说明RxCanIf
+SecOC 验证安全消息后，从安全消息中提取原始消息传递给 COM 模块。注： Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC 是因为收到 0x3E0 消息调用。   
 
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **UI名称**                       | **描述**                                                                                                                    |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduDataProvision**     | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 指定如何提供数据:direct(作为传输调用的一部分)或via                                                        |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTpThreshold**              | 取值范围        | 0…255                             | 默认取值                          | 0                                 |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅与TP路由相关。                                                                                    |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTransmissionConfirmation** | 取值范围        | True / False                      | 默认取值                          | True                              |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅用于通信接口。传输协议模块将始终调用TxConfirmation函数                                            |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduRef**               | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 目的地PDU参考;当调用目标模块的相关函数时，由PDU路由器引用唯一的PDU标识符应使用而不是源PDU标识符           |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------------------------------------------------------------------------------+
+After SecOC verifies the security message, it extracts the original message from the security message and passes it to the COM module. Note: Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC is called because the 0x3E0 message is received.
 
-二、真实数据接收PduR组
 
-这是PduR源目的的数据如下：
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_133.png
+    :align: center 
 
-源发送数据（此数据和下面的数据为一组，在COM接收的时候传输使用，和安全的数据不一样，此为安全数据组6Bytes）。
+SecOC 将对安全消息的验证结果传递给 RE_VerificationStatus 函数，verificationStatus 值为 0(SECOC_VERIFICATIONSUCCESS)，表示成功验证安全消息。
 
-|image28|
+SecOC passes the verification result of the security message to the RE_VerificationStatus function. A verificationStatus value of 0 (SECOC_VERIFICATIONSUCCESS) indicates that the security message has been successfully verified.
 
-图 COM接收数据流Src
 
-#. 启动传输需要打开，否则无法传输。
 
-#. 源PDU参考为真实的PDU，选择CAN1_Rx_0x2E0_SecOC_Authentic
+2.对开发板发送一条过时安全消息
 
-表 PduRSrcPdus界面配置说明RxCom
+2.Send an outdated security message to the development board.
 
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **UI名称**             | **描述**                                                                             |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduUpTxConf** | 取值范围        | True / False         | 默认取值             | True                 |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 启动传输                                                           |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+----------------------+----------------------+----------------------+
-| **PduRSrcPduRef**      | 取值范围        | 无                   | 默认取值             | 无                   |
-|                        +-----------------+----------------------+----------------------+----------------------+
-|                        | 参数描述        | 源PDU参考;引用唯一的PDU标识符，应使用用于请求的PDU路由器操作       |
-|                        +-----------------+--------------------------------------------------------------------+
-|                        | 依赖关系        | 无                                                                 |
-+------------------------+-----------------+--------------------------------------------------------------------+
 
-真实PduR目的的数据如下：
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_134.png
+    :align: center
 
-目的接收数据（此数据和上面的数据为一组6Bytes）
+之前对开发板发送的安全消息新鲜值为 0x37，本次发送的安全消息的新鲜值为 0x31。
 
-|image29|
+The freshness value of the security message previously sent to the development board was 0x37, and the freshness value of the security message sent this time is 0x31.
 
-图 COM接收数据流Dest
 
-#. 选择数据的传输方式为直接传输。
+程序流没有进入 Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC。
 
-#. 和TP无关报文走的是If，填写0.
+The program flow did not enter Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC.
 
-#. 目的PDU参考为COM的PDU，选择COM_CAN1_Rx_0x2E0_SecOC
 
-表 PduRDestPdus界面配置说明RxCom
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_135.png
+    :align: center
 
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **UI名称**                       | **描述**                                                                                                                    |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduDataProvision**     | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 指定如何提供数据:direct(作为传输调用的一部分)或via                                                        |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTpThreshold**              | 取值范围        | 0…255                             | 默认取值                          | 0                                 |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅与TP路由相关。                                                                                    |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRTransmissionConfirmation** | 取值范围        | True / False                      | 默认取值                          | True                              |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 此参数仅用于通信接口。传输协议模块将始终调用TxConfirmation函数                                            |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-| **PduRDestPduRef**               | 取值范围        | 无                                | 默认取值                          | 无                                |
-|                                  +-----------------+-----------------------------------+-----------------------------------+-----------------------------------+
-|                                  | 参数描述        | 目的地PDU参考;当调用目标模块的相关函数时，由PDU路由器引用唯一的PDU标识符应使用而不是源PDU标识符           |
-|                                  +-----------------+-----------------------------------------------------------------------------------------------------------+
-|                                  | 依赖关系        | 无                                                                                                        |
-+----------------------------------+-----------------+-----------------------------------------------------------------------------------------------------------+
+SecOC 将对安全消息的验证结果传递给 RE_VerificationStatus 函数，verificationStatus 值为 2(SECOC_FRESHNESSFAILURE)，表示消息不新鲜。
 
-COM
----
+SecOC passes the verification result of the security message to the RE_VerificationStatus function, with a verificationStatus value of 2 (SECOC_FRESHNESSFAILURE), indicating that the message is not fresh.
 
-DBC的配置
-~~~~~~~~~~
 
-#. TX（信号只需要定义有效数据即可，本文档采用大端法）
 
-|image30|
+3.对开发板发送一条新鲜安全消息，但在 UDE 中修改 MAC，模拟通信双方的 MAC 计算不匹配。
 
-图 TX_DBC的定义
+3.Send a fresh security message to the development board, but modify the MAC in the UDE to simulate a mismatch in MAC calculation between the communicating parties.
 
-#. RX（信号只需要定义有效数据即可，本文档采用大端法）
 
-|image31|
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_136.png
+    :align: center
 
-图 RX_DBC的定义
+本次发送的安全消息的新鲜值为 0x40。
 
-#. 附加的信息不必要占用任何的DBC里面的信息，描述包含：新鲜度、MAC、SecOCID。
+The freshness value of the security message sent this time is 0x40.
 
-ComConfig
-~~~~~~~~~~
 
-Tx信号的配置
-^^^^^^^^^^^^
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_137.png
+    :align: center
 
-CAN1_Tx_0x3E0_Sig_1_U48_CAN1_Tx_0x3E0_SecOC信号的定义
+在 Crypto_VerifyCmac 函数中修改开发板计算的 MAC： macValue 局部变量就是开发板通过 Crypto_GenerateCmac_Aes 函数计算出来的 MAC。
 
-|image32|
+Modify the MAC calculated by the development board in the Crypto_VerifyCmac function: the local variable macValue is the MAC calculated by the development board through the Crypto_GenerateCmac_Aes function.
 
-图 TX信号
 
-#. 数据的起始位和位长度可以根据DBC的导入获得，或者根据大端和小端的方式来确定，本示例使用大端配置。
+程序流没有进入 Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC。
 
-#. 信号类型采用：大端法。
+The program flow did not enter Rte_COMCbk_CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC.
 
-#. 信号的初始值：此处可人为填写，也可以在测试的时候更改这个值，验证功能，示例按照图所示字节填写即可。
 
-#. 信号类型：这个很重要，后面的测试转发报文的需要信号的类型相匹配，此选项是48Bits，选择UINT64。
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_138.png
+    :align: center
 
-表 ComConfig界面配置说明
+SecOC 将对安全消息的验证结果传递给 RE_VerificationStatus 函数，verificationStatus 值为 1(SECOC_VERIFICATIONFAILURE)，表示验证失败。
 
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| UI名称                   | 描述                                                                                                                                                                                  |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComBitPosition**       | 取值范围         | 0..4294967295                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | I-PDU内的起始位置该参数指的是I-PDU中的位置，而不是影子缓冲区中的位置如果将字节序转换配置为不透明，则参数ComBitPosition应定义第一个字节的bit0，如小端字节顺序       |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComSignalEndianness**  | 取值范围         | BIG_ENDIAN                                           | 默认取值                                             | 无                                                   |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | LITTLE_ENDIAN                                        |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | OPAQUE                                               |                                                      |                                                      |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 定义信号网络表示的字节顺序                                                                                                                                         |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComSignalInitValue**   | 取值范围         | 与信号类型有关                                       | 默认取值                                             | 0                                                    |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 此信号的初始值在UINT8_N的情况下，默认值是一个长度为ComSignalLength的字符串，所有字节都设置为0x00在UINT8_DYN的情况下，初始大小应为0                                 |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 在UINT8_N的情况下，ComSignalInitValue的长度必须与ComSignalLength的长度相同。                                                                                       |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComTransferProperty**  | 取值范围         | PENDING                                              | 默认取值                                             | PENDING                                              |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED TRIGGERED_ON_CHANGE                        |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED_ON_CHANGE_WITHOUT_REPETITION               |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED_WITHOUT_REPETITION                         |                                                      |                                                      |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 定义对此信号的写访问是否可以触发相应I-PDU的传输如果I-PDU被触发，则还取决于相应I-PDU的传输模式                                                                      |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComUpdateBitPosition** | 取值范围         | 0..4294967295                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 更新位在I-PDU内的位位置                                                                                                                                            |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComGwIPduRef**         | 取值范围         | 引用[ComIPdu]                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 引用Signal Gateway源或目的地描述的I-PDU                                                                                                                            |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+SecOC passes the verification result of the security message to the RE_VerificationStatus function, and the verificationStatus value is 1 (SECOC_VERIFICATIONFAILURE), indicating verification failure.
 
-Rx信号的配置
-^^^^^^^^^^^^
 
-CAN1_Rx_0x2E0_Sig_1_U48_CAN1_Rx_0x2E0_SecOC的定义
 
-|image33|
+6 问题调试指导 (Problem Debugging Guide)
+================================================================================
 
-图 RX信号
+6.1 在总线上看不到安全消息 (There are no secure messages on the bus)
+--------------------------------------------------------------------------------------------------------------------------------------------
 
-#. 数据的起始位和位长度可以根据DBC的导入获得，或者根据大端和小端的方式来确定，在这里采用大端法。
+如果在总线上没有安全消息，则可以通过以下时序图确认是哪一级的调用出现了问题。
 
-#. 信号类型采用：大端法。
+If there are no security messages on the bus, the following sequence diagram can be used to determine which level of the call has a problem.
 
-#. 信号的初始值：接收数据无需配置，默认即可。
+注意：①、②、③用于复用时序。
 
-#. 信号类型：这个很重要，后面的测试转发报文的需要信号的类型相匹配，此选项是48Bits，选择UINT64。
+Note: ①, ②, and ③ are used for reusing timing sequences.
 
-表 ComConfig界面配置说明R
+6.1.1 Com( IF PDU ) -> CanIf 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| UI名称                   | 描述                                                                                                                                                                                  |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComBitPosition**       | 取值范围         | 0..4294967295                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | I-PDU内的起始位置该参数指的是I-PDU中的位置，而不是影子缓冲区中的位置如果将字节序转换配置为不透明，则参数ComBitPosition应定义第一个字节的bit0，如小端字节顺序       |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComSignalEndianness**  | 取值范围         | BIG_ENDIAN                                           | 默认取值                                             | 无                                                   |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | LITTLE_ENDIAN                                        |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | OPAQUE                                               |                                                      |                                                      |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 定义信号网络表示的字节顺序                                                                                                                                         |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComSignalInitValue**   | 取值范围         | 与信号类型有关                                       | 默认取值                                             | 0                                                    |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 此信号的初始值在UINT8_N的情况下，默认值是一个长度为ComSignalLength的字符串，所有字节都设置为0x00在UINT8_DYN的情况下，初始大小应为0                                 |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 在UINT8_N的情况下，ComSignalInitValue的长度必须与ComSignalLength的长度相同。                                                                                       |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComTransferProperty**  | 取值范围         | PENDING                                              | 默认取值                                             | PENDING                                              |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED TRIGGERED_ON_CHANGE                        |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED_ON_CHANGE_WITHOUT_REPETITION               |                                                      |                                                      |
-|                          |                  |                                                      |                                                      |                                                      |
-|                          |                  | TRIGGERED_WITHOUT_REPETITION                         |                                                      |                                                      |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 定义对此信号的写访问是否可以触发相应I-PDU的传输如果I-PDU被触发，则还取决于相应I-PDU的传输模式                                                                      |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComUpdateBitPosition** | 取值范围         | 0..4294967295                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 更新位在I-PDU内的位位置                                                                                                                                            |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-| **ComGwIPduRef**         | 取值范围         | 引用[ComIPdu]                                        | 默认取值                                             | 无                                                   |
-|                          +------------------+------------------------------------------------------+------------------------------------------------------+------------------------------------------------------+
-|                          | 参数描述         | 引用Signal Gateway源或目的地描述的I-PDU                                                                                                                            |
-|                          +------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                          | 依赖关系         | 无                                                                                                                                                                 |
-+--------------------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_210.png
+    :align: center
 
-Crypto
-------
+1.Com 调用 PduR_ComTransmit 触发认证流程;
 
-CryptoDriverObjects
-~~~~~~~~~~~~~~~~~~~
+1.Com calls PduR_ComTransmit to trigger the authentication process;
 
-   设置CryptoQueueSize大小为5，选择后面设置的CryptoPrimitive.
+2.SecOC 在 Mainfunction 中进行认证;
 
-   |image34|
+2.SecOC performs authentication in Mainfunction;
 
-   图 Crypto设置
+3.SecOC 认证完成后，调用 PudR_SecOCTransmit 触发发送流程;
 
-CryptoKeyElements
-~~~~~~~~~~~~~~~~~
+3.After the SecOC certification is completed, call PudR_SecOCTransmit to trigger the transmission process;
 
-   添加密钥元素，后面的CryptoKeyTypes可选择此处设置的CryptoKeyElements作为密钥类型参考值。
+4.CanIf 调用 PduR_CanIfTxConfirmation 触发通知流程。
 
-   |image35|
+4.CanIf Calls PduR_CanIfTxConfirmation triggers the notification process.
 
-   |image36|
 
-   图 CryptoKeyElement设置
+6.1.2 Com( IF PDU ) -> CanTp
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-CryptoPrimitives
-~~~~~~~~~~~~~~~~
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_211.png
+    :align: center
 
-   设置算法类型，此处设置为AES-CMAC算法，选择算法加密服务为MAC_GENERATE。
+1.Com 调用 PduR_ComTransmit 触发认证流程;
 
-   |image37|
+1.Com calls PduR_ComTransmit to trigger the authentication process;
 
-   图 Crypto设置
+2.SecOC 在 Mainfunction 中进行认证;
 
-CryIf
------
+2.SecOC performs authentication in Mainfunction;
 
-CryIfIncludes
-~~~~~~~~~~~~~~
+3.SecOC 认证完成后，调用 PudR_SecOCTransmit 触发发送流程;
 
-   此处主要设置CryIf需要的头文件名，不需要添加.h后缀
+3.After the SecOC certification is completed, call PudR_SecOCTransmit to trigger the transmission process;
 
-   |image38|
+4.CanTp 通过 ③ 将数据发送到总线;
 
-   图 CryIf设置
+4.CanTp sends data to the bus through ③;
 
-CryIfChannel
-~~~~~~~~~~~~~
+5.CanTp 调用 PduR_CanTpTxConfirmation 触发通知流程。
 
-   选择对应的底层驱动
+5.CanTp calls PduR_CanTpTxConfirmation to trigger the notification process.
 
-   |image39|
 
-   图 CryIf设置
+6.1.2 Com( TP PDU ) -> CanTp
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-CryIfKey
-~~~~~~~~~
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_212.png
+    :align: center
 
-   添加底层驱动的密钥参考值
+1.Com 调用 PduR_ComTransmit 触发认证流程;
 
-   |image40|
+1.Com calls PduR_ComTransmit to trigger the authentication process;
 
-   图 CryIf设置
+2.SecOC 通过 PduR_SecOCTpCopyTxData 将所有待认证数据拷贝到 SecOC;
 
-Csm
----
+2.SecOC copies all data to be authenticated to SecOC via PduR_SecOCTpCopyTxData;
 
-CsmJobs
-~~~~~~~~
+3.SecOC 在 Mainfunction 中进行认证;
 
-添加密钥管理服务的任务设置
+3.SecOC performs authentication in Mainfunction;
 
-CsmJobPriority:设置任务优先级
+4.SecOC 认证完成后，调用 PudR_SecOCTransmit 触发发送流程;
 
-CsmProcessingMode:设置任务处理模式，可选择同步或者异步
+4.After the SecOC certification is completed, call PudR_SecOCTransmit to trigger the transmission process;
 
-CsmJobKeyRef:设置参考的密钥，在后面的CsmKeys中配置
+5.CanTp 通过 ③ 将数据发送到总线;
 
-CsmJobPrimitiveRef:设置任务原型，在后面的CsmPrimitives中配置
+5.CanTp sends data to the bus through ③;
 
-CsmJobQueueRef:设置任务队列，在后面的CsmQueues中配置
+6.CanTp 调用 PduR_CanTpTxConfirmation 触发通知流程。
 
-|image41|
+6.CanTp calls PduR_CanTpTxConfirmation to trigger the notification process.
 
-图 Csm设置
+6.2 swc 收不到原始消息(swc cannot receive the original message)
+----------------------------------------------------------------------------------------------------------------------------
 
-CsmKeys
-~~~~~~~~
+如果应用收不到原始消息，则可以通过以下时序图确认是哪一级的调用出现了问题。
 
-|image42|
+If the application cannot receive the original message, the following sequence diagram can be used to determine which level of the call has a problem.
 
-图 Csm设置
+注意：①、②、③用于复用时序。
 
-添加从If层设置的密钥
+Note: ①, ②, and ③ are used for reusing timing sequences.
 
-CsmPrimitives
-~~~~~~~~~~~~~~
+6.2.1 CanIf -> Com( IF PDU ) 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-设置加密原型
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_213.png
+    :align: center
 
-CsmMacGenerateAlgorithmFamily:设置加密服务的算法族
+1.CanIf 调用 PduR_CanIfRxIndication 触发验证流程;
 
-CsmMacGenerateAlgorithmKeyLength:设置MAC的长度16byte
+1.CanIf calls PduR_CanIfRxIndication to trigger the validation process;
 
-CsmMacGenerateAlgorithmMode:设置加密算法服务
+2.SecOC 在 Mainfunction 中进行验证;
 
-CsmMacGenerateResultLength:设置输出的MAC长度16bytes
+2.SecOC performs verification in Mainfunction;
 
-|image43|
+3.SecOC 验证完成后，调用 PduR_SecOCIfRxIndication 将原始数据传递给 Com.
 
-图 Csm设置
+3.After SecOC verification is complete, call PduR_SecOCIfRxIndication to pass the original data to Com.
 
-CsmQueues
-~~~~~~~~~~
+6.2.2 CanTp -> Com( IF PDU ) 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-设置Csm序列大小、If层设置的参考通道
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_214.png
+    :align: center
 
-|image44|
+1.CanTp 调用 PduR_CanTpStartOfReception 触发验证流程;
 
-图 Csm设置
+1.CanTp calls PduR_CanTpStartOfReception to trigger the validation process;
 
-SecOC
-------
+2.CanTp 调用 PduR_CanTpCopyRxData 将完整数据传递给 SecOC;
 
-Genernal
-~~~~~~~~~
+2.CanTp calls PduR_CanTpCopyRxData to pass the complete data to SecOC;
 
-|image45|
+3.SecOC 在 Mainfunction 中进行验证;
 
-图 General
+3.SecOC performs verification in Mainfunction;
 
-1. MainFunction所放置的周期，通常放在10ms里面，此处写0.01。
+4.SecOC 验证完成后，调用 PduR_SecOCIfRxIndication 将原始数据传递给 Com。
 
-表 General界面说明
+4.After SecOC verification is complete, call PduR_SecOCIfRxIndication to pass the original data to Com.
 
-+----------------------------------+----------------+--------------------+------------------+------------------+
-| **UI名称**                       | **描述**                                                                  |
-+----------------------------------+----------------+--------------------+------------------+------------------+
-| **SecOCDevErrorDetect**          | 取值范围       | True / False       | 默认取值         | False            |
-|                                  +----------------+--------------------+------------------+------------------+
-|                                  | 参数描述       | 错误检查开关，表示是否打开DET错误检查机制                |
-|                                  +----------------+----------------------------------------------------------+
-|                                  | 依赖关系       | 无                                                       |
-+----------------------------------+----------------+--------------------+------------------+------------------+
-| **SecOCMainFunctionPeriodRx/Tx** | 取值范围       | 0 .. 0.255         | 默认取值         | 无               |
-|                                  +----------------+--------------------+------------------+------------------+
-|                                  | 参数描述       | SecOC模块MainFunction的调度周期                          |
-|                                  +----------------+----------------------------------------------------------+
-|                                  | 依赖关系       | 无                                                       |
-|                                  +----------------+----------------------------------------------------------+
-|                                  | 依赖关系       | 无                                                       |
-+----------------------------------+----------------+--------------------+------------------+------------------+
-| **SecOCVersionInfoApi**          | 取值范围       | True / False       | 默认取值         | False            |
-|                                  +----------------+--------------------+------------------+------------------+
-|                                  | 参数描述       | 用于配置SecOC_GetVersionInfo函数接口是否可用             |
-|                                  +----------------+----------------------------------------------------------+
-|                                  | 依赖关系       | 无                                                       |
-+----------------------------------+----------------+----------------------------------------------------------+
 
-SecOCRxPduProcessing
-~~~~~~~~~~~~~~~~~~~~~
+6.2.3 CanTp -> Com( TP PDU ) 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-|image46|
+.. figure:: ../../_static/集成手册(Integration_Instruction_Manual)/SecOC/image_215.png
+    :align: center
 
-图 SecOCRxPduProcessings
+1.CanTp 调用 PduR_CanTpStartOfReception 触发验证流程;
 
-如上图，SecOCRxPduProcessings为SecOCRxPduProcessing对象的集合，在该对象的右键菜单中，可添加0
-.. n个SecOCRxPduProcessing对象。
+1.CanTp calls PduR_CanTpStartOfReception to trigger the validation process;
 
-|image47|
+2.PduR 调用 Com_StartOfReception  触发 Com 的接收流程;
 
-图 SecOCRxPduProcessing
+2.PduR calls Com_StartOfReception to trigger Com's reception process;
 
-#. SecOCAuthInfoTxLength：描述的是MAC的长度。
+3.CanTp 调用 PduR_CanTpCopyRxData 将完整数据传递给 SecOC;
 
-#. SecOCDataId ：和发送的ID需要一致，接收和发送是一组，具有唯一性。
+3.CanTp calls PduR_CanTpCopyRxData to pass the complete data to SecOC;
 
-#. SecOCFreshnessCounterSyncAttempts：新鲜度的尝试次数，也许会出现偶然新鲜度失败，可以通过多次尝试依旧接收报文。
+4.SecOC 在 Mainfunction 中进行验证;
 
-#. SecOCFreshnessValueId：和发送的ID需要一致，接收和发送是一组，具有唯一性。
+4.SecOC performs verification in Mainfunction;
 
-#. SecOCFreshnessValueLength：新鲜度在加密信息里所占用的长度，单位：Bits。
+5.SecOC 验证完成后，调用 PduR_SecOCTpCopyRxData 将原始数据传递给 Com.
 
-#. SecOCFreshnessValueTxLength：和SecOCFreshnessValueId保持一致即可。
+5.After SecOC verification is complete, call PduR_SecOCTpCopyRxData to pass the original data to Com.
 
-#. SecOCVerificationStatusPropagationMode：参数用于描述从SecOC模块到SWCs的每次验证尝试状态的传播，此处包含失败通知，成功通知，和不通知，为了提高代码的效率，选择NONE。
 
-#. SecOCRxAuthServiceConfigRef：算法选择，根据在Csm模块中配置的算法进行选择。
+6.3 收发双方 MAC 不匹 (MAC mismatch between sender and receiver)
+--------------------------------------------------------------------------------------------------------------------------------
 
-#. SecOCSecuredPduBuffLength：大于等于所有信息的长度即可，数组缓存SecOC报文（此例程大于16即可，单位Bytes）。
+1.确认 data id、截断 MAC 尺寸、完整新鲜值的尺寸、截断新鲜值的尺寸、双方所用算法、密钥是否匹配
 
-表 SecOCRxPduProcessing参数说明
+1.Confirm the data ID, truncated MAC size, full freshness value size, truncated freshness value size, algorithms used by both parties, and whether the keys match
 
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **UI名称**                                  | **描述**                                                                              |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCAuthInfoTxLength**                   | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了添加在Secured I-PDU后面的Authentication code的长度，单位为bit  |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCDataId**                             | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | Secured I-PDU唯一的标识符                                            |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessCounterSyncAttempts**       | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数定义了在校验Secured I-PDU失败后，尝试再校验的次数。            |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessTimestampTimePeriodFactor** | 取值范围       | 无                         | 默认取值           | 无                 |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数目前不可用，不可配置                                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessValueLength**               | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了Freshness Value的完整长度，单位为bit                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessValueTxLength**             | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了添加在Secured I-PDU后面的Freshness Value的长度，单位为bit      |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 参数描述       | 定义了用于认证和校验MAC时使用的key在本地的标识符                     |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCRxAcceptanceWindow**                 | 取值范围       | 无                         | 默认取值           | 无                 |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数目前未使用，不可配置                                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCSecondaryFreshnessValueId**          | 取值范围       | 0 .. 65535                 | 默认取值           | 0xFFFF             |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | Secondary Freshness Value的Id                                        |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCUseFreshnessTimestamp**              | 取值范围       | False                      | 默认取值           | False              |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数固定为False，不可配置                                          |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCVerificationStatusPropagationMode**  | 取值范围       | BOTH FAILURE_ONLY          | 默认取值           | NONE               |
-|                                             |                |                            |                    |                    |
-|                                             |                | NONE                       |                    |                    |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 用于定义在那种校验结果下，通知用户：                                 |
-|                                             |                |                                                                      |
-|                                             |                | BOTH： 在校验结果成功和失败时都通知用户                              |
-|                                             |                |                                                                      |
-|                                             |                | FAILURE_ONLY：只在校验失败时通知用户                                 |
-|                                             |                |                                                                      |
-|                                             |                | NONE：任何结果都不通知用户                                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCRxAuthServiceConfigRef**             | 取值范围       | Csm模块选择                | 默认取值           |                    |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 进行校验时使用的算法                                                 |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCAuthenticPduBuffLength**             | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 用于存储Authentic PDU的buffer的长度                                  |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCSecuredPduBuffLength**               | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 用于存储Secured PDU的buffer的长度                                    |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 参数描述       | CSM或CAL模块中用于提供该PDU校验服务所配置的Id                        |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCSameBufferPduRef**                   | 取值范围       | 引用到配置的samebuffer对象 | 默认取值           | 无                 |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 如果使用SameBuffer，则指向一个配置的SameBuffer对象                   |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------------------------------------------------+
+2.确认新鲜值是否同步( 多计数器 )
 
-SecOCRxAuthenticPduLayer
-^^^^^^^^^^^^^^^^^^^^^^^^^
+2.Confirm whether the freshness values are synchronized (multiple counters)
 
-|image48|
+3.利用三方工具、算法验证是哪一方的 MAC 计算有问题
 
-图 SecOCRxAuthenticPduLayer
+3.Use third-party tools and algorithms to verify which party has an issue with MAC calculation
 
-#. SecOCPduType：选择所走的协议，此例程为If。
 
-#. SecOCRxAuthenticLayerPduRef：SecOc_RxPduA。
 
-表 SecOCRxAuthenticPduLayer参数说明
+附录 A - IRTE 集成 (Appendix A - IRTE Integration)
+====================================================================================================
 
-+---------------------------------+---------------+-------------------+---------------+---------------+---------------+
-| **UI名称**                      | **描述**                                                                          |
-+---------------------------------+---------------+-------------------+-------------------------------+---------------+
-| **SecOCPduType**                | 取值范围      | SECOC_IFPDU       | 默认取值                      | SECOC_IFPDU   |
-|                                 |               |                   |                               |               |
-|                                 |               | SECOC_TPPDU       |                               |               |
-|                                 +---------------+-------------------+-------------------------------+---------------+
-|                                 | 参数描述      | 表示PDU的类型是IF PDU还是TP PDU                                   |
-|                                 +---------------+-------------------------------------------------------------------+
-|                                 | 依赖关系      | 无                                                                |
-+---------------------------------+---------------+-----------------------------------+---------------+---------------+
-| **SecOCRxAuthenticLayerPduRef** | 取值范围      | ECUC中定义的PDU                   | 默认取值      | 无            |
-|                                 +---------------+-----------------------------------+---------------+---------------+
-|                                 | 参数描述      | SecOCRxAuthenticPduLayer对应的PDU                                 |
-|                                 +---------------+-------------------------------------------------------------------+
-|                                 | 依赖关系      | 无                                                                |
-+---------------------------------+---------------+-------------------------------------------------------------------+
+在集成 IRTE 的情况下，应用组件与服务组件端口未连接，所以需要我们手动在 IRTE 生成的函数中调用应用组件的 runnable，或直接调用 FvM 的接口。 
 
-SecOCRxSecuredPduLayer
-^^^^^^^^^^^^^^^^^^^^^^^
+In the case of integrating IRTE, the ports of the application component and the service component are not connected, so we need to manually call the runnable of the application component in the function generated by IRTE, or directly call the interface of FvM.
 
-SecOCRxSecuredLayerPduRef：SecOc_RxPduS。
 
-|image49|
+.. code-block:: c
 
-图 SecOCRxSecuredPduLayer
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数获取接收方向新鲜值，用于验证收到的安全消息（Located in Rte_SecOC.c; SecOC calls this function to obtain the receive-direction freshness value, which is used to verify received secure messages） */
+    Std_ReturnType Rte_Call_FreshnessManagement_GetRxFreshness(
+        uint16 freshnessValueId,
+        const uint8 * truncatedFreshnessValue,
+        uint32 truncatedFreshnessValueLength,
+        uint16 authVerifyAttempts,
+        uint8 * freshnessValue,
+        uint32 * freshnessValueLength
+    )
+    {
+        /** DO NOT CHANGE THIS COMMENT!
+        * <USERBLOCK Rte_Call_FreshnessManagement_GetRxFreshness>
+        */
+        
+        return CDD_FVM_GetRxFreshness(
+            freshnessValueId,
+            truncatedFreshnessValue,
+            truncatedFreshnessValueLength,
+            authVerifyAttempts,
+            freshnessValue,
+            freshnessValueLength);
+            
+        /** DO NOT CHANGE THIS COMMENT!
+        * </USERBLOCK>
+        */
+    }
 
-表 SecOCRxSecuredPduLayer参数说明
-
-+----------------------------+----------------+--------------------+-----------------+-----------------+
-| **UI名称**                 | **描述**                                                                |
-+----------------------------+----------------+--------------------+-----------------+-----------------+
-| **SecOCRxSecuredPduLayer** | 取值范围       | ECUC中定义的PDU    | 默认取值        | 无              |
-|                            +----------------+--------------------+-----------------+-----------------+
-|                            | 参数描述       | SecOCRxSecuredPduLayer对应的PDU                        |
-|                            +----------------+--------------------------------------------------------+
-|                            | 依赖关系       | 无                                                     |
-+----------------------------+----------------+--------------------------------------------------------+
-
-SecOCTxPduProcessing
-~~~~~~~~~~~~~~~~~~~~~
-
-|image50|
-
-图 SecOCTxPduProcessings
-
-如上图，SecOCTxPduProcessings为SecOCTxPduProcessing对象的集合，在该对象的右键菜单中，可添加0
-.. n个SecOCTxPduProcessing对象。
-
-|image51|
-
-图 SecOCTxPduProcessing
-
-#. SecOCAuthInfoTxLength：描述的是MAC的长度。
-
-#. SecOCDataId ：和发送的ID需要一致，接收和发送是一组，具有唯一性。
-
-#. SecOCAuthenticationBuildAttempts：新鲜度的尝试次数，也许会出现偶然新鲜度失败，可以通过多次尝试依旧接收报文。
-
-#. SecOCFreshnessValueId：和发送的ID需要一致，接收和发送是一组，具有唯一性。
-
-#. SecOCFreshnessValueLength：新鲜度在加密信息里所占用的长度，单位：Bits。
-
-#. SecOCFreshnessValueTruncLength：和SecOCFreshnessValueLength保持一致即可。
-
-#. SecOCAuthenticPduBuffLength：大于等于真实信息的长度即可，数组缓存SecOC报文（此例程大于8即可，单位Bytes）。
-
-#. SecOCSecuredPduBuffLength：大于等于所有信息的长度即可，数组缓存SecOC报文（此例程大于16即可，单位Bytes）。
-
-#. SecOCTxAuthServiceConfigRef：算法选择，从Csm中选择对应的CsmJob。
-
-表 SecOCTxPduProcessing参数说明
-
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **UI名称**                                  | **描述**                                                                              |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCAuthInfoTxLength**                   | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了添加在Secured I-PDU后面的Authentication code的长度，单位为bit  |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCAuthenticationRetries**              | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了在生成认证信息失败后再次尝试的次数                             |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCDataId**                             | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | Secured I-PDU唯一的标识符                                            |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessTimestampTimePeriodFactor** | 取值范围       | 无                         | 默认取值           | 无                 |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数目前不可用，不可配置                                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessValueLength**               | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了Freshness Value的完整长度，单位为bit                           |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCFreshnessValueTxLength**             | 取值范围       | 0 .. 64                    | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了添加在Secured I-PDU后面的Freshness Value的长度，单位为bit      |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCKeyId**                              | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 定义了用于认证和校验MAC时使用的key在本地的标识符                     |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCUseFreshnessTimestamp**              | 取值范围       | False                      | 默认取值           | False              |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 该参数固定为False，不可配置                                          |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCAuthenticPduBuffLength**             | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 用于存储Authentic PDU的buffer的长度                                  |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCSecuredPduBuffLength**               | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 用于存储Secured PDU的buffer的长度                                    |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCCsmCalCfgId**                        | 取值范围       | 0 .. 65535                 | 默认取值           | 0                  |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | Csm或CAL模块中用于提供该PDU校验服务所配置的Id                        |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCRxAuthServiceConfigRef**             | 取值范围       | SECOC_CALMAC               | 默认取值           | SECOC_CSMMAC       |
-|                                             |                |                            |                    |                    |
-|                                             |                | SECOC_CALSIGNATURE         |                    |                    |
-|                                             |                |                            |                    |                    |
-|                                             |                | SECOC_CSMMAC               |                    |                    |
-|                                             |                |                            |                    |                    |
-|                                             |                | SECOC_CSMSIGNATURE         |                    |                    |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 进行校验时使用的算法                                                 |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------+--------------------+--------------------+
-| **SecOCSameBufferPduRef**                   | 取值范围       | 引用到配置的samebuffer对象 | 默认取值           | 无                 |
-|                                             +----------------+----------------------------+--------------------+--------------------+
-|                                             | 参数描述       | 如果使用SameBuffer，则指向一个配置的SameBuffer对象                   |
-|                                             +----------------+----------------------------------------------------------------------+
-|                                             | 依赖关系       | 无                                                                   |
-+---------------------------------------------+----------------+----------------------------------------------------------------------+
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数获取发送方向新鲜值，用于对原始数据进行认证（Located in Rte_SecOC.c; SecOC calls this function to obtain the transmit-direction freshness value, which is used to authenticate the original data） */
+    Std_ReturnType Rte_Call_FreshnessManagement_GetTxFreshness(
+        uint16 freshnessValueId,
+        uint8 * freshnessValue,
+        uint32 * freshnessValueLength
+    )
+    {
+        /** DO NOT CHANGE THIS COMMENT!
+        * <USERBLOCK Rte_Call_FreshnessManagement_GetTxFreshness>
+        */
+        
+        return CDD_FVM_GetTxFreshness(freshnessValueId, freshnessValue, freshnessValueLength);
+        
+        /** DO NOT CHANGE THIS COMMENT!
+        * </USERBLOCK>
+        */
+    }
 
-SecOCTxAuthenticPduLayer
-^^^^^^^^^^^^^^^^^^^^^^^^^
+    /* 位于 Rte_SecOC.c，SecOC 调用该函数通知 FvM 已成功发送安全消息（Located in Rte_SecOC.c; SecOC calls this function to notify FvM that the secure message has been successfully sent） */
+    Std_ReturnType Rte_Call_FreshnessManagement_SPduTxConfirmation(uint16 freshnessValueId)
+    {
+        /** DO NOT CHANGE THIS COMMENT!
+        * <USERBLOCK Rte_Call_FreshnessManagement_SPduTxConfirmation>
+        */
+        
+        (void)CDD_FVM_SPduTxConfirmation(freshnessValueId);
+        
+        /** DO NOT CHANGE THIS COMMENT!
+        * </USERBLOCK>
+        */
+    }
 
-|image52|
+    /* 位于 Rte_SecOC.c，SecOC 通过调用该函数将验证结果通知给 SWC（Located in Rte_SecOC.c; SecOC notifies the SWC of the verification result by calling this function） */
+    Std_ReturnType Rte_Call_VerificationStatusNotification_VerifyStatus(const SecOC_VerificationStatusType * verificationStatus)
+    {
+        /** DO NOT CHANGE THIS COMMENT!
+        * <USERBLOCK Rte_Call_VerificationStatusNotification_VerifyStatus>
+        */
+        
+        return E_OK;
+        
+        /** DO NOT CHANGE THIS COMMENT!
+        * </USERBLOCK>
+        */
+    }
 
-图 SecOCTxAuthenticPduLayer
 
-#. SecOCPduType：选择所走的协议，此例程为If。
 
-#. SecOCTxAuthenticLayerPduRef：SecOc_TxPduA。
 
-表 SecOCTxAuthenticPduLayer参数说明
 
-+---------------------------------+----------------+--------------------+-----------------+-----------------+
-| **UI名称**                      | **描述**                                                                |
-+---------------------------------+----------------+--------------------+-----------------+-----------------+
-| **SecOCPduType**                | 取值范围       | SECOC_IFPDU        | 默认取值        | SECOC_IFPDU     |
-|                                 |                |                    |                 |                 |
-|                                 |                | SECOC_TPPDU        |                 |                 |
-|                                 +----------------+--------------------+-----------------+-----------------+
-|                                 | 参数描述       | 表示PDU的类型是IF PDU还是TP PDU                        |
-|                                 +----------------+--------------------------------------------------------+
-|                                 | 依赖关系       | 无                                                     |
-+---------------------------------+----------------+--------------------+-----------------+-----------------+
-| **SecOCTxAuthenticLayerPduRef** | 取值范围       | ECUC中定义的PDU    | 默认取值        | 无              |
-|                                 +----------------+--------------------+-----------------+-----------------+
-|                                 | 参数描述       | SecOCTxAuthenticPduLayer对应的PDU                      |
-|                                 +----------------+--------------------------------------------------------+
-|                                 | 依赖关系       | 无                                                     |
-+---------------------------------+----------------+--------------------------------------------------------+
-
-SecOCTxSecuredPduLayer
-^^^^^^^^^^^^^^^^^^^^^^^
-
-|image53|
-
-图 SecOCTxSecuredPduLayer
-
-SecOCTxSecuredLayerPduRef：SecOc_TxPduS。
-
-表 SecOCTxSecuredPduLayer参数说明
-
-+----------------------------+----------------+--------------------+-----------------+-----------------+
-| **UI名称**                 | **描述**                                                                |
-+----------------------------+----------------+--------------------+-----------------+-----------------+
-| **SecOCTxSecuredPduLayer** | 取值范围       | ECUC中定义的PDU    | 默认取值        | 无              |
-|                            +----------------+--------------------+-----------------+-----------------+
-|                            | 参数描述       | SecOCTxSecuredPduLayer对应的PDU                        |
-|                            +----------------+--------------------------------------------------------+
-|                            | 依赖关系       | 无                                                     |
-+----------------------------+----------------+--------------------------------------------------------+
-
-代码例程
-========
-
-代码结构
---------
-
-示例集成通讯安全模块代码框架如下：
-
-|image54|
-
-图 代码框架
-
-源代码调度集成
---------------
-
-   包含了模块初始化和Csm密钥的有效性验证。
-
-   |image55|
-
-   图 代码初始化
-
-信息的加密和解密是下函数，放置在5ms周期里面，进行周期的处理发送和接收的SecOC报文。
-
-|image56|
-
-图 周期处理函数
-
-测试结果
---------
-
-发送测试
-~~~~~~~~
-
-需要在Rte_SecOC.c的函数FreshnessManagement_GetTxFreshness中添加对入参freshnessValue的操作，作为观察周期发送的新鲜度值的依据，以下为一个简单的周期更新计算方法：
-
-|image57|
-
-在CAN监测工具里面观察数据新鲜度的变化是否连续。新鲜度在本例程里占2Bytes，在真实数据的后面。
-
-|image58|
-
-图 发送报文验证
-
-接收测试
-~~~~~~~~
-
-向对应的SecOC邮箱发送一条报文，检查是否可以进对应的SecOC_RxIndication。
-
-收到校验通过的报文后，可进入COM配置中信号接收callout函数。
-
-|image59|
-
-图 配置测试用callout函数
-
-|image60|
-
-图 接收报文验证
-
-.. |image1| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image2.png
-   :width: 5.76736in
-   :height: 3.13472in
-.. |image2| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image3.png
-   :width: 5.76597in
-   :height: 5.09931in
-.. |image3| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image4.png
-   :width: 4.76111in
-   :height: 4.60347in
-.. |image4| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image5.png
-   :width: 4.44792in
-   :height: 3.69375in
-.. |image5| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image6.png
-   :width: 4.28542in
-   :height: 2.54097in
-.. |image6| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image7.png
-   :width: 4.10139in
-   :height: 2.58194in
-.. |image7| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image8.png
-   :width: 3.97917in
-   :height: 3.06597in
-.. |image8| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image9.png
-   :width: 2.56111in
-   :height: 2.42917in
-.. |image9| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image10.png
-   :width: 2.66736in
-   :height: 4.50833in
-.. |image10| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image11.png
-   :width: 2.46501in
-   :height: 2.01876in
-.. |image11| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image12.png
-   :width: 5.65283in
-   :height: 3.25965in
-.. |image12| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image13.png
-   :width: 3.44522in
-   :height: 2.66342in
-.. |image13| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image14.png
-   :width: 5.98979in
-   :height: 2.11824in
-.. |image14| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image15.png
-   :width: 3.05931in
-   :height: 3.44533in
-.. |image15| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image16.png
-   :width: 4.45069in
-   :height: 4.45069in
-.. |image16| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image17.png
-   :width: 5.76667in
-   :height: 3.26806in
-.. |image17| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image18.png
-   :width: 5.76389in
-   :height: 3.19028in
-.. |image18| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image19.png
-   :width: 5.76181in
-   :height: 3.32222in
-.. |image19| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image20.png
-   :width: 4.97639in
-   :height: 5.56806in
-.. |image20| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image21.png
-   :width: 8.26736in
-   :height: 2.83542in
-.. |image21| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image22.png
-   :width: 5.76319in
-   :height: 2.8375in
-.. |image22| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image23.png
-   :width: 5.75833in
-   :height: 3.04792in
-.. |image23| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image24.png
-   :width: 5.75417in
-   :height: 2.9875in
-.. |image24| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image25.png
-   :width: 5.75972in
-   :height: 3.03403in
-.. |image25| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image26.png
-   :width: 8.26736in
-   :height: 2.83542in
-.. |image26| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image27.png
-   :width: 5.76111in
-   :height: 2.95833in
-.. |image27| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image28.png
-   :width: 5.75833in
-   :height: 3.04306in
-.. |image28| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image29.png
-   :width: 5.7625in
-   :height: 3.04306in
-.. |image29| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image30.png
-   :width: 5.7625in
-   :height: 3.11806in
-.. |image30| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image31.png
-   :width: 5.76667in
-   :height: 1.40139in
-.. |image31| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image32.png
-   :width: 5.76111in
-   :height: 1.40694in
-.. |image32| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image33.png
-   :width: 5.75278in
-   :height: 3.03611in
-.. |image33| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image34.png
-   :width: 5.75694in
-   :height: 3.24028in
-.. |image34| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image35.png
-   :width: 5.75625in
-   :height: 3.71667in
-.. |image35| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image36.png
-   :width: 5.76528in
-   :height: 3.56319in
-.. |image36| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image37.png
-   :width: 5.76458in
-   :height: 3.55in
-.. |image37| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image38.png
-   :width: 5.75694in
-   :height: 3.62847in
-.. |image38| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image39.png
-   :width: 4.66461in
-   :height: 1.10956in
-.. |image39| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image40.png
-   :width: 5.76458in
-   :height: 1.30069in
-.. |image40| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image41.png
-   :width: 5.76458in
-   :height: 1.1875in
-.. |image41| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image42.png
-   :width: 5.37611in
-   :height: 2.10642in
-.. |image42| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image43.png
-   :width: 4.94861in
-   :height: 1.21319in
-.. |image43| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image44.png
-   :width: 5.76458in
-   :height: 3.44444in
-.. |image44| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image45.png
-   :width: 5.75694in
-   :height: 3.57361in
-.. |image45| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image46.png
-   :width: 2.19375in
-   :height: 2.61875in
-.. |image46| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image47.png
-   :width: 2.28034in
-   :height: 1.0297in
-.. |image47| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image48.png
-   :width: 5.75625in
-   :height: 3.52361in
-.. |image48| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image49.png
-   :width: 5.75694in
-   :height: 1.82639in
-.. |image49| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image50.png
-   :width: 5.75833in
-   :height: 2.00556in
-.. |image50| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image51.png
-   :width: 3.24653in
-   :height: 1.55903in
-.. |image51| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image52.png
-   :width: 5.76667in
-   :height: 3.53056in
-.. |image52| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image53.png
-   :width: 5.75486in
-   :height: 1.88125in
-.. |image53| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image54.png
-   :width: 5.76319in
-   :height: 2.02292in
-.. |image54| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image55.png
-   :width: 4.48958in
-   :height: 3.73958in
-.. |image55| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image56.png
-   :width: 5.76111in
-   :height: 5.99167in
-.. |image56| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image57.png
-   :width: 5.76111in
-   :height: 5.88056in
-.. |image57| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image58.png
-   :width: 5.9625in
-   :height: 2.21528in
-.. |image58| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image59.png
-   :width: 7.9625in
-   :height: 6.21528in
-.. |image59| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image60.png
-   :width: 3.9625in
-   :height: 2.21528in
-.. |image60| image:: /_static/集成手册(Integration_Instruction_Manual)/集成手册_SecOC/image61.png
-   :width: 3.9625in
-   :height: 2.21528in
+
+
+
+

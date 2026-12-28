@@ -1,4 +1,4 @@
-========================
+﻿========================
 LinIf
 ========================
 
@@ -66,55 +66,56 @@ LinIf
      - AUTOSAR_SWS_PDURouter.pdf 
      - R23-11
 
-术语与简写 (Terms and Abbreviations)
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 缩写词(Abbreviation)
-     - 英文全称(Full English name)
-     - 中文解释(Chinese explanation)
+   * - 简写(Abbreviation)
+     - 全称(Full name)
+     - 解释(Explain)
    * - LIN 
      - Local Interconnect Network 
-     - 局域互联网络 
+     - 局域互联网络(Local Interconnect Network)
    * - LinIf
      - LIN Interface 
-     - LIN 接口层  
+     - LIN 接口层(LIN Interface Layer)
    * - LinSM 
      - LIN State Manager  
-     - LIN 状态管理器 
+     - LIN 状态管理器(LIN State Manager)
    * - PDU 
      - Protocol Data Unit   
-     - 协议数据单元   
+     - 协议数据单元(Protocol Data Unit)
    * - PID 
      - Protected ID   
-     - 受保护的ID
+     - 受保护的ID(Protected ID)
    * - LIN TP 
      - LIN Transport Protocol LIN   
-     - 传输层协议    
+     - 传输层协议(Transport Layer Protocol)
    * - NAD 
      - Node Address.Each slave in LIN must have a unique NAD.  
-     - 节点地址。每个从节点必须有唯一的地址。   
+     - 节点地址。每个从节点必须有唯一的地址(Node address. Each slave node must have a unique address.).
    * - SF  
      - Single Frame in LIN TP   
-     - LIN 传输层协议中的单帧    
+     - LIN 传输层协议中的单帧(Single frame in the LIN transport layer protocol)
    * - FF   
      - First Frame in LIN TP 
-     - LIN 传输层协议中的首帧  
+     - LIN 传输层协议中的首帧(First frame in the LIN transport layer protocol)
    * - CF  
      - Continuous Frame in LIN TP   
-     - LIN 传输层协议中的后续帧  
+     - LIN 传输层协议中的后续帧(Consecutive frame in the LIN transport layer protocol)
    * - MRF  
      - Master Request Frame   
-     - 主节点请求帧    
+     - 主节点请求帧(Master Request Frame)
    * - SRF    
      - SRF Slave Response Frame  
-     - 从节点应答帧    
+     - 从节点应答帧(Slave Response Frame)
 
 简介 (Introduction)
 ==================================
@@ -455,7 +456,7 @@ None
    * - LinIf_MemMap.h
      - LinIf 模块函数和变量存储位置定义文件。(Storage position definition files of functions and variables for the LinIf module.)
    * - LinIf.h
-     - LinIf 模块头文件，通过加载该头文件访问LinIf(包括LinTp)公开的函数和数据类型。(外部模块使用时只需要加载 LinIf.h， LinTp.h包含在 LinIf.h 中)。(LinIf module header file; access the public functions and data types of LinIf by loading this header file) (External modules only need to load LinIf.h, as LinTp.h is included within LinIf.h.)
+     - LinIf 模块头文件，通过加载该头文件访问LinIf(包括LinTp)公开的函数和数据类型。(外部模块使用时只需要加载 LinIf.h， LinTp.h包含在 LinIf.h 中).(LinIf module header file; access the public functions and data types of LinIf by loading this header file) (External modules only need to load LinIf.h, as LinTp.h is included within LinIf.h.)
    * - LinIf.c
      - LinIf 模块实现源文件， 各 API 实现在该文件中。(LinIf module implementation source file; various APIs are implemented in this file.)
    * - LinIf_Master.c
@@ -684,7 +685,7 @@ LinIfGeneral
 |                    | 依赖关系（Dependence）            | 无(None)                                                                                                                                                                                      |
 +--------------------+-----------------------------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------+-------------------------------------------+
 
-LinIf模块配置LinDriver API
+LinIf模块配置LinDriver API(Configuration of the LinDriver API in the LinIf Module)
 ------------------------------------------------------------------------------------------------------------------------
 .. figure:: /_static/参考手册(Module_Reference_Manual)/LinIf/LinIfLinDrvCfg.png
    :alt: LinIfLinDrvCfg

@@ -1,4 +1,4 @@
-====================
+﻿====================
 Dlt
 ====================
 
@@ -89,21 +89,21 @@ Dlt
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ==================================================================
 
 
-术语 Terms
+术语(Term)
 ------------------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Log and trace message
      - 日志和跟踪消息，包含描述软件中日志跟踪事件的所有数据和选项。由消息头和有效载荷组成。(Logs and trace messages, including all data and options describing log trace events in the software.) It consists of message header and payload.
@@ -118,10 +118,10 @@ Dlt
      - 包含通过VFB传递信息的跟踪消息。(It contains trace messages transmitted via VFB.)
 
    * - ECU ID
-     - ECU的名称标识，由4个8位ASCII字符组成(例如：ABS0或COMB)。(The name identifier of the ECU; it consists of four 8-bit ASCII characters (e.g. ABS0 or COMB).)
+     - ECU的名称标识，由4个8位ASCII字符组成(例如：ABS0或COMB).(The name identifier of the ECU; it consists of four 8-bit ASCII characters (e.g. ABS0 or COMB).)
 
    * - Session
-     - 日志/跟踪消息源的逻辑实体。当应用/SW-C被多次实例化时，每个实例会获得全局唯一的会话ID。一个应用/SW-C可同时拥有多个日志/跟踪会话(通过多个打开的Dlt端口)。由于AUTOSAR未规定SW-C的会话ID，应使用端口定义的参数值。(The logical entity of the log/trace message source.) When the application/SW-C is instantiated for many times, each instance will obtain a globally unique session ID. An application/SW-C can have several log/trace sessions simultaneously (via multiple opened Dlt ports). AUTOSAR does not specify the session ID for SW-C, so the parameter values defined by port should be used.
+     - 日志/跟踪消息源的逻辑实体。当应用/SW-C被多次实例化时，每个实例会获得全局唯一的会话ID。一个应用/SW-C可同时拥有多个日志/跟踪会话(通过多个打开的Dlt端口).由于AUTOSAR未规定SW-C的会话ID，应使用端口定义的参数值。(The logical entity of the log/trace message source.) When the application/SW-C is instantiated for many times, each instance will obtain a globally unique session ID. An application/SW-C can have several log/trace sessions simultaneously (via multiple opened Dlt ports). AUTOSAR does not specify the session ID for SW-C, so the parameter values defined by port should be used.
 
    * - Session ID
      - 日志/跟踪会话的唯一标识编号。(Unique identification number for the log/trace session.)
@@ -155,72 +155,73 @@ Dlt
    * - External client
      - 外部工具，用于控制、监视和存储ECU通过Dlt模块提供的日志/跟踪消息。(External tools, which are used for controlling, monitoring and storing log/trace messages provided by ECU through Dlt module.)
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
-   * - 简写 (Abbreviation)
+   * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - APID
      - Application ID
-     - Application 标识符
+     - Application 标识符(Application Identifier)
    * - CTID
      - Context ID
-     - 上下文标识符
+     - 上下文标识符(Context Identifier)
    * - DLT
      - Diagnostic Log and Trace
-     - 诊断日志与跟踪
+     - 诊断日志与跟踪(Diagnostic Log and Trace)
    * - MCNT
      - Message Counter
-     - 消息计数器
+     - 消息计数器(Message Counter)
    * - MSBF
      - Most Significant Byte First
-     - 最高有效字节优先
+     - 最高有效字节优先(Most Significant Byte First)
    * - MSBI
      - Message Bus Info
-     - 消息总线信息
+     - 消息总线信息(Message Bus Information)
    * - MSCI
      - Message Control Info
-     - 消息控制信息
+     - 消息控制信息(Message Control Information)
    * - MSLI
      - Message Log Info
-     - 消息日志信息
+     - 消息日志信息(Message Log Information)
    * - MSTP
      - Message Type
-     - 消息类型
+     - 消息类型(Message Type)
    * - MSTI
      - Message Trace Info
-     - 消息跟踪信息
+     - 消息跟踪信息(Message Trace Information)
    * - NOAR
      - Number of Arguments
-     - 参数数量
+     - 参数数量(Number of Arguments)
    * - STMS
      - Timestamp
-     - 时间戳
+     - 时间戳(Timestamp)
    * - UEH
      - Use Extended Header
-     - 使用扩展头
+     - 使用扩展头(Use Extended Header)
    * - VERB
      - Verbose
-     - 详细模式
+     - 详细模式(Verbose Mode)
    * - VERS
      - Version Number
-     - 版本号
+     - 版本号(Version Number)
    * - WEID
      - With ECU ID
-     - 包含ECU标识符
+     - 包含ECU标识符(With ECU ID)
    * - WSID
      - With Session ID
-     - 包含会话标识符
+     - 包含会话标识符(With Session ID)
    * - WTMS
      - With Timestamp
-     - 包含时间戳
+     - 包含时间戳(With Timestamp)
 
 
 简介 Introduction
@@ -681,7 +682,7 @@ None
 
    * - Gpt_EnableNotification
      - Gpt.h
-     - 启用指定定时器通道的中断通知功能(适用于正常模式)。(Enable the interruption notification function for the specified timer channel (applicable to normal mode).)
+     - 启用指定定时器通道的中断通知功能(适用于正常模式).(Enable the interruption notification function for the specified timer channel (applicable to normal mode).)
 
    * - Gpt_StartTimer
      - Gpt.h

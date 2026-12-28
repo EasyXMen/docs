@@ -1,4 +1,4 @@
-====================
+﻿====================
 EthIf
 ====================
 
@@ -69,20 +69,21 @@ EthIf
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ==================================================================
 
 
-术语 Terms
+术语(Term)
 ------------------------------------------------------------------------------------------------------------------
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Eth
      - 以太网控制器驱动程序(AUTOSAR BSW 模块)(Ethernet Controller Driver (AUTOSAR BSW Module))
@@ -108,53 +109,54 @@ EthIf
    * - OA TC10
      - OPEN Alliance TC10 规范(OPEN Alliance TC10 Specification)
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - IP
      - Internet Protocol
-     - 网际互连协议
+     - 网际互连协议(Internet Protocol)
 
    * - MCG
      - Module Configuration Generator
-     - 模块配置与生成器
+     - 模块配置与生成器(Module Configuration and Generator)
 
    * - MII
      - Media Independent Interface (standardized Interface provided by Ethernet controllers to access Ethernet transceivers)
-     - 媒介独立接口
+     - 媒介独立接口(Media Independent Interface)
 
    * - RSSI
      - Received Signal Strength Indicator
-     - 接收信号强度指示
+     - 接收信号强度指示(Received Signal Strength Indication)
 
    * - TCP
      - Transmission Control Protocol
-     - 传输控制协议
+     - 传输控制协议(Transmission Control Protocol)
 
    * - TCP/IP Stack
      - Ethernet communication stack
-     - 传输控制与网际互联协议栈
+     - 传输控制与网际互联协议栈(TCP/IP protocol stack)
 
    * - VLAN
      - Virtual Local Area Network
-     - 虚拟局域网
+     - 虚拟局域网(Virtual Local Area Network)
 
    * - WEth
      - Wireless Ethernet Driver
-     - 无线以太网驱动
+     - 无线以太网驱动(Wireless Ethernet Driver)
 
    * - WEthTrcv
      - Wireless Ethernet Transceiver Driver
-     - 无线以太网收发器驱动
+     - 无线以太网收发器驱动(Wireless Ethernet Transceiver Driver)
 
 
 简介 Introduction

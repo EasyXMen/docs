@@ -1,4 +1,4 @@
-===================
+﻿===================
 Crc
 ===================
 
@@ -55,31 +55,26 @@ Crc
 ========================================
 
 
-术语(Terms)
----------------
-
-None
-
-
-简写(Abbreviations)
+简写(Abbreviation)
 ---------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name) 
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CRC
      - Cyclic Redundancy Check
-     - 循环冗余校验
+     - 循环冗余校验(Cyclic Redundancy Check)
 
    * - ALU
      - Arithmetic Logic Unit
-     - 算术逻辑单元
+     - 算术逻辑单元(Arithmetic Logic Unit)
 
 简介(Introduction)
 ============================

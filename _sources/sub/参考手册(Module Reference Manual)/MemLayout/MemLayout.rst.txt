@@ -1,4 +1,4 @@
-===================
+﻿===================
 MemLayout
 ===================
 
@@ -52,26 +52,20 @@ MemLayout
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ----------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 20 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - **术语(Term)**
-     - **解释(Explanation)**
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - 内存映射(Memory Mapping)
      - 代码和数据映射到特定内存段的机制(A mechanism for mapping code and data to specific memory segments)
-
-简写(Abbreviations)
----------------------------
-
-None
-
 
 简介(Introduction)
 =============================

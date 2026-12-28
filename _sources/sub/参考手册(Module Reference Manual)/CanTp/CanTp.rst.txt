@@ -1,4 +1,4 @@
-====================
+﻿====================
 CanTp
 ====================
 
@@ -74,17 +74,17 @@ CanTp
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ---------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
    * - Extended addressing format
      - 扩展寻址格式(Extended addressing format)
    * - Functional addressing
@@ -105,27 +105,28 @@ CanTp
      - 传输协议通信会话(Transport protocol communication session)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 -----------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
    * - I-
      - AUTOSAR COM Interaction Layer
-     - 交互层
+     - 交互层(Interaction Layer)
    * - L-
      - Relative to the CAN Interface module which is equivalent to the Logical Link Control \
        (the upper part of the Data Link Layer - the lower part is called Media Access Control)
-     - 数据链路层
+     - 数据链路层(Data Link Layer)
    * - N-
      - Relative to the CAN Transport Layer which is equivalent to the OSI Network Layer.
-     - 网络层
+     - 网络层(Network Layer)
    * - CAN L-SDU
      - This is the SDU of the CAN Interface module. It is similar to CAN N-PDU but from the \
        CAN Interface module point of view.
@@ -135,7 +136,7 @@ CanTp
        referencing L-SDU routing properties. Consequently, in order to interact with the \
        CAN Interface through its API, an upper layer uses CAN LSduId to refer to a CAN L-SDU \
        Info Structure.
-     - L-SDU唯一标识符
+     - L-SDU唯一标识符(Unique identifier of the L-SDU)
    * - CAN N-PDU
      - This is the PDU of the CAN Transport Layer. It contains a unique identifier, data \
        length and data (protocol control information plus the whole N-SDU or a part of it).
@@ -144,140 +145,140 @@ CanTp
      - This is a CAN Transport Layer internal constant structure that contains specific CAN \
        Transport Layer information to process transmission, reception, segmentation and \
        reassembly of the related CAN N-SDU.
-     - N-SDU 数据结构
+     - N-SDU 数据结构(N-SDU data structure)
    * - CAN NSduId
      - Unique SDU identifier within the CAN Transport Layer. It is used to reference N-SDUs \
        routing properties. Consequently, to interact with the CAN Transport Layer via its API, \
        an upper layer uses CAN NSduId to refer to a CAN N-SDU Info Structure.
-     - N-SDU唯一标识符
+     - N-SDU唯一标识符(Unique identifier of the N-SDU)
    * - I-PDU
      - This is the PDU of the AUTOSAR COM module.
-     - 通信栈 PDU
+     - 通信栈 PDU(Communication Stack PDU)
    * - PDU
      - In layered systems, it refers to a data unit that is specified in the protocol of a \
        given layer. This contains user data of that layer (SDU) plus possible protocol control \
        information. Furthermore, the PDU of layer X is the SDU of its lower layer X-1 \
        (i.e. (X)-PDU = (X-1)-SDU).
-     - 协议数据单元
+     - 协议数据单元(Protocol Data Unit)
    * - PduInfoType
      - This type refers to a structure used to store basic information to process the \
        transmission\reception of a PDU (or a SDU), namely a pointer to its payload in RAM and \
        the corresponding length (in bytes).
-     - PDU/SDU携带的基本信息数据类型
+     - PDU/SDU携带的基本信息数据类型(Basic information data type carried by the PDU/SDU)
    * - SDU
      - In layered systems, this refers to a set of data that is sent by a user of the services \
        of a given layer, and is transmitted to a peer service user, whilst remaining \
        semantically unchanged.
-     - 服务数据单元
+     - 服务数据单元(Service Data Unit)
    * - BS
      - Block Size
-     - 块大小
+     - 块大小(Block Size)
    * - Can
      - CAN Driver module
-     - CAN驱动模块
+     - CAN驱动模块(CAN Driver Module)
    * - CAN CF
      - CAN Consecutive Frame N-PDU
-     - 连续帧
+     - 连续帧(Consecutive Frame)
    * - CAN FC
      - CAN Flow Control N-PDU
-     - 流控帧
+     - 流控帧(Flow Control Frame)
    * - CAN FF
      - CAN First Frame N-PDU
-     - 首帧
+     - 首帧(First Frame)
    * - CAN SF
      - CAN Single Frame N-PDU
-     - 单帧
+     - 单帧(Single Frame)
    * - CF
      - See “CAN CF”
-     - 连续帧
+     - 连续帧(Consecutive Frame)
    * - DLC
      - Data Length Code (part of CAN PDU that describes the SDU length)
-     - SDU长度
+     - SDU长度(SDU Length)
    * - FC
      - See “CAN FC”
-     - 流控帧
+     - 流控帧(Flow Control Frame)
    * - FF
      - See “CAN FF”
-     - 首帧
+     - 首帧(First Frame)
    * - MetaData
      - Meta data transferred alongside a PDU, consisting of a set of meta data items
-     - 元数据
+     - 元数据(Metadata)
    * - MetaDataItem
      - A single item of MetaData of defined type and size
-     - 元数据单个条目
+     - 元数据单个条目(Single metadata entry)
    * - Mtype
      - Message Type (possible value: diagnostics, remote diagnostics)
-     - 报文类型
+     - 报文类型(Message Type)
    * - N_AI
      - Network Address Information (see ISO 15765-2).
-     - 网络地址信息
+     - 网络地址信息(Network Address Information)
    * - N_AE
      - Network Address Extension (see ISO 15765-2 [1]).
-     - 网络地址信息
+     - 网络地址信息(Network Address Information)
    * - N_Ar
      - Time for transmission of the CAN frame (any N-PDU) on the receiver side \
        (see ISO 15765-2 [1]).
-     - 接收端CAN帧传输时间
+     - 接收端CAN帧传输时间(Receive time of the CAN frame at the receiver)
    * - N_As
      - Time for transmission of the CAN frame (any N-PDU) on the sender side \
        (see ISO 15765-2 [1]).
-     - 发送端CAN帧传输时间
+     - 发送端CAN帧传输时间(Transmit time of the CAN frame at the sender)
    * - N_Br
      - Time until transmission of the next flow control N-PDU (see ISO 15765-2 [1]).
-     - 接收FF/块最后一个CF时到传输FC的时间
+     - 接收FF/块最后一个CF时到传输FC的时间(Time from receiving the FF/last CF of a block to transmitting the FC)
    * - N_Bs
      - Time until reception of the next flow control N-PDU (see ISO 15765-2 [1]).
-     - 发送FF/块最后一个CF时到接收FC的时间
+     - 发送FF/块最后一个CF时到接收FC的时间(Time from sending the FF/last CF of a block to receiving the FC)
    * - N_Cr
      - Time until reception of the next consecutive frame N-PDU (see ISO 15765-2 [1]).
-     - 接收下一个CF的时间
+     - 接收下一个CF的时间(Time to receive the next CF)
    * - N_Cs
      - Time until transmission of the next consecutive frame N-PDU (see ISO 15765-2 [1]).
-     - 传输下一个CF的时间
+     - 传输下一个CF的时间(Time to transmit the next CF)
    * - N_Data
      - Data information of the transport layer
-     - 传输层数据信息
+     - 传输层数据信息(Transport Layer Data Information)
    * - N_PCI
      - Protocol Control Information of the transport layer
-     - 传输层协议控制信息
+     - 传输层协议控制信息(Transport Layer Protocol Control Information)
    * - N_SA
      - Network Source Address (see ISO 15765-2).
-     - 网络源地址
+     - 网络源地址(Network Source Address)
    * - N_TA
      - Network Target Address (see ISO 15765-2). It might already contain the N_TAtype \
        (physical/function) in case of ExtendedAddressing.
-     - 网络目标地址
+     - 网络目标地址(Network Target Address)
    * - N_TAtype
      - Network Target Address type (see ISO 15765-2 [1]).
-     - 网络目标地址类型
+     - 网络目标地址类型(Network Target Address Type)
    * - OBD
      - type (see ISO 15765-2 [1]).OBD
-     - 车载诊断，排放相关
+     - 车载诊断，排放相关(On-Board Diagnostics, emission-related)
    * - SN
      - Sequence Number (see ISO 15765-2 [1]).
-     - 序列块
+     - 序列块(Sequence Block)
    * - STmin
      - The minimum time the sender is to wait between transmission of two CFs \
        (see ISO 15765-2 [1]).
-     - CF发送的最小时间间隔
+     - CF发送的最小时间间隔(Minimum time interval between CF transmissions)
    * - FS
      - Flow Status
      - Flow Status
    * - CAN FD
      - CAN flexible data rate
-     - 可变速率的CAN协议
+     - 可变速率的CAN协议(CAN with Flexible Data-Rate)
    * - CAN_DL
      - CAN frame data length
-     - CAN帧数据长度
+     - CAN帧数据长度(CAN Frame Data Length)
    * - TX_DL
      - Transmit data link layer data length
-     - 发送数据链路层的数据长度
+     - 发送数据链路层的数据长度(Data length of the transmitted data link layer)
    * - RX_DL
      - Received data link layer data length
-     - 接收数据链路层的数据长度
+     - 接收数据链路层的数据长度(Data length of the received data link layer)
    * - SF_DL
      - SingleFrame data length in bytes
-     - 单帧数据长度
+     - 单帧数据长度(Single Frame Data Length)
    * - WFTmax
      - Upper limit to the number of FC.WAIT a receiver is allowed to send in a row \
        (see ISO 15765-2[1]).
@@ -496,7 +497,7 @@ FF发送流程(FF Transmission Process)
 
    CanTp then calls ``PduR_<LoTp>CopyTxData``, and the upper layer copies the data to the target buffer.
 
- - CanTp通过 ``CanIf_Transmit`` 通知CanIf发送首帧(FF)。
+ - CanTp通过 ``CanIf_Transmit`` 通知CanIf发送首帧(FF).
 
    CanTp notifies CanIf to transmit the First Frame (FF) via ``CanIf_Transmit``.
 
@@ -507,7 +508,7 @@ FF发送流程(FF Transmission Process)
 FC接收流程(FC reception process)
 *********************************************
 
- - 在FF发送成功后，CanTp等待接收一个流控帧(FC)。
+ - 在FF发送成功后，CanTp等待接收一个流控帧(FC).
 
    After the successful transmission of the First Frame (FF), CanTp waits to receive a Flow Control Frame (FC).
 
@@ -527,7 +528,7 @@ FC接收流程(FC reception process)
 
      ``Overflow (OVFLW)``: Indicates that the receiver's buffer has overflowed, and CanTp will terminate the current segmented transmission.
 
- - 如果接收到的FC状态为 ``ContinueToSend``，CanTp会根据FC中的BS(Block Size)参数准备发送连续帧(CF)。
+ - 如果接收到的FC状态为 ``ContinueToSend``，CanTp会根据FC中的BS(Block Size)参数准备发送连续帧(CF).
 
    If the status of the received Flow Control Frame (FC) is ``ContinueToSend``, CanTp will prepare to send Consecutive Frames (CF) according to the BS (Block Size) parameter in the FC.
 
