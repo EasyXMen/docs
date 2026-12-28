@@ -1,4 +1,4 @@
-ScheduleTable(Functions)
+﻿ScheduleTable(Functions)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 调度表类似于使用Counter和一系列自动启动的Alarms来实现静态定义的任务激活机制。
@@ -9,7 +9,7 @@ A schedule table is analogous to a statically defined task activation mechanism 
 
 A schedule table provides a set of statically defined expiry point encapsulations. Each expiry point defines:
 
-   - 处理溢出点时，将执行动作(通过ORIENTAIS配置工具OS模块配置)。动作是任务的激活或事件的设置。
+   - 处理溢出点时，将执行动作(通过ORIENTAIS配置工具OS模块配置).动作是任务的激活或事件的设置。
 
      When processing the expiry point, an action (configured via the OS module of the ORIENTAIS configuration tool) is executed. The action is either task activation or event setting.
 

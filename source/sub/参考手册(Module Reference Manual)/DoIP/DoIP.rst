@@ -1,4 +1,4 @@
-===================
+﻿===================
 DoIP
 ===================
 
@@ -56,19 +56,19 @@ DoIP
      - AUTOSAR_CP_SWS_DiagnosticOverIP.pdf
      - R23-11
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - EID
      - Entity identifier, DoIP 实体 ID(Entity Identifier, DoIP Entity ID)
@@ -113,47 +113,48 @@ DoIP
      - 用于刷写、诊断等目的的外部诊断设备(An external diagnostic device used for purposes such as flashing and diagnostics)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - SoAd
      - Socket Adaptor
-     - autosar 模块 - 套接字适配器
+     - autosar 模块 - 套接字适配器(AUTOSAR module - Socket Adaptor)
    * - PduR
      - PDU Router
-     - autosar 模块 - PDU 路由模块
+     - autosar 模块 - PDU 路由模块(AUTOSAR module - PDU Router)
    * - RTE
      - Runtime Environment
-     - autosar 模块 - 运行时环境
+     - autosar 模块 - 运行时环境(AUTOSAR module - Run-Time Environment)
    * - DCM
      - Diagnostic Communication Manager
-     - autosar 模块 - 诊断通信模块
+     - autosar 模块 - 诊断通信模块(AUTOSAR module - Diagnostic Communication Manager)
    * - PDU
      - Protocol Data Unit
-     - 协议数据单元
+     - 协议数据单元(Protocol Data Unit)
    * - DoIP
      - Diagnostic communication over Internet Protocol
-     - 基于 TCP/IP 的诊断通信
+     - 基于 TCP/IP 的诊断通信(Diagnostic communication based on TCP/IP)
    * - MDS
      - MDS Max data size
-     - DoIP 实体可以处理的一个逻辑请求的最大大小
+     - DoIP 实体可以处理的一个逻辑请求的最大大小(Maximum size of a logical request that a DoIP entity can handle)
    * - UDS
      - Unified Diagnostic Services
-     - 统一诊断服务
+     - 统一诊断服务(Unified Diagnostic Services)
    * - TCP
      - Transmission Control Protocol
-     - 传输控制协议.
+     - 传输控制协议(Transmission Control Protocol).
    * - UDP
      - User Datagram Protocol
-     - 用户数据报协议.
+     - 用户数据报协议(User Datagram Protocol).
 
 简介 Introduction
 ===================================================

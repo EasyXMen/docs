@@ -41,6 +41,9 @@ Copyright (C) 2024-2026 iSOFT INFRASTRUCTURE SOFTWARE CO.,LTD. Permission is gra
    * - 2.0.1
      - 更新示例工程说明(Update Demo Project Discrption)
      - 2026-08-28
+   * - 2.0.2
+     - 更新集成手册和快速上手指南(Update Integration Instruction Manual and Quick Start Guide)
+     - 2026-12-28
 
 目录（Contents）
 ================================================================
@@ -49,9 +52,11 @@ Copyright (C) 2024-2026 iSOFT INFRASTRUCTURE SOFTWARE CO.,LTD. Permission is gra
    :maxdepth: 1
    :caption: 快速上手指南(Quick Start Guide):
 
+   sub/快速上手指南(Quick_Start_Guide)/S32K148.rst
+   sub/快速上手指南(Quick_Start_Guide)/AC7840.rst
+   sub/快速上手指南(Quick_Start_Guide)/G32A1465.rst
    sub/快速上手指南(Quick_Start_Guide)/RH850U2A16.rst
    sub/快速上手指南(Quick_Start_Guide)/RH850U2B24.rst
-   sub/快速上手指南(Quick_Start_Guide)/S32K148.rst
    sub/快速上手指南(Quick_Start_Guide)/S32K312.rst
    sub/快速上手指南(Quick_Start_Guide)/S32K344.rst
    sub/快速上手指南(Quick_Start_Guide)/TC377.rst
@@ -122,29 +127,19 @@ Copyright (C) 2024-2026 iSOFT INFRASTRUCTURE SOFTWARE CO.,LTD. Permission is gra
    :maxdepth: 1
    :caption: 集成手册(Integration Instruction Manual):
 
-   sub/集成手册(Integration Instruction Manual)/BswM&EcuM.rst
-   sub/集成手册(Integration Instruction Manual)/CAN.rst
-   sub/集成手册(Integration Instruction Manual)/CANNM.rst
-   sub/集成手册(Integration Instruction Manual)/CanTSyn.rst
-   sub/集成手册(Integration Instruction Manual)/DoIP.rst
-   sub/集成手册(Integration Instruction Manual)/E2E.rst
-   sub/集成手册(Integration Instruction Manual)/Eth.rst
-   sub/集成手册(Integration Instruction Manual)/EthTSyn.rst
-   sub/集成手册(Integration Instruction Manual)/FlashTest.rst
-   sub/集成手册(Integration Instruction Manual)/LinMaster.rst
-   sub/集成手册(Integration Instruction Manual)/LinSlave.rst
-   sub/集成手册(Integration Instruction Manual)/NVM.rst
-   sub/集成手册(Integration Instruction Manual)/OBD.rst
-   sub/集成手册(Integration Instruction Manual)/OS.rst
-   sub/集成手册(Integration Instruction Manual)/RamTest.rst
-   sub/集成手册(Integration Instruction Manual)/SecOC.rst
-   sub/集成手册(Integration Instruction Manual)/SOMEIP.rst
-   sub/集成手册(Integration Instruction Manual)/UdpNm.rst
-   sub/集成手册(Integration Instruction Manual)/UDSonCAN.rst
-   sub/集成手册(Integration Instruction Manual)/UDSonLIN.rst
-   sub/集成手册(Integration Instruction Manual)/WDG.rst
-   sub/集成手册(Integration Instruction Manual)/XCP.rst
-   sub/集成手册(Integration Instruction Manual)/总体架构.rst
+   sub/集成手册(Integration Instruction Manual)/CanCom
+   sub/集成手册(Integration Instruction Manual)/CanDiag
+   sub/集成手册(Integration Instruction Manual)/E2E
+   sub/集成手册(Integration Instruction Manual)/OS
+   sub/集成手册(Integration Instruction Manual)/SecOC
+   sub/集成手册(Integration Instruction Manual)/WDG
+   sub/集成手册(Integration Instruction Manual)/XCP
+   sub/集成手册(Integration Instruction Manual)/Memory
+   sub/集成手册(Integration Instruction Manual)/TimeSync
+   sub/集成手册(Integration Instruction Manual)/ModeManagement
+   sub/集成手册(Integration Instruction Manual)/NetworkManagement
+   sub/集成手册(Integration Instruction Manual)/LinCom
+   sub/集成手册(Integration Instruction Manual)/LinDiag
 
 .. toctree::
    :maxdepth: 1

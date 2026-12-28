@@ -1,4 +1,4 @@
-===================
+﻿===================
 WdgM
 ===================
 
@@ -67,20 +67,20 @@ WdgM
      - R23-11 
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Alive Counter
      - 在检查点(Checkpoint)上下文中，WdgM中的独立数据资源，用于跟踪和处理其Alive indications。(In the context of checkpoint, the independent data resources in WdgM are used for tracing and processing the Alive indications.)
@@ -89,7 +89,7 @@ WdgM
      - 由被监督实体(Supervised Entity)的检查点(Checkpoint)提供的一种指示，用于向WdgM发送其Alive状态的信号。(A kind of indication provided by the Checkpoint of Supervised Entity to send the signal of its Alive status to WdgM.)
 
    * - Alive Supervision
-     - 一种监督方式，检查被监督实体是否执行得足够频繁和不太频繁(包括容忍度)。(A kind of supervision method used for checking if the Supervised Entity is executing frequently or infrequently enough (including tolerance).)
+     - 一种监督方式，检查被监督实体是否执行得足够频繁和不太频繁(包括容忍度).(A kind of supervision method used for checking if the Supervised Entity is executing frequently or infrequently enough (including tolerance).)
 
    * - Deadline Supervision
      - 一种监督，检查两个检查点之间的执行时间是否在给定的限制时间内。(A kind of supervision used for checking if the execution time between two checkpoints is within the given deadline)
@@ -101,7 +101,7 @@ WdgM
      - 配置了Deadline监督的检查点，它是特定Deadline监督的结束点。如果Deadline监督是链式的，有可能某个检查点同时是截止期限开始检查点和截止期限结束检查点。(The checkpoint for Deadline monitoring has been configured and serves as the end point for specific deadline monitoring.) If deadline supervision is of chain type, a checkpoint may be both the deadline start checkpoint and deadline end checkpoint at the same time.
 
    * - Expired Supervision Cycle
-     - 存活监督未能通过其两个步骤的监督周期(alive counter未能达到预期的alive indications(包括容差)比允许失败的参考周期次数更多)。(Survival supervision fails to pass its two-step supervision cycle (the alive counter fails to achieve the expected alive indications (including tolerances) and has more times than the reference cycles allowed to fail).)
+     - 存活监督未能通过其两个步骤的监督周期(alive counter未能达到预期的alive indications(包括容差)比允许失败的参考周期次数更多).(Survival supervision fails to pass its two-step supervision cycle (the alive counter fails to achieve the expected alive indications (including tolerances) and has more times than the reference cycles allowed to fail).)
 
    * - Failed Supervision Reference Cycle
      - 以检测到alive counter与预期alive indications之间存在偏差(包括容差)而结束的监督参考周期。(The supervision reference cycle which ends when a deviation (including tolerance) is detected between the auxiliary counter and the expected auxiliary indications.)
@@ -110,7 +110,7 @@ WdgM
      - 全局监督状态，是汇总所有被监督实体的本地监督状态之后得到的状态。(The global supervision status is the status obtained by summarizing the local supervision status of all supervised entities.)
 
    * - Graph
-     - 控制流图。一组通过转换(Transitions)连接的检查点(Checkpoints)，其中至少有一个检查点是初始检查点(Initial Checkpoint)。图中任意两个检查点之间都存在一条路径(通过Transitions)。(Control flow diagram.) At least one of a set of Checkpoints connected through Transitions is an Initial Checkpoint. A path exists between any two checkpoints in the diagram (via Transitions).
+     - 控制流图。一组通过转换(Transitions)连接的检查点(Checkpoints)，其中至少有一个检查点是初始检查点(Initial Checkpoint).图中任意两个检查点之间都存在一条路径(通过Transitions).(Control flow diagram.) At least one of a set of Checkpoints connected through Transitions is an Initial Checkpoint. A path exists between any two checkpoints in the diagram (via Transitions).
    * - External Graph
      - 可能涉及多个被监督实体的图。其配置依赖于模式。(The graph that may involve several supervised entities.) Its configuration depends on the specific mode.
 
@@ -127,7 +127,7 @@ WdgM
      - 不跨越多个被监督实体的图。其配置与模式无关，并且可以通过禁用相应的被监督实体来禁用。(Graph that does not cross several supervised entities.) Its configuration is not related to mode but can be disabled by disabling the corresponding supervised entity.
 
    * - Internal Transition
-     - 属于同一被监督实体的两个检查点之间的转换(Transitions)。(Transitions between two checkpoints falling under the same supervised entity.)
+     - 属于同一被监督实体的两个检查点之间的转换(Transitions).(Transitions between two checkpoints falling under the same supervised entity.)
 
    * - Mode
      - 模式是一组运行在车辆中的各种状态机的状态集合，这些状态对特定实体(如软件组件、基础软件模块、应用程序或整车)具有相关性。在其生命周期中，实体会在一组互斥的模式之间变化。这些变化由环境数据触发，例如信号接收、操作调用等。在WdgM的上下文中，模式由一组配置选项定义。要监督的被监督实体集合可能随模式而变化。(It refers to the collection of statuses of various state machines running in a vehicle. All these statuses are correlated with specific entities such as software components, basic software modules, applications, or the entire vehicle.) During its lifecycle, entities will change between a set of mutually exclusive modes. All these changes are triggered by environmental data, such as signal receiving, operation calls, etc. In the context of WdgM, mode is defined by a set of configuration options. The set of supervised entities to be supervised may vary along with mode.
@@ -142,35 +142,36 @@ WdgM
      - 在被监督实体上下文中，由看门狗管理器在每次监督周期中更新的独立数据资源，该资源用于存活监督算法检查已计数的Alive indications。(In the context of the supervised entity, the independent data resource updated by the watchdog manager in each supervision cycle is used by the survival supervision algorithm to check the counted Alive indications.)
 
    * - Supervision Cycle
-     - 看门狗管理器监督参考周期的时间基准，在此期间进行周期性的存活监督。它也是更新全局监督状态和执行结果恢复动作的时间间隔。这在所属看门狗管理器主函数的每次调用中完成，并且与模式相关(在切换模式时可能会变化)。(The watchdog manager supervises the time reference of the reference period and conducts periodic survival monitoring in the period above.) It is also the time interval for updating the global supervision status and executing result recovery. It is complete in each call to the main function of the watchdog manager and is related to mode (it may change when switching modes).
+     - 看门狗管理器监督参考周期的时间基准，在此期间进行周期性的存活监督。它也是更新全局监督状态和执行结果恢复动作的时间间隔。这在所属看门狗管理器主函数的每次调用中完成，并且与模式相关(在切换模式时可能会变化).(The watchdog manager supervises the time reference of the reference period and conducts periodic survival monitoring in the period above.) It is also the time interval for updating the global supervision status and executing result recovery. It is complete in each call to the main function of the watchdog manager and is related to mode (it may change when switching modes).
      
    * - Supervision Reference Cycle
      - 用于存活监督检查已计数的alive indications(针对每个被监督实体单独进行)的监督周期数量，与模式相关。(The number of supervision cycles for the counted alive indicators (conducted for each supervised entity respectively) used for survival supervision checks; it is related to mode.)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - API
      - Application Programming Interface
-     - 应用编程接口
+     - 应用编程接口(Application Programming Interface)
 
    * - WDG
      - Watchdog
-     - 看门狗
+     - 看门狗(Watchdog)
 
    * - WdgM
      - Watchdog Manager
-     - 看门狗管理器
+     - 看门狗管理器(Watchdog Manager)
 
    * - WdgIf
      - Watchdog Interface
@@ -178,43 +179,43 @@ WdgM
 
    * - SE
      - Supervision Entity
-     - 监督实体
+     - 监督实体(Supervised Entity)
 
    * - CP
      - CheckPoint
-     - 监控点
+     - 监控点(Checkpoint)
 
    * - DEM
      - Diagnostic Event Manager
-     - 诊断事件管理器
+     - 诊断事件管理器(Diagnostic Event Manager)
 
    * - DET
      - Default Error Tracer
-     - 默认错误跟踪器
+     - 默认错误跟踪器(Default Error Tracer)
 
    * - OS
      - Operating System
-     - 操作系统
+     - 操作系统(Operating System)
 
    * - BSW
      - Basic Software
-     - 基础软件
+     - 基础软件(Basic Software)
 
    * - MCU
      - Microcontroller Unit
-     - 微控制器
+     - 微控制器(Microcontroller)
 
    * - MPU
      - Memory Protection Unit
-     - 内存保护单元
+     - 内存保护单元(Memory Protection Unit)
 
    * - STM
      - System Timer
-     - 系统定时器
+     - 系统定时器(System Timer)
 
    * - MCAL
      - Microcontroller Abstraction Layer
-     - 微控制器抽象层
+     - 微控制器抽象层(Microcontroller Abstraction Layer)
 
 简介 Introduction
 ==================================
@@ -707,8 +708,8 @@ Steps for configuring WdgM watchdog:
 
    WdgM看门狗实例配置图 (Configuration diagram of WdgM watchdog instance)
 
-- 1: 可创建多个；
-- 2: 引用WdgIf创建的实例
+- 1: 可创建多个(Multiple instances can be created);
+- 2: 引用WdgIf创建的实例(Reference the instance created by WdgIf)
 
 红色框1：可创建多个  
 
@@ -763,12 +764,12 @@ Basic operation of the mode configuration is as below:
 
    模式配置图 (Mode configuration diagram)
 
-- 1: 创建容器；
-- 2: 配置容忍度和周期；
-- 3: 引用看门狗实例；
-- 4: 引用监督实体；
-- 5: 监督功能
-- 6: 配置主函数周期。
+- 1: 创建容器(Create the container);
+- 2: 配置容忍度和周期(Configure the tolerance and cycle);
+- 3: 引用看门狗实例(Reference the watchdog instance);
+- 4: 引用监督实体(Reference the supervised entity);
+- 5: 监督功能(Supervision function)
+- 6: 配置主函数周期(Configure the main function cycle).
 
 根据需要，可以选择当前WdgM的初始运行模式，WdgM模块在初始化的时候会将看门狗驱动自动切换到该模式。
 
@@ -805,7 +806,7 @@ Alive supervision requires the following configuration items:
      - 监督实体，包含分区信息、时间来源和检查点等信息。(Supervised entities, including partition information, time sources, and checkpoint.)
 
    * - WdgMCheckpoint
-     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity)。(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
+     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity).(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
 
    * - WdgMMode
      - 运行模式，包含看门狗的运行模式，监督实体、Alive、Deadline、External Logical监督配置等。(Operation mode, including watchdog operation mode, supervised entity, Alive, Deadline, External Logical supervision configuration, etc.)
@@ -840,7 +841,7 @@ The figure below shows an Alive supervision with a supervised entity ID of 0 and
 
    Alive监督配置图-1 (Alive Supervision Configuration Diagram -1)
 
-- 1: 配置监督实体和检查点；
+- 1: 配置监督实体和检查点(Configure the supervised entities and checkpoints);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/AliveSup_1.png
    :alt: Alive监督配置=(Alive supervision configuration)
@@ -849,7 +850,7 @@ The figure below shows an Alive supervision with a supervised entity ID of 0 and
 
    Alive监督配置图-2 (Alive supervision configuration diagram -2)
 
-- 2: 引用相关监督实体
+- 2: 引用相关监督实体(Reference the related supervised entities)
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/AliveSup_2.png
    :alt: Alive监督配置(Alive supervision configuration)
@@ -858,16 +859,16 @@ The figure below shows an Alive supervision with a supervised entity ID of 0 and
 
    Alive监督配置图-3 (Alive supervision configuration diagram -3)
 
-- 3: 创建Alive监督；
-- 4: Expected Alive Indications配置期待报告次数，
+- 3: 创建Alive监督(Create the Alive supervision);
+- 4: Expected Alive Indications配置期待报告次数(Expected Alive Indications configures the expected number of indications),
   
-  Max Margin配置最大允许超出次数，
+  Max Margin配置最大允许超出次数(Max Margin configures the maximum allowed number of exceedances),
   
-  Min Margin配置最大允许少于次数，
+  Min Margin配置最大允许少于次数(Min Margin configures the maximum allowed number of shortfalls),
   
-  Supervision Reference Cycle配置实行Alive监督的周期次数，
+  Supervision Reference Cycle配置实行Alive监督的周期次数(Supervision Reference Cycle configures the number of cycles for executing Alive supervision),
   
-  Alive Supervision Checkpoint Ref应用检查点
+  Alive Supervision Checkpoint Ref应用检查点(Alive Supervision Checkpoint Ref references the checkpoint)
 
 注:(1)期待报告次数;(2)最大允许超出次数;(3)最大允许少于次数;(4)实行Alive监督的周期次数;(5)检查点引用
 
@@ -895,7 +896,7 @@ Deadline supervision requires the following configuration items:
      - 监督实体，包含分区信息、时间来源和检查点等信息。(Supervised entities, including partition information, time sources, and checkpoint.)
 
    * - WdgMCheckpoint
-     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity)。(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
+     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity).(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
 
    * - WdgMOSCounter
      - Deadline监督时间戳的获取来源，在Os模块中配置。(The source of getting the deadline supervision timestamp is configured in the Os module.)
@@ -940,8 +941,8 @@ The figure below displays the Deadline supervision with an execution time betwee
 
    Deadline监督配置图-1 (Deadline Supervision Configuration Diagram -1)
 
-- 1: 创建2个检查点；
-- 2: 指定SE的Counter；
+- 1: 创建2个检查点(Create 2 checkpoints);
+- 2: 指定SE的Counter(Specify the Counter of the SE);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/DeadlineSup_1.png
    :alt: Deadline监督配置(Deadline supervision configuration)
@@ -950,7 +951,7 @@ The figure below displays the Deadline supervision with an execution time betwee
 
    Deadline监督配置图-2 (Deadline supervision configuration diagram -2)
 
-- 3: 创建模式并引用SE；
+- 3: 创建模式并引用SE(Create a mode and reference the SE);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/DeadlineSup_2.png
    :alt: Deadline监督配置(Deadline supervision configuration)
@@ -991,7 +992,7 @@ Internal Logical supervision requires the following configuration items:
      - 监督实体，包含分区信息、时间来源和检查点等信息。(Supervised entities, including partition information, time sources, and checkpoint.)
 
    * - WdgMCheckpoint
-     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity)。(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
+     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity).(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
 
    * - WdgMInternalTransition
      - Internal Logical监督内部转换图，描述2个检查点之间的调用顺序。(Internal Logical supervises the internal transformation graph and describes the calling sequence between two checkpoints.)
@@ -1030,9 +1031,9 @@ The figure below displays an Internal Logical supervision consisting of a superv
 
    Internal Logical监督配置图-1 (Internal Logical Supervision Configuration Diagram -1)
 
-- 1: 创建1个SE和3个CheckPoint；
-- 2: 创建2个内部转换图；
-- 3: 指定转换图的报告顺序；
+- 1: 创建1个SE和3个CheckPoint(Create 1 SE and 3 CheckPoints);
+- 2: 创建2个内部转换图(Create 2 internal transition graphs);
+- 3: 指定转换图的报告顺序(Specify the reporting order of the transition graphs);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/IntLogSup_1.png
    :alt: Internal Logical监督配置(Internal Logical supervision configuration)
@@ -1041,7 +1042,7 @@ The figure below displays an Internal Logical supervision consisting of a superv
 
    Internal Logical监督配置图-2 (Internal Logical supervision configuration diagram -2)
 
-- 4: 设置最终开始检查点和结束点；
+- 4: 设置最终开始检查点和结束点(Set the final start checkpoint and end checkpoint);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/IntLogSup_2.png
    :alt: Internal Logical监督配置(Internal Logical supervision configuration)
@@ -1050,7 +1051,7 @@ The figure below displays an Internal Logical supervision consisting of a superv
 
    Internal Logical监督配置图-3 (Internal Logical supervision configuration diagram -3)
 
-- 5: Mode中引用该SE
+- 5: Mode中引用该SE(Reference this SE in the Mode)
 
 External Logical监督配置 External Logical supervision configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1073,7 +1074,7 @@ Internal Logical supervision requires the following configuration items:
      - 监督实体，包含分区信息、时间来源和检查点等信息。(Supervised entities, including partition information, time sources, and checkpoint.)
 
    * - WdgMCheckpoint
-     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity)。(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
+     - 作为监督算法的监督对象，依赖于监督实体(SupervisedEntity).(As the supervised object of the supervised algorithm, it depends on the SupervisedEntity.)
 
    * - WdgMExternalLogicalSupervision
      - External Logical监督外部转换图，描述不同SE的2个检查点之间的调用顺序。(External Logical supervises the external transformation graph and describes the call sequence between two checkpoints of different SEs.)
@@ -1114,7 +1115,7 @@ The figure belowdisplays an External Logical supervision consisting of supervise
 
    External Logical监督配置图-1  (External Logical supervision configuration diagram -1)
 
-- 1: 配置3个SE和3个Checkpoint；
+- 1: 配置3个SE和3个Checkpoint(Configure 3 SEs and 3 Checkpoints);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/ExtLogSup_1.png
    :alt: External Logical监督配置(External Logical supervision configuration) 
@@ -1123,9 +1124,9 @@ The figure belowdisplays an External Logical supervision consisting of supervise
 
    External Logical监督配置图-2 (External Logical supervision configuration diagram -2)
 
-- 2: 创建Mode，并引用相关SE；
-- 3: 创建外部逻辑监控和转换图；
-- 4: 外部逻辑监控转换图描述2个检查点的报告顺序；
+- 2: 创建Mode，并引用相关SE(Create a Mode and reference the related SEs);
+- 3: 创建外部逻辑监控和转换图(Create the external logical supervision and transition graphs);
+- 4: 外部逻辑监控转换图描述2个检查点的报告顺序(The external logical supervision transition graph describes the reporting order of 2 checkpoints);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/ExtLogSup_2.png
    :alt: External Logical监督配置(External Logical supervision configuration)
@@ -1134,7 +1135,7 @@ The figure belowdisplays an External Logical supervision consisting of supervise
 
    External Logical监督配置图-3 (External Logical supervision configuration diagram -3)
 
-- 5: 指定开始点和结束点
+- 5: 指定开始点和结束点(Specify the start point and end point)
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgM/ExtLogSup_3.png
    :alt: External Logical监督配置(External Logical supervision configuration)
@@ -1157,7 +1158,6 @@ In a multi-partition architecture, the supervised entity contains partition info
 在多分区架构中，需要指定WdgMMainFunction的分区信息和监督实体的分区信息（通过关联WdgMMainFunction）。
 
 In a multi-partition architecture, it is necessary to specify the partition information of WdgMMainFunction and the partition information of the supervising entity (by associating WdgMMainFunction).In the multi-partition architecture, it is necessary to specify the partition information of WdgMMainFunction and the partition information of the supervising entity (by associating WdgMMainFunction).
-复
 
 周期函数执行分区配置 Partition Configuration for Periodic Function Execution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1218,6 +1218,8 @@ Satellite WdgMMainFunction not only updates the local supervision status, but al
    Satellite WdgMMainFunction配置图 (Configuration diagram of Satellite WdgMMainFunction)
 
 注: (1)期待的报告次数; (2)最大允许超出次数; (3)最大允许少于次数; (4)最大容许Failed次数; (5)执行Alive的周期数(以Master周期为单位); (6)Satellite MainFunction实例引用;
+
+Note: (1) Expected number of indications; (2) Maximum allowed number of exceedances; (3) Maximum allowed number of shortfalls; (4) Maximum allowed number of failures; (5) Number of Alive cycles (in units of the Master cycle); (6) Reference to the Satellite MainFunction instance;
 
 Master-Satellite 允许过期周期数配置 (Master-Satellite expired supervision cycle tolerance configuration)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

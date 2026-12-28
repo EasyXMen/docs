@@ -1,4 +1,4 @@
-=====================
+﻿=====================
 LdCom
 =====================
 
@@ -99,31 +99,27 @@ LdCom
 术语与简写(Terms and Abbreviations)
 ============================================================
 
-术语(Terms)
-----------------------------------------------------------------
-None
-
-
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------------------------------------------
 
 .. list-table::
    :widths: 10 40 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - DET
      - Default Error Tracer
-     - 开发错误检测
+     - 开发错误检测(Development Error Detection)
    * - I-PDU
      - Interaction Layer Protocol Data Unit
-     - 交互式协议数据单元
+     - 交互式协议数据单元(Interaction Layer Protocol Data Unit)
    * - LdCom
      - LargeDataCOM
-     - "大数据信号"通信模块
+     - "大数据信号"通信模块("Large Data Signal" communication module)
 
 简介(Introduction)
 ================================

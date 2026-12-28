@@ -1,4 +1,4 @@
-===================
+﻿===================
 Nm
 ===================
 .. 标题标识符“===”的长度必须要大于其内容的长度，否则会报错，其他标题亦是如此
@@ -67,16 +67,16 @@ Nm
 ========================================
 
 
-术语(Terms)
+术语(Term)
 -------------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - NmCoordCluster
      - 协同睡眠管理的集群，可以关联多个NmChannels(A cluster for coordinated sleep management can be associated with multiple NmChannels)
@@ -88,65 +88,66 @@ Nm
      - 如果一个集群内的所有channel的NmActiveCoordinator都配置为TRUE，那么这个集群就被称为topmost，用于嵌套网络(If the NmActiveCoordinator of all channels in a cluster is configured as TRUE, then this cluster is called topmost, which is used for nested networks)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 -----------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - ComM
      - Communication management
-     - 通讯管理模块
+     - 通讯管理模块(Communication Manager)
 
    * - BswM 
      - BSW Mode Manager 
-     - 基础软件管理模块
+     - 基础软件管理模块(Basic Software Manager)
 
    * - DET 
      - Default Error Tracer 
-     - 默认错误检测模块 
+     - 默认错误检测模块(Default Error Detection Module)
   
    * - NM 
      - Network Management  
-     - 网络管理  
+     - 网络管理(Network Management)
   
    * - CWU 
      - CWU 
-     - 车辆唤醒 
+     - 车辆唤醒(Vehicle Wakeup)
 
    * - CBV 
      - Control Bit Vector 
-     - 控制位向量 
+     - 控制位向量(Control Bit Vector)
 
    * - PDU 
      - Protocol Data Unit 
-     - 协议数据单元  
+     - 协议数据单元(Protocol Data Unit)
   
    * - BusNm
      - Bus Network Management
-     - 与总线相关的网络管理模块
+     - 与总线相关的网络管理模块(Bus-specific Network Management Module)
 
    * - PN
      - Partial Network
-     - 部分网络
+     - 部分网络(Partial Network)
 
    * - PNC
      - Partial Network Cluster
-     - 部分网络集群
+     - 部分网络集群(Partial Network Cluster)
 
    * - ERA
      - External Request Array
-     - 外部请求集合
+     - 外部请求集合(External Request Array)
 
    * - EIRA
      - External and Internal Request Array
-     - 外部和内部请求集合
+     - 外部和内部请求集合(External and Internal Request Array)
 
 简介(Introduction)
 ============================

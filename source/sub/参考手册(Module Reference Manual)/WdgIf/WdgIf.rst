@@ -1,4 +1,4 @@
-===================
+﻿===================
 WdgIf
 ===================
 
@@ -67,59 +67,60 @@ WdgIf
      - R23-11 
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Trigger Condition
      - 触发条件，该值将作为超时时间传递给Wdg Driver。如果该值为0，则停止喂狗；否则将延迟该值对应的时间后停止喂狗。(Trigger condition, this value will be passed to the Wdg Driver as the timeout period. If this value is 0, stop feeding the watchdog; otherwise, stop feeding the watchdog after a delay of the corresponding time value.)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - API
      - Application Programming Interface
-     - 应用编程接口
+     - 应用编程接口(Application Programming Interface)
 
    * - WDG
      - Watchdog
-     - 看门狗
+     - 看门狗(Watchdog)
 
    * - WdgM
      - Watchdog Manager
-     - 看门狗管理器
+     - 看门狗管理器(Watchdog Manager)
 
    * - SE
      - Supervision Entity
-     - 监督实体
+     - 监督实体(Supervised Entity)
 
    * - CP
      - CheckPoint
-     - 监控点
+     - 监控点(Checkpoint)
 
    * - DET
      - Default Error Tracer
-     - 默认错误追踪器
+     - 默认错误追踪器(Default Error Tracer)
 
 简介 Introduction
 ==================================
@@ -381,7 +382,7 @@ To use the internal watchdog, first ensure that the watchdog driver module (Wdg)
 
    WdgIf内部看门狗配置图-1 (WdgIf Internal Watchdog Configuration Diagram - 1)
 
-- 1: 引入驱动头文件；
+- 1: 引入驱动头文件(Import the driver header file);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgIf/WdgIf_Int2.png
    :alt: WdgIf内部看门狗配置图-2(WdgIf Internal Watchdog Configuration Diagram - 2)
@@ -390,9 +391,9 @@ To use the internal watchdog, first ensure that the watchdog driver module (Wdg)
 
    WdgIf内部看门狗配置图-2 (WdgIf Internal Watchdog Configuration Diagram - 2)
 
-- 2: 创建内部看门口设备抽象容器；
-- 3: 函数接口映射；
-- 4: 引用对应的Wdg MCAL驱动
+- 2: 创建内部看门口设备抽象容器(Create the internal watchdog device abstraction container);
+- 3: 函数接口映射(Map the function interfaces);
+- 4: 引用对应的Wdg MCAL驱动(Reference the corresponding Wdg MCAL driver)
 
 外部看门狗配置 External Watchdog Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -420,7 +421,7 @@ Configuring the external watchdog in the WdgIf module requires the following ste
 
    WdgIf外部看门狗配置图-1 (WdgIf External Watchdog Configuration Diagram - 1)
 
-- 1: 引入外部看门狗驱动头文件；
+- 1: 引入外部看门狗驱动头文件(Import the external watchdog driver header file);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgIf/WdgIf_Ext2.png
    :alt: WdgIf外部看门狗配置图-2(WdgIf External Watchdog Configuration Diagram - 2)
@@ -429,8 +430,8 @@ Configuring the external watchdog in the WdgIf module requires the following ste
 
    WdgIf外部看门狗配置图-2 (WdgIf External Watchdog Configuration Diagram - 2)
 
-- 2: 创建外部看门狗设备抽象容器；
-- 3: 配置接口映射
+- 2: 创建外部看门狗设备抽象容器(Create the external watchdog device abstraction container);
+- 3: 配置接口映射(Configure the interface mapping)
 
 多实例看门狗配置 Multi-Instance Watchdog Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -462,7 +463,7 @@ Configuring multiple watchdogs in the WdgIf module requires the following steps:
 
    WdgIf多看门狗实例配置图-1 (WdgIf Multi-Watchdog Instance Configuration Diagram - 1)
 
-- 1: 配置添加多个看门狗驱动头文件；
+- 1: 配置添加多个看门狗驱动头文件(Add multiple watchdog driver header files in the configuration);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgIf/WdgIf_Multiple2.png
    :alt: WdgIf多看门狗配置图-2(WdgIf Multi-Watchdog Configuration Diagram - 2)
@@ -471,8 +472,8 @@ Configuring multiple watchdogs in the WdgIf module requires the following steps:
 
    WdgIf多看门狗实例配置图-2 (WdgIf Multi-Watchdog Instance Configuration Diagram - 2)
 
-- 2: 配置多个看门狗设备抽象容器；
-- 3: 映射对应的接口和引用驱动；
+- 2: 配置多个看门狗设备抽象容器(Configure multiple watchdog device abstraction containers);
+- 3: 映射对应的接口和引用驱动(Map the corresponding interfaces and reference the drivers);
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/WdgIf/WdgIf_Multiple3.png
    :alt: WdgIf多看门狗配置图-3(WdgIf Multi-Watchdog Configuration Diagram - 3)
@@ -481,4 +482,4 @@ Configuring multiple watchdogs in the WdgIf module requires the following steps:
 
    WdgIf多看门狗实例配置图-3 (WdgIf Multi-Watchdog Instance Configuration Diagram - 3)
 
-- 4: 外部看门狗
+- 4: 外部看门狗(External watchdog)

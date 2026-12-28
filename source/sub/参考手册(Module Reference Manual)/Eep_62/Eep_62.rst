@@ -1,4 +1,4 @@
-===================
+﻿===================
 Eep_62
 ===================
 
@@ -65,19 +65,19 @@ Eep_62
      - AUTOSAR_CP_SWS_EEPROMDriver.pdf
      - R23-11
 
-术语与简写（Terms and Abbreviations）
+术语与简写(Terms and Abbreviations)
 ==================================================================
 
-术语（Terms）
+术语(Term)
 ---------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Data block
      - 数据块可包含1到n个字节，用于EEPROM驱动程序的API中。(A data block can contain 1 to n bytes and is used in the API of the EEPROM driver.)
@@ -94,92 +94,93 @@ Eep_62
    * - EEPROM cell
      - EEPROM设备中存储数据的最小物理单元。通常为1字节。(The minimum physical unit for storing data in an EEPROM device. Usually 1 byte.)
 
-简写（Abbreviations）
+简写(Abbreviation)
 ---------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CS
      - Chip select
-     - 片选
+     - 片选(Chip Select)
    * - DIO
      - Digital Input Output
-     - 数字输入输出.
+     - 数字输入输出(Digital Input/Output).
    * - ECU
      - Electric Control Unit.
-     - 电子控制单元
+     - 电子控制单元(Electronic Control Unit)
    * - EOL
      - End Of Line
-     - 行结束.
+     - 行结束(End of Line).
    * - ICU
      - Interrupt Capture Unit
-     - 中断捕获单元.
+     - 中断捕获单元(Input Capture Unit).
    * - MCAL
      - Microcontroller Abstraction Layer
-     - 微控制器抽象层.
+     - 微控制器抽象层(Microcontroller Abstraction Layer).
    * - MCU
      - Microcontroller Unit
-     - 微控制器单元.
+     - 微控制器单元(Microcontroller Unit).
    * - MMU
      - Memory Management Unit
-     - 内存管理单元.
+     - 内存管理单元(Memory Management Unit).
    * - Master
      - A device controlling other devices
-     - 控制其他设备的设备.
+     - 控制其他设备的设备(A device that controls other devices).
    * - Slave
      - A device beeing completely controlled by a master device
-     - 完全由主设备控制的设备.
+     - 完全由主设备控制的设备(A device fully controlled by the master device).
    * - NMI
      - Non maskable interrupt
-     - 不可屏蔽中断.
+     - 不可屏蔽中断(Non-Maskable Interrupt).
    * - OS
      - Operating System
-     - 操作系统.
+     - 操作系统(Operating System).
    * - PLL
      - Phase Locked Loop
-     - 锁相环.
+     - 锁相环(Phase-Locked Loop).
    * - PWM
      - Pulse Width Modulation
-     - 脉冲宽度调制.
+     - 脉冲宽度调制(Pulse Width Modulation).
    * - RX
      - Reception (in the context of bus communication)
-     - 接收.
+     - 接收(Receive).
    * - SPAL
      - The name of this working group
-     - 工作组的名称.
+     - 工作组的名称(Name of the working group).
    * - SFR
      - Special Function Register
-     - 特殊功能寄存器.
+     - 特殊功能寄存器(Special Function Register).
    * - RTE
      - Runtime environment
-     - 运行时环境.
+     - 运行时环境(Run-Time Environment).
    * - WP
      - Work Package
-     - 工作包.
+     - 工作包(Work Package).
    * - EEPROM
      - Electrically Erasable and Programmable Read Only Memory
-     - 电可擦和可编程只读存储器.
+     - 电可擦和可编程只读存储器(Electrically Erasable and Programmable Read-Only Memory).
    * - NVRAM
      - Non Volatile Random Access Memory
-     - 非易失性随机存取存储器.
+     - 非易失性随机存取存储器(Non-Volatile Random Access Memory).
    * - NvM
      - Module name of NVRAM Manager
-     - NVRAM管理器的模块名称.
+     - NVRAM管理器的模块名称(Module name of NVRAM Manager).
    * - EcuM
      - Module name of ECU State Manager
-     - ECU状态管理器的模块名称.
+     - ECU状态管理器的模块名称(Module name of ECU State Manager).
    * - DEM
      - Module name of Diagnostic Event Manager
-     - 诊断事件管理器的模块名称.
+     - 诊断事件管理器的模块名称(Module name of Diagnostic Event Manager).
    * - DET
      - Module name of Default Error Tracer
-     - 默认错误跟踪器的模块名称.
+     - 默认错误跟踪器的模块名称(Module name of Default Error Tracer).
 
 
 简介（Introduction）

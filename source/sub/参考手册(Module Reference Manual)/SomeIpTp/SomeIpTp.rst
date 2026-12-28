@@ -1,4 +1,4 @@
-===================
+﻿===================
 SomeIpTp
 ===================
 
@@ -72,43 +72,44 @@ SomeIpTp
      - R23-11 
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
 
-术语 Terms
+术语(Term)
 ----------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - SOME/IP
      - 可扩展的面向服务中间件(Scalable service-oriented middleware)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 ----------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
    * - SOME/IP TP
      - SOME/IP Transport Layer
-     - SOME/IP传输层
+     - SOME/IP传输层(SOME/IP Transport Layer)
    * - UDP
      - User Datagram Protocol
-     - 用户数据报协议
+     - 用户数据报协议(User Datagram Protocol)
 
 
 简介 Introduction

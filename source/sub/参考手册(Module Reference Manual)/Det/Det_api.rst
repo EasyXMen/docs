@@ -1,4 +1,4 @@
-接口描述(Interface Description)
+﻿接口描述(Interface Description)
 ===================================
 
 导入类型(Import Types)
@@ -410,9 +410,9 @@ Returns the version information of this module.
    Det.h
 
 
-回调函数
------------
-格式同提供的服务
+回调函数(Callback Function)
+---------------------------
+格式同提供的服务(The format is the same as that of the provided services)
 
 <User_Error_Hooks>
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

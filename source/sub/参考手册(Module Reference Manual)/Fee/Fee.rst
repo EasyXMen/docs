@@ -1,4 +1,4 @@
-===================
+﻿===================
 Fee
 ===================
 
@@ -35,7 +35,7 @@ Fee
    * - 2025/09/30
      - haibin.shao
      - V1.1
-     - 修正
+     - 修正(Modify)
      - 追加Cluster特性，MemAcc适配，Buffer对齐等功能(Add functions such as MemAcc adaptation and Buffer alignment)
 
    * - 2025/11/28
@@ -84,17 +84,17 @@ Fee
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - (Logical) block
      - 逻辑块，是模块的最小可写/可擦单元，由一个或多个虚拟页组成(A logical block is the smallest writable/erasable unit in the FEE module, consisting of one or more virtual pages)
@@ -120,57 +120,58 @@ Fee
    * - Address Area
      - 地址区域，逻辑地址空间中的连续内存区，通常将多个物理内存扇区组合到一个逻辑地址区中(An address area is a continuous memory area in the logical address space, usually combining multiple physical memory sectors into one logical address area)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------
 
 .. list-table::
    :widths: 15 25 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - FEE
      - Flash EEPROM Emulation
-     - Flash EEPROM仿真
+     - Flash EEPROM仿真(Flash EEPROM Emulation)
 
    * - EA
      - EEPROM Abstraction
-     - EEPROM抽象
+     - EEPROM抽象(EEPROM Abstraction)
 
    * - EEPROM
      - Electrically Erasable and Programmable ROM 
-     - 电可擦可编程只读存储器
+     - 电可擦可编程只读存储器(Electrically Erasable Programmable Read-Only Memory)
 
    * - MemIf
      - Memory Abstraction Interface
-     - 内存抽象接口
+     - 内存抽象接口(Memory Abstraction Interface)
 
    * - NvM
      - NVRAM Manager
-     - 非易失RAM管理
+     - 非易失RAM管理(Non-Volatile RAM Manager)
 
    * - MemAcc
      - Memory Access- AUTOSAR Basic Software module for memory access
-     - AUTOSAR基本软件模块存储器访问
+     - AUTOSAR基本软件模块存储器访问(AUTOSAR BSW Memory Access)
 
    * - BndM
      - Bulk Nv Data Manager
-     - 批量非易失性数据块管理
+     - 批量非易失性数据块管理(Bulk Non-Volatile Data Block Management)
 
    * - OTA
      - Over The Air Technology
-     - AUTOSAR基本软件模块空中升级技术
+     - AUTOSAR基本软件模块空中升级技术(AUTOSAR BSW Software Over The Air)
 
    * - LSB
      - Least significant bit / byte 
-     - 最低有效位/字节
+     - 最低有效位/字节(Least significant bit / byte)
 
    * - MSB
      - Most significant bit / byte
-     - 最高有效位/字节
+     - 最高有效位/字节(Most significant bit / byte)
 
 简介(Introduction)
 =========================
@@ -521,6 +522,8 @@ FeeFlsDriverName
 如图 :ref:`FeeFlsDriverName` 所示，可以关联底层Fls/MemAcc模块，并设置底层Fls/MemAcc模块对应的接口。
 对底层驱动的使用，需要设置对应的驱动名称，如使用Fls，则设置为Fls的驱动名称，若使用MemAcc，则设置为MemAcc
 
+The underlying Fls/MemAcc module can be associated and the corresponding interface of the underlying Fls/MemAcc module can be set, as shown in the figure :ref:`FeeFlsDriverName`. To use the underlying driver, the corresponding driver name must be set: if Fls is used, set the driver name of Fls; if MemAcc is used, set that of MemAcc.
+
 .. figure:: /_static/参考手册(Module_Reference_Manual)/Fee/FeeFlsDriverName.png
    :alt: FeeFlsDriverName
    :name: FeeFlsDriverName
@@ -544,7 +547,7 @@ MemAcc module configuration items. As shown in the figure :ref: 'FeeMemAccAddres
    :name: FeeMemAccAddressArea
    :align: center
 
-   Fee模块的内存访问地址区域关联
+   Fee模块的内存访问地址区域关联(Fee module memory access address area association)
 
 
 FeeClusterGroupRef
@@ -563,7 +566,7 @@ As shown in the figure :ref: 'FeeClusterGroupRef'.
    :name: FeeClusterGroupRef
    :align: center
 
-   Fee模块Cluster集群组关联
+   Fee模块Cluster集群组关联(Fee module cluster group association)
 
 
 FeeClusterRef

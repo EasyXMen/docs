@@ -1,4 +1,4 @@
-====================
+﻿====================
 NvM
 ====================
 
@@ -77,25 +77,25 @@ NvM
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 ---------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Basic Storage Object
-     - 基础存储对象(Basic Storage Object)是NVRAM块(NVRAM block)的最小实体。多个Basic Storage Object可用于构建一个NVRAM块。一个Basic Storage Object可存在于不同的内存位置(RAM/ROM/非易失性内存)。 (Basic Storage Object is the smallest entity of an NVRAM block. Multiple Basic Storage Objects can be used to build an NVRAM block. A Basic Storage Object can exist in different memory locations (RAM/ROM/non-volatile memory).)
+     - 基础存储对象(Basic Storage Object)是NVRAM块(NVRAM block)的最小实体。多个Basic Storage Object可用于构建一个NVRAM块。一个Basic Storage Object可存在于不同的内存位置(RAM/ROM/非易失性内存). (Basic Storage Object is the smallest entity of an NVRAM block. Multiple Basic Storage Objects can be used to build an NVRAM block. A Basic Storage Object can exist in different memory locations (RAM/ROM/non-volatile memory).)
 
    * - NVRAM Block
      - “NVRAM Block”是用于管理和存储一块非易失性数据所需的完整结构。 ("NVRAM Block" is the complete structure required for managing and storing a piece of non-volatile data.)
 
    * - NV data
-     - 待存储于非易失性内存(Non-Volatile memory)中的数据(简称 “NV data”)。 (Data to be stored in Non-Volatile memory (abbreviated as "NV data").)
+     - 待存储于非易失性内存(Non-Volatile memory)中的数据(简称 “NV data”). (Data to be stored in Non-Volatile memory (abbreviated as "NV data").)
 
    * - Block Management Typ
      - NVRAM块类型，取决于NVRAM块的(可配置)独立构成——即由不同的必选/可选基础存储对象分块组成，同时也取决于该NVRAM块后续的处理方式。 (NVRAM block type, which depends on the (configurable) independent composition of the NVRAM block - that is, composed of different mandatory/optional Basic Storage Object chunks - and also depends on the subsequent processing method of this NVRAM block.)
@@ -115,53 +115,54 @@ NvM
    * - Administrative Block
      - “管理块(Administrative Block)” 是一种 “基础存储对象(Basic Storage Object)”，驻留在RAM中。“Administrative Block”是“NVRAM Block”的必选部分。 ("Administrative Block" is a "Basic Storage Object" that resides in RAM. "Administrative Block" is a mandatory part of "NVRAM Block".)
 
-简写(Abbreviations)
+简写(Abbreviation)
 -------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 简写 (Abbreviation)
-     - 全称 (Full name)
-     - 解释 (Explanation)
+   * - 简写(Abbreviation)
+     - 全称(Full name)
+     - 解释(Explain)
 
    * - DET
      - Development Error Tracer - module to which development errors are reported.
-     - 开发错误跟踪器-报告开发错误的模块。
+     - 开发错误跟踪器-报告开发错误的模块(Development Error Tracer - the module that reports development errors.).
    * - DEM
      - Diagnostic Event Manager - module to which production relevant errors are reported
-     - 诊断事件管理器-报告生产相关错误的模块.
+     - 诊断事件管理器-报告生产相关错误的模块(Diagnostic Event Manager - the module that reports production-related errors).
    * - NV
      - Non volatile.
-     - 非易失
+     - 非易失(Non-Volatile)
    * - FEE
      - Flash EEPROM Emulation
-     - Flash EEPROM仿真.
+     - Flash EEPROM仿真(Flash EEPROM Emulation).
    * - EA
      - EEPROM Abstraction
-     - EEPROM抽象
+     - EEPROM抽象(EEPROM Abstraction)
    * - FCFS
      - First come first served.
-     - 先到先得.
+     - 先到先得(First In First Out).
    * - EEPROM
      - Electrically Erasable and Programmable ROM (Read Only Memory)
-     - 电可擦可编程只读存储器(只读型存储器)
+     - 电可擦可编程只读存储器(只读型存储器)(Electrically Erasable Programmable Read-Only Memory (read-only memory))
    * - MemIf
      - Memory Abstraction Interface
-     - 内存抽象接口.
+     - 内存抽象接口(Memory Abstraction Interface).
    * - NvM
      - NVRAM Manager
-     - 非易失RAM管理.
+     - 非易失RAM管理(Non-Volatile RAM Manager).
    * - NVRAM
      - Non-volatile RAM (Random Access Memory)
-     - 非易失性RAM(随机存取存储器).
+     - 非易失性RAM(随机存取存储器)(Non-Volatile RAM (Random Access Memory)).
    * - CRC
      - Cyclic Redundancy Check
-     - 循环冗余检查.
+     - 循环冗余检查(Cyclic Redundancy Check).
    * - EcuM
      - Module name of ECU State Manager
-     - ECU状态管理模块.
+     - ECU状态管理模块(ECU State Manager).
 
 
 简介(Introduction)

@@ -1,4 +1,4 @@
-===================
+﻿===================
 Com
 ===================
 
@@ -62,17 +62,17 @@ Com
 ========================================
 
 
-术语(Terms)
+术语(Term)
 -----------------
-   .. :align: center   表格内容居中 (Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 	 
    * - Confirmation
      - PDU发送成功确认(Confirmation of successful PDU transmission)
@@ -129,53 +129,54 @@ Com
      - 接收端标记发送端的数据是否更新过的机制(Mechanism for the receiver to mark whether the sender's data has been updated)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 --------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 	 
    * - AUTOSAR COM
      - The AUTOSAR COM module is derived from the OSEK communication protocol.
-     - AUTOSAR COM来自OSEK通信协议
+     - AUTOSAR COM来自OSEK通信协议(AUTOSAR COM is derived from the OSEK communication protocol)
 	 
    * - DM
      - Deadline Monitoring
-     - 超时监控
+     - 超时监控(Deadline Monitoring)
 	 
    * - I-PDU
      - Interaction Layer Protocol Data Unit
-     - 交互层协议数据单元
+     - 交互层协议数据单元(Interaction Layer Protocol Data Unit)
 	 
    * - L-PDU
      - Data Link Layer Protocol Data Unit
-     - 数据链路层协议数据单元
+     - 数据链路层协议数据单元(Data Link Layer Protocol Data Unit)
 	 
    * - MDT
      - Minimum Delay Timer
-     - 最小延迟时间
+     - 最小延迟时间(Minimum Delay Time)
 	 
    * - PDU Router
      - The PDU Router is a module transferring I-PDUs from one module to another module. The PDU Router can be utilized for gateway operations and for internal routing purposes
-     - PDU Router是将PDU从一个模块传递给另一个模块，可用于网关操作和内部路由
+     - PDU Router是将PDU从一个模块传递给另一个模块，可用于网关操作和内部路由(PDU Router passes PDUs from one module to another and can be used for gateway operations and internal routing)
 	 
    * - SDU
      - Service Data Unit.
-     - 协议数据单元
+     - 协议数据单元(Protocol Data Unit)
 	 
    * - TM
      - Transmission Mode
-     - I-PDU传输模式
+     - I-PDU传输模式(I-PDU Transmission Mode)
 	 
    * - TMC
      - Transmission Mode Condition
-     - (信号)传输模式状况
+     - (信号)传输模式状况((Signal) Transmission Mode Status)
 	 
    * - TMS
      - Transmission Mode Selector
@@ -213,11 +214,11 @@ As shown in the :ref:`Com_fig_arch`, the Com module is located in the Communicat
 多核多分区功能(Multi-core and Multi-partition Features)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
- - 为了在多分区(核)之间提供负载分配，通信栈的不同部分可以被分配到不同的分区。不同的网络类型如 FlexRay，CAN 和 Ethernet 的部分可以被分配到不同的分区(核)。
+ - 为了在多分区(核)之间提供负载分配，通信栈的不同部分可以被分配到不同的分区。不同的网络类型如 FlexRay，CAN 和 Ethernet 的部分可以被分配到不同的分区(核).
 
    To provide load distribution among multiple partitions (cores), different parts of the communication stack can be allocated to different partitions. Components of different network types such as FlexRay, CAN, and Ethernet can be assigned to separate partitions (cores).
 
- - 为了支持上述灵活的分配，减少分区间的通信(从而潜在的减少跨分区同步带来的阻塞)，COM 模块可以按照网络类型创建不同的 MainFunction(每个分区至少一个)。在具体的 MainFunction 中仅处理与该网络类型相关的 PDU，接收和发送将保持在单个网络范围内(即在单个分区中)，因此不需要考虑跨分区同步的问题。唯一的例外是信号网关，当信号网关的源和目的PDU不在同一个分区时，COM模块提供跨分区的数据一致性保护。每个 MainFunction 都拥有独立的 Time Base。
+ - 为了支持上述灵活的分配，减少分区间的通信(从而潜在的减少跨分区同步带来的阻塞)，COM 模块可以按照网络类型创建不同的 MainFunction(每个分区至少一个).在具体的 MainFunction 中仅处理与该网络类型相关的 PDU，接收和发送将保持在单个网络范围内(即在单个分区中)，因此不需要考虑跨分区同步的问题。唯一的例外是信号网关，当信号网关的源和目的PDU不在同一个分区时，COM模块提供跨分区的数据一致性保护。每个 MainFunction 都拥有独立的 Time Base。
 
    To support the above flexible allocation and reduce inter-partition communication (thereby potentially reducing blocking caused by cross-partition synchronization), the COM module can create different MainFunctions according to network types (at least one per partition). Each specific MainFunction only processes PDUs related to that network type, and reception and transmission are kept within a single network scope (i.e., within a single partition), thus eliminating the need to consider cross-partition synchronization. The only exception is the signal gateway: when the source and destination PDUs of the signal gateway are not in the same partition, the COM module provides cross-partition data consistency protection. Each MainFunction has an independent Time Base.
 
@@ -233,7 +234,7 @@ As shown in the :ref:`Com_fig_arch`, the Com module is located in the Communicat
 
    The partition information of IPDU is configured and implemented in the ECUC module. After the Com module is configured and verified successfully, right-click "Synchronize Module" in the ECUC module and select the Com module to synchronize, so that the partition information of the Com module can be synchronized to the IPDU of the ECUC module.
 
- - 代码生成器会为每一个 ComMainFunction 生成一个函数(声明在SchM_Com.h)。每一个 ComMainFunction 的实例和API接口在集成时需要被放在正确的分区中被调用。建议开发阶段打开ComConfigurationUseDet配置，存在不合理的分区调用时，可以报Det错误。
+ - 代码生成器会为每一个 ComMainFunction 生成一个函数(声明在SchM_Com.h).每一个 ComMainFunction 的实例和API接口在集成时需要被放在正确的分区中被调用。建议开发阶段打开ComConfigurationUseDet配置，存在不合理的分区调用时，可以报Det错误。
 
    The code generator will generate a function for each ComMainFunction (declared in SchM_Com.h). Each ComMainFunction instance and API interface needs to be placed in the correct partition to be called during integration. It is recommended to enable the ComConfigurationUseDet configuration during the development phase. If there is an unreasonable partition call, a Det error can be reported.
 
@@ -372,7 +373,7 @@ IPdu 收发(IPdu transmission and reception)
 
 信号Update功能(Signal Update function)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- - Com模块实现基于Signal/SignalGroup的Update Bit机制来识别信号是否更新(信号更新，但信号值不一定变化)。
+ - Com模块实现基于Signal/SignalGroup的Update Bit机制来识别信号是否更新(信号更新，但信号值不一定变化).
 
    The Com module implements an Update Bit mechanism based on Signal/SignalGroup to identify whether a signal has been updated (signal update does not necessarily imply signal value change).
 

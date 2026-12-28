@@ -1,4 +1,4 @@
-====================
+﻿====================
 CanIf
 ====================
 
@@ -55,16 +55,16 @@ CanIf
 术语与简写(Terms and Abbreviations)
 ==========================================
 
-术语(Terms)
+术语(Term)
 -----------------------
-   .. :align: center   表格内容居中
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CAN Hardware Unit
      - 一个CAN物理单元包含一个或多个相同类型的CAN控制器(A CAN physical unit contains one or more CAN controllers of the same type)
@@ -74,32 +74,33 @@ CanIf
    * - CanIf Transmit L-PDU
      - CanIf发送的"由上至下"的PDU(The "top-down" PDU sent by CanIf)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CanDrv
      - CAN Driver module
-     - CAN控制器驱动模块
+     - CAN控制器驱动模块(CAN Controller Driver Module)
 
    * - CAN FD
      - CAN with Flexible Data-Rate
-     - 相比传统CAN，其波特率及负载都更高
+     - 相比传统CAN，其波特率及负载都更高(Compared with classical CAN, it has a higher baud rate and payload)
 
    * - CanIf
      - CAN Interface module
-     - CAN接口模块
+     - CAN接口模块(CAN Interface Module)
 
    * - CanTrcv
      - CAN Transceiver Driver module
-     - CAN收发器驱动模块
+     - CAN收发器驱动模块(CAN Transceiver Driver Module)
 
    * - HOH
      - CAN hardware object handle
@@ -107,15 +108,15 @@ CanIf
 
    * - HRH
      - CAN hardware receive handle
-     - CAN驱动层接收硬件单元的抽象
+     - CAN驱动层接收硬件单元的抽象(Abstraction of the receive hardware unit of the CAN driver layer)
 
    * - HTH
      - CAN hardware transmit handle
-     - CAN驱动层发送硬件单元的抽象
+     - CAN驱动层发送硬件单元的抽象(Abstraction of the transmit hardware unit of the CAN driver layer)
 
    * - DET
      - Default Error Tracer
-     - 开发错误检测
+     - 开发错误检测(Development Error Detection)
 
 
 简介(Introduction)

@@ -1,4 +1,4 @@
-===================
+﻿===================
 CanSM
 ===================
 .. 标题标识符“===”的长度必须要大于其内容的长度，否则会报错，其他标题亦是如此
@@ -70,58 +70,53 @@ CanSM
 ==========================================
 
 
-术语(Terms)
--------------------------
-   .. :align: center   表格内容居中(Table contents are centered)
-
-None
-
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 缩写词(Abbreviation)
-     - 英文全称(Full English name)
-     - 中文解释(Chinese explanation)
+   * - 简写(Abbreviation)
+     - 全称(Full name)
+     - 解释(Explain)
 
    * - CanSM
      - CAN State Manager
-     - CAN 状态管理
+     - CAN 状态管理(CAN State Management)
 
    * - BswM
      - BSW Mode Manager
-     - 基础软件模式管理
+     - 基础软件模式管理(Basic Software Mode Management)
 
    * - EcuM
      - Ecu State Manager
-     - Ecu 状态管理
+     - Ecu 状态管理(ECU State Management)
 
    * - CanIf
      - Can Interface
-     - CAN 接口模块
+     - CAN 接口模块(CAN Interface Module)
 
    * - DEM
      - Diagnostic Event Manager
-     - 诊断事件处理
+     - 诊断事件处理(Diagnostic Event Processing)
 
    * - DET
      - Default Error Tracer
-     - 默认错误检测
+     - 默认错误检测(Default Error Detection)
 
    * - EcuM
      - ECU State Manager
-     - ECU 状态管理模块
+     - ECU 状态管理模块(ECU State Manager)
 
    * - PN
      - Partial Network
-     - 部分网络
+     - 部分网络(Partial Network)
 
    * - ComM
      - Com Manager
-     - 通讯管理模块
+     - 通讯管理模块(Communication Manager)
 
 简介(Introduction)
 =========================
@@ -486,7 +481,7 @@ Scheduled function of the CanSM.
      - Service to report development errors.
 
 
-配置接口Configuration(Interfaces)
+配置接口(Configuration Interfaces)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. 可选的章节，根据模块实际情况确定
 .. 格式同强制接口
@@ -504,7 +499,7 @@ Scheduled function of the CanSM.
      - This callout function returns the number of CanSM base cycles to wait additionally to L1/L2 after a BusOff occurred.
 
 
-配置 configuration
+配置 (Configuration)
 ===========================
 
 因 CanSM 依赖 CanNM 接口 CanNm_ConfirmPnAvailability，所以需要确保 CanNM 在 CanSM 之前初始化，这通常是在 EcuMDriverInitListBswM 中配置的。
