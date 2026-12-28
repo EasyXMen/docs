@@ -1,4 +1,4 @@
-===================
+﻿===================
 Os
 ===================
 
@@ -58,20 +58,21 @@ Os
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 ----------------------
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - OSEK/VDX
      - 汽车电子类开放系统和对应接口标准/汽车分布式执行标准(Open Systems and Corresponding Interfaces for Automotive Electronics / Vehicle Distributed Execution standard)
 
    * - Scalability Class(可扩展类别)
-     - 本文档介绍的ORIENTAIS OS功能(例如内存保护或时间保护)可以组合在一起，以根据应用程序的需要自定义操作系统。有4个定义的功能组，称为可扩展类别(SC1/SC2/SC3/SC4)。(The ORIENTAIS OS functions (such as memory protection or time protection) introduced in this document can be combined to customize the operating system according to the needs of the application. There are 4 defined function groups called Scalability Classes (SC1/SC2/SC3/SC4).)
+     - 本文档介绍的ORIENTAIS OS功能(例如内存保护或时间保护)可以组合在一起，以根据应用程序的需要自定义操作系统。有4个定义的功能组，称为可扩展类别(SC1/SC2/SC3/SC4).(The ORIENTAIS OS functions (such as memory protection or time protection) introduced in this document can be combined to customize the operating system according to the needs of the application. There are 4 defined function groups called Scalability Classes (SC1/SC2/SC3/SC4).)
 
    * - OS-Application(操作系统对象集)
      - 操作系统对象的集合(A collection of operating system objects)
@@ -96,7 +97,7 @@ Os
      - 自旋锁变量是自旋锁使用的共享变量，用于表示自旋锁是空闲还是已被占用。(A spinlock variable is a shared variable used by a spinlock to indicate whether the spinlock is idle or occupied.)
 
    * - Trusted Function(可信函数)
-     - 由受信任的OS-Application提供的服务(函数)，可以由其他OS-Application(受信任或不受信任)使用(调用)。(A service (function) provided by a trusted OS-Application that can be used (called) by other OS-Applications (trusted or untrusted).)
+     - 由受信任的OS-Application提供的服务(函数)，可以由其他OS-Application(受信任或不受信任)使用(调用).(A service (function) provided by a trusted OS-Application that can be used (called) by other OS-Applications (trusted or untrusted).)
 
    * - Master core(主核)
      - 主核是硬件启动后自动启动的核。(The master core is the core that starts automatically after the hardware is powered on.)
@@ -105,7 +106,7 @@ Os
      - 从核是由主核激活后启动的核。(The slave core is the core that starts after being activated by the master core.)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------
 
 .. list-table::

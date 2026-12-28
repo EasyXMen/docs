@@ -1,4 +1,4 @@
-===================
+﻿===================
 LinSM
 ===================
 
@@ -56,20 +56,21 @@ LinSM
      - AUTOSAR_CP_SWS_COMManager.pdf
      - R23-11
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - MASTER Node
      - LIN总线拓扑结构中的唯一主机节点，同时支持主机任务和从机任务(The unique master node in the LIN bus topology, which supports both master tasks and slave tasks)
@@ -81,37 +82,38 @@ LinSM
      - 规定总线上帧的传输次序以及各帧在总线上的传输时间的配置(A configuration that specifies the transmission order of frames on the bus and the transmission time of each frame on the bus)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - LIN
      - Local Interconnect Network
-     - 局部互联网络
+     - 局部互联网络(Local Interconnect Network)
 
    * - LinIf
      - LIN Interface
-     - 局部互联网络接口
+     - 局部互联网络接口(Local Interconnect Network Interface)
 
    * - LinSM
      - LIN State Manager
-     - 局部互联网络状态管理
+     - 局部互联网络状态管理(Local Interconnect Network State Management)
 
    * - BswM
      - BSW Mode Manager
-     - 基础软件模式管理
+     - 基础软件模式管理(Basic Software Mode Management)
 
    * - ComM
      - Communication Manager
-     - 通信管理
+     - 通信管理(Communication Management)
 
 简介 Introduction
 ==================================

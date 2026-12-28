@@ -1,27 +1,27 @@
-===================================================
+﻿===================================================
 BndM
 ===================================================
 
-文档信息
+文档信息(Document Information)
 ===================================================
 
-版本历史
+版本历史(Version History)
 ---------------------------------------------------
 .. list-table::
    :header-rows: 1
    :stub-columns: 1
 
-   * - 日期
-     - 作者
-     - 版本
-     - 状态
-     - 说明
+   * - 日期(Date)
+     - 作者(Author)
+     - 版本(Version)
+     - 状态(Status)
+     - 说明(Description)
    
    * - 2025/07/15
      - haibin.shao
      - V0.1
-     - 发布
-     - 首次发布
+     - 发布(Release)
+     - 首次发布(First release)
 
    * - 2025/11/28
      - peng.wu
@@ -67,11 +67,11 @@ BndM
      - 解释(Explain)
 
    * - BlockDescriptor
-     - BndM应在直接可访问内存中管理其BndM块。
+     - BndM应在直接可访问内存中管理其BndM块(BndM shall manage its BndM blocks in directly accessible memory.).
        The BndM shall manage its BndM blocks in the direct accessible memory.
 	 
    * - WriteStartPhase
-     - 调用BndM_WriteStart将触发第二个（空闲）分区的准备。
+     - 调用BndM_WriteStart将触发第二个（空闲）分区的准备(Calling BndM_WriteStart triggers the preparation of the second (free) partition.).
        A call of BndM_WriteStart shall trigger the preparation of the 2nd (free) partition.
 	 
    * - WriteBlockPhase
@@ -79,7 +79,7 @@ BndM
        A call of BndM_WriteBlock shall trigger the writing of the data to the 2nd (unused) partition. The data (ImplementationDataType) shall be not modified to allow a pointer access.
 	 
    * - WriteFinalizePhase
-     - 调用BndM_WriteFinalize将触发第二个（未使用的）分区的结束。在后台，BndM通过将所有未更改的BndMBlockDescriptor复制到第二个（未使用的）分区，使第二个（未使用的）分区保持一致。如果最终化成功，BndM将使第二个（未使用的）分区变为活动分区，并触发回调Xxx_BndMWriteFinalizeFinish，结果设置为E_OK。
+     - 调用BndM_WriteFinalize将触发第二个（未使用的）分区的结束。在后台，BndM通过将所有未更改的BndMBlockDescriptor复制到第二个（未使用的）分区，使第二个（未使用的）分区保持一致。如果最终化成功，BndM将使第二个（未使用的）分区变为活动分区，并触发回调Xxx_BndMWriteFinalizeFinish，结果设置为E_OK(Calling BndM_WriteFinalize triggers the finalization of the second (unused) partition. In the background, BndM keeps the second (unused) partition consistent by copying all unchanged BndMBlockDescriptor entries to it. If the finalization succeeds, BndM makes the second (unused) partition the active partition and triggers the callback Xxx_BndMWriteFinalizeFinish with the result set to E_OK.).
        A call of BndM_WriteFinalize shall trigger the finalization of the 2nd (unused) partition. In background the BndM shall make the 2nd (unused) partition consistent by coping all unchanged BndMBlockDescriptor to the 2nd (unused) partition.  If the finalization is successful the BndM shall make the 2nd (unused) partition to the active partition and trigger the callback Xxx_BndMWriteFinalizeFinish with the result set to E_OK.
 
 简写(Abbreviation)
@@ -94,85 +94,85 @@ BndM
 	
    * - NvM
      - NVRAM Manager
-     - 非易失RAM管理
+     - 非易失RAM管理(Non-Volatile RAM Manager)
    * - MemIf
      - Memory Abstraction Interface
-     - 内存抽象接口
+     - 内存抽象接口(Memory Abstraction Interface)
    * - Fee
      - Flash EEPROM Emulation
-     - Flash EEPROM仿真
+     - Flash EEPROM仿真(Flash EEPROM Emulation)
    * - Ea
      - EEPROM Abstraction
-     - EEPROM抽象
+     - EEPROM抽象(EEPROM Abstraction)
    * - BndM
      - Bulk Non Volatile Data Manager
-     - 批量非易失性数据管理器
+     - 批量非易失性数据管理器(Bulk Non-Volatile Data Manager)
    * - MemAcc
      - Memory Access
-     - 统一内存访问
+     - 统一内存访问(Uniform Memory Access)
    * - MemDriver
      - Memory Driver
-     - 统一内驱动
+     - 统一内驱动(Uniform Memory Access Driver)
    * - ROM
      - Read-Only Memory
-     - 只读存储器
+     - 只读存储器(Read-Only Memory)
    * - MROM
      - Mask Read-Only Memory
-     - 掩模式只读存储器
+     - 掩模式只读存储器(Mask Read-Only Memory)
    * - PROM
      - Programmable read-only memor
-     - 可编程只读存储器
+     - 可编程只读存储器(Programmable Read-Only Memory)
    * - EPROM
      - Erasable Programmable Read-Only Memory
-     - 可擦除可编程只读存储器‌
+     - 可擦除可编程只读存储器‌(Erasable Programmable Read-Only Memory)
    * - EEPROM
      - Electrically Erasable Programmable Read-Only Memory
-     - 电可擦除可编程只读存储器
+     - 电可擦除可编程只读存储器(Electrically Erasable Programmable Read-Only Memory)
    * - HBM
      - High Bandwidth Memory
-     - 高带宽内存
+     - 高带宽内存(High Bandwidth Memory)
    * - DDR
      - Double Data Rate Synchronous Dynamic Random Access Memory
-     - 双倍速率同步动态随机存储器
+     - 双倍速率同步动态随机存储器(Double Data Rate Synchronous Dynamic Random Access Memory)
    * - FLASH
      - Electrically Erasable and Programmable ROM (Read Only Memory)
-     - 电可擦可编程只读存储器(只读型存储器)
+     - 电可擦可编程只读存储器(只读型存储器)(Electrically Erasable Programmable Read-Only Memory (read-only memory))
    * - NOR-FLASH
      - Not OR Flash Memory
-     - N-OR型闪存，采用或非门电路结构，支持随机访问，主要用于代码存储和快速读取场景。
+     - N-OR型闪存，采用或非门电路结构，支持随机访问，主要用于代码存储和快速读取场景(N-OR flash memory with a NOR gate circuit structure, supporting random access and mainly used for code storage and fast read scenarios.).
    * - NAND-FLASH
      - Not AND Flash Memory
-     - N-AND型闪存，采用非与门电路结构
+     - N-AND型闪存，采用非与门电路结构(N-AND flash memory with a NAND gate circuit structure)
    * - RAM
      - Random Access Memory
-     - 随机存取存储器
+     - 随机存取存储器(Random Access Memory)
    * - SRAM
      - Static Random-Access Memory
-     - 静态随机存取存储器
+     - 静态随机存取存储器(Static Random Access Memory)
    * - DRAM
      - Dynamic Random Access Memory
-     - 动态随机存取存储器
+     - 动态随机存取存储器(Dynamic Random Access Memory)
    * - SDRAM
      - Synchronous Dynamic Random Access Memory
-     - 同步动态随机存取存储器
+     - 同步动态随机存取存储器(Synchronous Dynamic Random Access Memory)
    * - API
      - Application Programming Interface
-     - 应用编程接口
+     - 应用编程接口(Application Programming Interface)
    * - Det
      - Default Error Tracer
-     - 开发/运行时错误报错追踪
+     - 开发/运行时错误报错追踪(Development/Runtime Error Reporting and Tracing)
    * - Dcm
      - Diagnostic Communication Manager
-     - 诊断通信管理
+     - 诊断通信管理(Diagnostic Communication Management)
    * - Dem
      - Diagnostic Event Manager
-     - 诊断事件管理
+     - 诊断事件管理(Diagnostic Event Management)
    * - EcuM
      - ECU State Manager
-     - ECU状态管理器
+     - ECU状态管理器(ECU State Manager)
    * - SchM
      - Basic Software Schedule Manager
-     - 基础软件调度管理
+     - 基础软件调度管理(Basic Software Schedule Management)
 
 简介(Introduction)
 ===================================================
@@ -207,8 +207,8 @@ BndM provides the following functional responsibilities for the storage stack：
    :header-rows: 1
    :stub-columns: 1
 
-   * - 功能类型
-     - 功能描述
+   * - 功能类型(Functional Description)
+     - 功能描述(Functional Description)
 	
    * - 批量数据存储（Bulk Data Storage）
      - 管理批量非易失性数据的存储过程，提高数据写入效率
@@ -477,8 +477,8 @@ As shown in the figure :ref: 'Control Flowchart for Data Block Write Operations 
    :header-rows: 1
    :stub-columns: 1
 
-   * - 文件
-     - 描述
+   * - 文件(File)
+     - 描述(Description)
 
    * - BndM.c
      - BndM模块的总体框架实现源文件
@@ -506,8 +506,8 @@ As shown in the figure :ref: 'Control Flowchart for Data Block Write Operations 
    :header-rows: 1
    :stub-columns: 1
 
-   * - 文件
-     - 描述
+   * - 文件(File)
+     - 描述(Description)
 
    * - BndM_Cfg.h
      - BndM模块中常规配置的宏定义文件
@@ -741,7 +741,7 @@ BndM模块的常规配置(General Configuration of the BndM Module)
    :name: BndM模块中的常规配置项参数描述
    :align: center
 
-   BndM模块中的常规配置项参数描述
+   BndM模块中的常规配置项参数描述(Parameter description of the general configuration items in the BndM module)
 
 BndM模块的常规配置的参数列表(Parameter list for the standard configuration of the BndM module)：
 
@@ -849,7 +849,7 @@ BndM模块的常规回调配置(Regular callback configuration for the BndM modu
    :name: BndM模块中的常规回调配置项参数描述
    :align: center
 
-   BndM模块中的常规回调配置项参数描述
+   BndM模块中的常规回调配置项参数描述(Parameter description of the general callback configuration items in the BndM module)
 
 BndM模块的常规回调配置的参数列表(Parameter list for the regular callback configuration of the BndM module)：
 
@@ -889,14 +889,14 @@ BndM模块的常规回调配置的参数列表(Parameter list for the regular ca
    |                             | Dependency     | N/A                                                          |
    +-----------------------------+----------------+--------------------------------------------------------------+
 
-BndM模块的特定块回调配置
---------------------------------------------------
+BndM模块的特定块回调配置(Configuration of the Specific Block Callback of the BndM Module)
+-----------------------------------------------------------------------------------------
 
 .. figure:: /_static/参考手册(Module_Reference_Manual)/BndM/BndMCallbackBlock.PNG
    :name: BndM模块中的特定块回调配置项参数描述
    :align: center
 
-   BndM模块中的特定块回调配置项参数描述
+   BndM模块中的特定块回调配置项参数描述(Parameter description of the specific block callback configuration items in the BndM module)
 
 BndM模块的特定块回调配置的参数列表(Parameter list for specific block callback configuration of the BndM module)：
 
@@ -929,7 +929,7 @@ BndM模块的特定块参数列表描述配置(Description and configuration of 
    :name: BndM模块中的特定块参数列表描述配置项参数描述
    :align: center
 
-   BndM模块中的特定块参数列表描述配置项参数描述
+   BndM模块中的特定块参数列表描述配置项参数描述(Parameter description of the specific block parameter list configuration items in the BndM module)
 
 BndM模块的特定块参数列表描述配置的参数列表(The list of specific block parameters of the BndM module describes the configured parameters)：
 

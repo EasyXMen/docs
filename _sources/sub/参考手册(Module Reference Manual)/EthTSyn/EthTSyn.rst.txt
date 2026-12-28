@@ -1,4 +1,4 @@
-========================
+﻿========================
 EthTSyn
 ========================
 .. 标题标识符“===”的长度必须要大于其内容的长度，否则会报错，其他标题亦是如此
@@ -36,8 +36,8 @@ EthTSyn
    * - 2026/01/15
      - caihong.liu
      - V1.1
-     - 增加
-     - 补充3.0版本特性描述
+     - 增加(Add)
+     - 补充3.0版本特性描述(Add the feature description of version 3.0)
 
 
 参考文档 (References)
@@ -82,21 +82,21 @@ EthTSyn
      - 2011
 
 
-术语与简写 (Terms and Abbreviations)
+术语与简写(Terms and Abbreviations)
 ==================================================================
 
 
-术语 (Terms)
+术语(Term)
 ------------------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - PTP
      - 一种高精度时间同步协议,可以到达亚微秒级精度(A high-precision time synchronization protocol that can achieve sub-microsecond accuracy)
@@ -105,43 +105,44 @@ EthTSyn
      - Type/Tag–Length–Value（TLV） 是一种被多种协议采用（例如 IEEE 802.1AS）用于对数据元素进行编码的方案
 
    * - ICV
-     - 完整性校验值
+     - 完整性校验值(Integrity Check Value)
 
-简写 (Abbreviations)
+简写(Abbreviation)
 ------------------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - STBM
      - SynchronizedTimeBaseManager
-     - 同步时基管理
+     - 同步时基管理(Synchronized Time Base Manager)
 
    * - <Bus>TSyn
      - A bus specific Time Synchronization Provider module
-     - 总线特定的时间同步提供程序模块
+     - 总线特定的时间同步提供程序模块(Bus-specific time synchronization provider module)
 
    * - Follow_Up
      - Time transport message (Follow-Up)
-     - 时间传输消息(后续)
+     - 时间传输消息(后续)(Time transmission message (Follow-Up))
 
    * - ETH
      - Ethernet
-     - 以太网
+     - 以太网(Ethernet)
 
    * - EthTSyn
      - Time Synchronization Provider module for Ethernet
-     - Eth提供的时间同步程序模块
+     - Eth提供的时间同步程序模块(Time synchronization module provided by Eth)
 
    * - SYNC
      - Time synchronization message
-     - 时间同步消息
+     - 时间同步消息(Time synchronization message)
 
 简介 (Introduction)
 =================================
@@ -698,101 +699,126 @@ This function implements the transmission of message,which is running in the Eth
   In addition, if you need to activate the time synchronization Master, you first need to call the interface StbM_SetGlobalTime of StbM in the application layer to set the global time of the time base in this time domain, and call EthTSyn_SetTransmissionMode to activate the transmission state.
 
 
-完整性校验值发送端配置描述
+完整性校验值发送端配置描述 ICV Generation Configuration on Transmitter Side
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   1. 为 EthTSynPortConfig 添加子容器 EthTSynGlobalTimeTxIcvGeneration 用于配置完整性校验值发送端的相关参数：
+
+  1. Add the sub-container EthTSynGlobalTimeTxIcvGeneration to EthTSynPortConfig to configure the parameters related to ICV generation on the transmitter side:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynGlobalTimeTxIcvGeneration.png
     :alt: EthTSyn发送端ICV配置
     :align: center
 
-  EthTSyn发送端ICV配置
+  EthTSyn发送端ICV配置(EthTSyn ICV configuration on the transmitter side)
 
   2. 其中 EthTSynIcvGenerationFvIdRef 需要引用 StbMFreshnessValue 的配置：
+
+  2. EthTSynIcvGenerationFvIdRef shall reference the configuration of StbMFreshnessValue:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/StbMFreshnessValue.png
     :alt: EthTSyn引用 FV 配置
     :align: center
 
-  EthTSyn引用 FV 配置
+  EthTSyn引用 FV 配置(EthTSyn references the FV configuration)
 
   3. 其中 EthTSynIcvGenerationJobRef 需要引用 CsmJob 的配置：
+
+  3. EthTSynIcvGenerationJobRef shall reference the configuration of CsmJob:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/CsmJobs.png
     :alt: EthTSyn引用 CsmJob 配置
     :align: center
 
-  EthTSyn引用 CsmJob 配置
+  EthTSyn引用 CsmJob 配置(EthTSyn references the CsmJob configuration)
 
-完整性校验值接收端配置描述
+完整性校验值接收端配置描述 ICV Verification Configuration on Receiver Side
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   1. 为 EthTSynPortConfig 添加子容器 EthTSynGlobalTimeRxIcvVerification 用于配置完整性校验值接收端的相关参数：EthTSynRxAuthenticationBuildAttempts当解析失败时仍可重新尝试构建认证TLV的次数，而EthTSynIcvVerificationAttempts仅在每次 Csm 获取返回 BUSSY 等非失败性错误时支持重新校验 ICV。
+
+  1. Add the sub-container EthTSynGlobalTimeRxIcvVerification to EthTSynPortConfig to configure the parameters related to ICV verification on the receiver side: EthTSynRxAuthenticationBuildAttempts specifies the number of times the authentication TLV can still be rebuilt when parsing fails, while EthTSynIcvVerificationAttempts only supports re-verification of the ICV when the Csm returns a non-failure error such as BUSY.
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynGlobalTimeRxIcvVerification.png
     :alt: EthTSyn接收端ICV配置
     :align: center
 
-  EthTSyn接收端ICV配置
+  EthTSyn接收端ICV配置(EthTSyn ICV configuration on the receiver side)
 
   2. 其中 EthTSynIcvGenerationFvIdRef 需要引用 StbMFreshnessValue 的配置同于发送端
+
+  2. EthTSynIcvGenerationFvIdRef shall reference the configuration of StbMFreshnessValue in the same way as on the transmitter side.
+
   3. 其中 EthTSynIcvGenerationJobRef 需要引用 CsmJob 的配置同于发送端
 
+  3. EthTSynIcvGenerationJobRef shall reference the configuration of CsmJob in the same way as on the transmitter side.
 
-DYNAMIC端口配置描述
+
+DYNAMIC端口配置描述 DYNAMIC Port Configuration
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   1. EthTSynGlobalTimePortRole 配置为 DYNAMIC 类型：
+
+  1. Configure EthTSynGlobalTimePortRole as the DYNAMIC type:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynGlobalTimePortRole_DYNAMIC.png
     :alt: EthTSyn DYNAMIC端口配置
     :align: center
 
-  EthTSyn DYNAMIC端口配置1
+  EthTSyn DYNAMIC端口配置1(EthTSyn DYNAMIC port configuration 1)
 
   2. EthTSynPortRole 需要同时配置 EthTSynGlobalTimeMaster 和 EthTSynGlobalTimeSlave 两种角色需要的参数：
+
+  2. EthTSynPortRole needs to be configured with the parameters required by both the EthTSynGlobalTimeMaster and EthTSynGlobalTimeSlave roles:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynPortRole_DYNAMIC.png
     :alt: EthTSyn DYNAMIC端口配置
     :align: center
 
-  EthTSyn DYNAMIC端口配置2
+  EthTSyn DYNAMIC端口配置2(EthTSyn DYNAMIC port configuration 2)
 
-时间记录配置描述
+时间记录配置描述 Time Recording Configuration
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   1. EthTSyn 需要使能 EthTSynTimeValidationSupport 和 EthTSynEnableTimeValidation 两个配置选项：
+
+  1. EthTSyn needs to enable the two configuration options EthTSynTimeValidationSupport and EthTSynEnableTimeValidation:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynEnableTimeValidation.png
     :alt: EthTSynEnableTimeValidation配置
     :align: center
 
-  EthTSynEnableTimeValidation配置
+  EthTSynEnableTimeValidation配置(EthTSynEnableTimeValidation configuration)
 
   2. StbM 需要为 Timebase 配置 StbMTimeValidation:
+
+  2. StbM needs to configure StbMTimeValidation for the Timebase:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/StbMTimeRecording.png
     :alt: StbMTimeRecording配置
     :align: center
 
-  StbMTimeRecording配置
+  StbMTimeRecording配置(StbMTimeRecording configuration)
 
-RateRatio计算配置描述
+RateRatio计算配置描述 RateRatio Calculation Configuration
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   1. EthTSyn 需要使能 EthTSynRateRatioEnable 配置选项：
+
+  1. EthTSyn needs to enable the EthTSynRateRatioEnable configuration option:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/EthTSynRateRatioEnable.png
     :alt: EthTSynRateRatioEnable配置
     :align: center
 
-  RateRatio配置1
+  RateRatio配置1(RateRatio configuration 1)
 
   2. StbM 需要为 Timebase 配置 StbMRateRatioSource 选择 RateRatio 的计算来源：
+
+  2. StbM needs to configure StbMRateRatioSource for the Timebase to select the calculation source of the RateRatio:
 
   .. figure:: /_static/参考手册(Module_Reference_Manual)/EthTSyn/StbMRateSource.png
     :alt: StbMRateSource配置
     :align: center
 
-  RateRatio配置2
+  RateRatio配置2(RateRatio configuration 2)

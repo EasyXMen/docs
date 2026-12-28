@@ -1,4 +1,4 @@
-===================
+﻿===================
 Fim
 ===================
 
@@ -67,20 +67,20 @@ Fim
      - AUTOSAR_CP_SRS_FunctionInhibitionManager.pdf
      - R23-11 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ================================================================
 
-术语 Terms
+术语(Term)
 ------------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 15 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Monitor Status
      - 事件状态:“监视器状态”是由Dem根据监视器的报告值计算的状态.(Event state: “Monitor status” refers to the state that is calculated by Dem according to report value of monitor.)
@@ -100,44 +100,45 @@ Fim
    * - Monitored Component
      - 监控组件:“监控组件”是Dem提供给特定被监控组件(硬件组件或信号)的标识符.(Monitored component: “Monitored component” is an identifier that is provided by Dem to the specific monitored component (hardware component or signal).)
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - Activity state
      - The activity state is the status of a software component being executed
-     - 正在执行的软件组件的状态.
+     - 正在执行的软件组件的状态(Status of the software component being executed).
 
    * - FID
      - Function Identifier
-     - 功能ID.
+     - 功能ID(Function ID).
 
    * - FiM
      - Function Inhibition Manager
-     - 功能抑制管理
+     - 功能抑制管理(Function Inhibition Management)
 
    * - Inhibition Condition
      - The relation between one FID, an inhibition mask and the status of a Dem event/component.
-     - 抑制条件
+     - 抑制条件(Inhibition Condition)
 
    * - MIL
      - Malfunction Indication Light
-     - 故障指示灯
+     - 故障指示灯(Malfunction Indicator Lamp)
 
    * - Permission state
      - The permission state contains the information whether a functionality, represented by its FID, can be executed or whether it shall not run
-     - 功能许可状态
+     - 功能许可状态(Function Permission Status)
 
    * - Dem
      - Diagnostic Event Manage
-     - 诊断事件管理
+     - 诊断事件管理(Diagnostic Event Management)
 
 
 

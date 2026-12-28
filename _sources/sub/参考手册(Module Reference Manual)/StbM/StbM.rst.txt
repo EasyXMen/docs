@@ -1,4 +1,4 @@
-====================
+﻿====================
 StbM
 ====================
 
@@ -60,17 +60,17 @@ StbM
 ====================================================================
 
 
-术语(Terms)
+术语(Term)
 ------------------------------------------------------------------------------
 
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Current Time Tuple
      - 当前时间元组，包含全局时间的本地实例和本地虚拟时间(Current time tuple, including the local instance of global time and local virtual time)
@@ -113,7 +113,7 @@ StbM
        触发客户(Trigger customers)、
        通知客户(Notification customers)
 
-简写(Abbreviations)
+简写(Abbreviation)
 -------------------------------------------------------------------------------
 
 .. 缩写词英文全称中文解释
@@ -121,71 +121,72 @@ StbM
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - DET
      - Default Error Tracer
-     - 默认错误检测模块
+     - 默认错误检测模块(Default Error Detection Module)
 
    * - ECU
      - Electronic Control Unit
-     - 电子控制器单元
+     - 电子控制器单元(Electronic Control Unit)
 
    * - PDU
      - Protocol Data Unit
-     - 协议数据单元
+     - 协议数据单元(Protocol Data Unit)
 
    * - StbM
      - Synchronized Time-Base Manager
-     - 同步时基管理
+     - 同步时基管理(Synchronized Time Base Manager)
 
    * - <Bus>TSyn
      - A bus specific Time Synchronization Provider module
-     - 基于特定总线的时间同步模块
+     - 基于特定总线的时间同步模块(Bus-specific time synchronization module)
 
    * - CanTSyn
      - Time Synchronization Provider module for CAN
-     - 基于CAN总线的时间同步提供者
+     - 基于CAN总线的时间同步提供者(CAN-based time synchronization provider)
 
    * - EthTSyn
      - Time Synchronization Provider module for Ethernet
-     - 基于以太网总线的时间同步提供者
+     - 基于以太网总线的时间同步提供者(Ethernet-based time synchronization provider)
 
    * - TG
      - Time Gateway
-     - 时间网关
+     - 时间网关(Time Gateway)
 
    * - TS
      - Time Slave
-     - 时间从机
+     - 时间从机(Time Slave)
 
    * - TM
      - Time Master
-     - 时间主机
+     - 时间主机(Time Master)
 
    * - TD
      - Time Domain
-     - 时间域
+     - 时间域(Time Domain)
 
    * - TL
      - Local Instance of the Global Time
-     - 全局时间的本地实例
+     - 全局时间的本地实例(Local instance of the global time)
 
    * - TV
      - Virtual Local Time
-     - 虚拟本地时间
+     - 虚拟本地时间(Virtual Local Time)
 
    * - Rrc
      - Rate (correction) as derived by rate measurement
-     - 速率校正值
+     - 速率校正值(Rate Correction Value)
 
    * - Roc
      - Rate offset as derived by Offset Correction by Rate Adaption
-     - 通过速率自适应的偏移校正得出的速率偏移值
+     - 通过速率自适应的偏移校正得出的速率偏移值(Rate offset as derived by Offset Correction by Rate Adaption)
 
 
 简介(Introduction)
@@ -246,7 +247,7 @@ StbM
 
    PBS功能(PBS Features)
    ~~~~~~~~~~~~~~~~~~~~~~~~
-   - 支持将同一个同步时间基配置为全局时间基或者非全局时间基(StbMIsSystemWideGlobalTimeMaster属性)。
+   - 支持将同一个同步时间基配置为全局时间基或者非全局时间基(StbMIsSystemWideGlobalTimeMaster属性).
 
    Support configuring the same synchronized time base as a global time base or a non-global time base (StbMIsSystemWideGlobalTimeMaster attribute).
 
@@ -320,7 +321,7 @@ Memmap功能(Memmap Features)
   7.不支持时间基的克隆(Time base cloning is not supported)
 
 
-扩展(Extension
+扩展(Extension)
 ------------------------------------------------------------------
   None
 

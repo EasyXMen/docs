@@ -1,4 +1,4 @@
-====================
+﻿====================
 UdpNm
 ====================
 
@@ -59,18 +59,19 @@ UdpNm
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - NM PDU
      - 指数据包中传输的有效载荷，包括NM用户数据以及控制位向量和源节点标识符。(The payload transmitted within a data packet, which includes NM user data, the Control Bit Vector, and the Source Node Identifier.)
@@ -102,69 +103,70 @@ UdpNm
    * - PN shutdown message
      - 顶层PNC协调器发送PN关断消息，以指示整个PN拓扑的同步PNC关断。一个PN关断消息作为NM消息，在控制比特向量中具有PNSR位，对于一个同步关断设置为" 1 "表示的所有PNC。(A PN shutdown message is sent by a top-level PNC coordinator to indicate a synchronized PNC shutdown for the entire PN topology. A PN shutdown message is an NM message with the PNSR bit in the Control Bit Vector set to "1" for all PNCs for which a synchronized shutdown is indicated.)
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - API
      - Application Programming Interface
-     - 应用程序接口
+     - 应用程序接口(Application Programming Interface)
 
    * - EthIf
      - Ethernet Interface
-     - 以太网接口
+     - 以太网接口(Ethernet Interface)
 
    * - UdpNm
      - UDP Network Management
-     - Udp 网络管理模块缩写
+     - Udp 网络管理模块缩写(Abbreviation of UDP Network Management Module)
 
    * - CBV
      - Control Bit Vector
-     - NM-PDU中控制位向量
+     - NM-PDU中控制位向量(Control Bit Vector in NM-PDU)
 
    * - CWU
      - Car Wakeup
-     - 车辆唤醒
+     - 车辆唤醒(Vehicle Wakeup)
 
    * - SduR
      - Service Data Unit
-     - 服务数据单元
+     - 服务数据单元(Service Data Unit)
 
    * - NM
      - Network Management
-     - 网络管理
+     - 网络管理(Network Management)
 
    * - PNC
      - Partial Network Cluster
-     - 部分网络簇
+     - 部分网络簇(Partial Network Cluster)
 
    * - PNI
      - Partial Network Information
-     - 部分网络信息
+     - 部分网络信息(Partial Network Information)
 
    * - PNL
      - Partial Network Learning
-     - 部分网络学习
+     - 部分网络学习(Partial Network Learning)
 
    * - SNI
      - Source Node Identifier
-     - 源节点标识符
+     - 源节点标识符(Source Node Identifier)
 
    * - UDP
      - User Datagram Protocol
-     - 用户数据包协议
+     - 用户数据包协议(User Datagram Protocol)
 
    * - TCP/IP
      - A family of communication protocols used in computer networks
-     - 计算机网络中使用的一簇通信协议
+     - 计算机网络中使用的一簇通信协议(A family of communication protocols used in computer networks)
 
 简介 Introduction
 ====================================================================

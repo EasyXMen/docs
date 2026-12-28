@@ -1,4 +1,4 @@
-===================
+﻿===================
 E2E
 ===================
 .. 标题标识符“===”的长度必须要大于其内容的长度，否则会报错，其他标题亦是如此
@@ -55,17 +55,17 @@ E2E
 ========================================
 
 
-术语(Terms)
+术语(Term)
 ---------------------
-   .. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语 (Term)
-     - 解释 (Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - E2E Library
      - 端到端通信保护库的简称 (Abbreviation for End-to-End Communication Protection Library)
@@ -109,25 +109,26 @@ E2E
    * - Blocking
      - 阻止对通信通道的访问(Blocking access to the communication channel)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - E2E
      - End to End Communication Protection
-     - 端到端的通信保护
+     - 端到端的通信保护(End-to-End Communication Protection)
 
    * - Data ID
      - Data Identification
-     - 一段数据/消息的标识
+     - 一段数据/消息的标识(Identification of a piece of data/message)
 
 简介(Introduction)
 =============================

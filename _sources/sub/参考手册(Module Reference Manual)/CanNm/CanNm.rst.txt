@@ -1,4 +1,4 @@
-====================
+﻿====================
 CanNm
 ====================
 
@@ -59,15 +59,16 @@ CanNm
 术语与简写(Terms and Abbreviations)
 ============================================
 
-术语(Terms)
+术语(Term)
 ------------------
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - NM-PDU
      - 指数据包中传输的有效载荷，包括NM用户数据以及控制位向量和源节点标识符 (Network Management Protocol Data Unit containing NM user data, Control Bit Vector and source node identifier)
@@ -93,41 +94,42 @@ CanNm
    * - Immediate Transmission Confirmation
      - 每一个NM PDU传输请求都被直接看作是由总线确认的，不需要进行超时处理。这种机制可用于总线系统，其中总线流量设计为每次传输都将始终在总线上发送 (Transmission mechanism where NM-PDU transmissions are treated as immediately confirmed by the bus without timeout monitoring. Applicable in time-triggered bus systems with guaranteed transmission slots)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ---------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CanIf
      - Can Interface
-     - Can 接口模块缩写
+     - Can 接口模块缩写(Abbreviation of CAN Interface Module)
 
    * - CanNm
      - Can Network Management
-     - Can 网络管理模块缩写
+     - Can 网络管理模块缩写(Abbreviation of CAN Network Management Module)
 
    * - CBV
      - Control Bit Vector
-     - NM-PDU中控制位向量
+     - NM-PDU中控制位向量(Control Bit Vector in NM-PDU)
 
    * - CWU
      - Car Wakeup
-     - 车辆唤醒
+     - 车辆唤醒(Vehicle Wakeup)
 
    * - ERA
      - External Request Array
-     - 外部PNC请求数组
+     - 外部PNC请求数组(External PNC Request Array)
 
    * - EIRA
      - External and Internal Request Array
-     - 外部和内部PNC请求数组
+     - 外部和内部PNC请求数组(External and Internal PNC Request Array)
 
    * - LSduR
      - Linklayer SDU Router
@@ -135,23 +137,23 @@ CanNm
 
    * - NM
      - Network Management
-     - 网络管理
+     - 网络管理(Network Management)
 
    * - PNC
      - Partial Network Cluster
-     - 部分网络簇
+     - 部分网络簇(Partial Network Cluster)
 
    * - PNI
      - Partial Network Information
-     - 部分网络信息
+     - 部分网络信息(Partial Network Information)
 
    * - PNL
      - Partial Network Learning
-     - 部分网络学习
+     - 部分网络学习(Partial Network Learning)
 
    * - SNI
      - Source Node Identifier
-     - 源节点标识符
+     - 源节点标识符(Source Node Identifier)
 
 
 简介(Introduction)

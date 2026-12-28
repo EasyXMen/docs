@@ -1,4 +1,4 @@
-===================
+﻿===================
 Dcm
 ===================
 
@@ -72,26 +72,27 @@ Dcm
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 ------------------------
 .. list-table::
     :header-rows: 1
+    :stub-columns: 1
 
     * - 术语(Term)
-      - 解释(Explanation)
+      - 解释(Explain)
 
     * - AddressAndLengthFormatIdentifier
-      - 定义请求消息中memoryAddress(内存地址)和memorySize(内存大小)这两个参数所使用的字节数。(Defines the number of bytes used for the memoryAddress and memorySize parameters in the request message)。
+      - 定义请求消息中memoryAddress(内存地址)和memorySize(内存大小)这两个参数所使用的字节数。(Defines the number of bytes used for the memoryAddress and memorySize parameters in the request message).
 
     * - Concurrent TesterPresent
       - UDS服务TesterPresent中，若设置了抑制正响应消息指示位(suppressPosRspMsgIndicationBit,对应请求格式为3E 80)，且该服务通过功能寻址(functional addressing)接收，则此服务也被称为keep-alive logic。(In the UDS service TesterPresent, if the suppress positive response message indication bit (suppressPosRspMsgIndicationBit, corresponding to the request format 3E 80) is set, and the service is received via functional addressing, then this service is also referred to as keep-alive logic)
 
     * - Functional Addressing
-      - 诊断通信模型指：在特定通信网络中，一组或所有节点从一个发送节点接收消息的模型(即1-n通信)。(Diagnostic communication model refers to: in a specific communication network, a model where a group of or all nodes receive messages from one sending node (i.e., 1-n communication))。
+      - 诊断通信模型指：在特定通信网络中，一组或所有节点从一个发送节点接收消息的模型(即1-n通信).(Diagnostic communication model refers to: in a specific communication network, a model where a group of or all nodes receive messages from one sending node (i.e., 1-n communication)).
         该模型也可称为“broadcast”或“multicast”。OBD通信始终以Functional Addressing模式进行。(This model can also be called "broadcast" or "multicast". OBD communication always operates in Functional Addressing mode)。
 
     * - Physical Addressing
-      - 诊断通信模型指：在特定通信网络中，一个节点从一个发送节点接收消息的模型(即 1-1 通信)。(Diagnostic communication model refers to: in a specific communication network, a model where one node receives messages from one sending node (i.e., 1-1 communication))
+      - 诊断通信模型指：在特定通信网络中，一个节点从一个发送节点接收消息的模型(即 1-1 通信).(Diagnostic communication model refers to: in a specific communication network, a model where one node receives messages from one sending node (i.e., 1-1 communication))
         该模型也可称为“unicast”。(This model can also be called "unicast")。
 
 
@@ -109,75 +110,76 @@ Dcm
         该值是特定于配置的，并且针对快速、中等和慢速周期性数据传输分别设有不同的值。(This value is configuration-specific and has different values for fast, medium, and slow periodic data transmission respectively)
         配置的值始终是Dcm主任务时间的整数倍。(The configured value is always an integer multiple of the Dcm main task time)
 
-简写(Abbreviations)
+简写(Abbreviation)
 -------------------------
 .. list-table::
     :widths: 15 20 25
     :header-rows: 1
+    :stub-columns: 1
 
     * - 简写(Abbreviation)
       - 全称(Full name) 
-      - 解释(Explanation)
+      - 解释(Explain)
 
     * - API
       - Application Programming Interface
-      - 接口
+      - 接口(Interface)
 
     * - CAN
       - Controller Area Network
-      - 串行通信协议
+      - 串行通信协议(Serial Communication Protocol)
 
     * - Dcm
       - Diagnostic Communication Manager
-      - 实现诊断服务的模块
+      - 实现诊断服务的模块(Module implementing diagnostic services)
 
     * - Dem
       - Diagnostic Event Manager
-      - 实现诊断事件处理的模块
+      - 实现诊断事件处理的模块(Module implementing diagnostic event processing)
 
     * - Det
       - Default Error Tracer
-      - 开发/运行时错误报错追踪模块
+      - 开发/运行时错误报错追踪模块(Development/Runtime Error Reporting and Tracing Module)
 
     * - DID
       - Data Identifier
-      - 数据ID
+      - 数据ID(Data ID)
 
     * - DSD
       - Diagnostic Service Dispatcher
-      - 诊断故障码
+      - 诊断故障码(Diagnostic Trouble Code)
 
     * - DSL
       - Diagnostic Session Layer
-      - 诊断故障码
+      - 诊断故障码(Diagnostic Trouble Code)
 
     * - DSP
       - Diagnostic Sercice Processing
-      - 诊断故障码
+      - 诊断故障码(Diagnostic Trouble Code)
 
     * - DTC
       - Diagnostic Trouble Code
-      - 诊断故障码
+      - 诊断故障码(Diagnostic Trouble Code)
 
     * - ID
       - Identifier
-      - 识别编号
+      - 识别编号(Identifier)
 
     * - LIN
       - Local Interconnect Network
-      - 局域互联网络
+      - 局域互联网络(Local Interconnect Network)
 
     * - MOST
       - Media Oriented Systems Transport
-      - 多媒体通信总线
+      - 多媒体通信总线(Media Oriented Systems Transport)
 
     * - NRC
       - Negative Response Code
-      - 负响应码
+      - 负响应码(Negative Response Code)
 
     * - OBD
       - On-Board Diagnostics
-      - 车载诊断系统
+      - 车载诊断系统(On-Board Diagnostic System)
 
     * - PDID
       - Periodic Data Identifier
@@ -185,63 +187,63 @@ Dcm
 
     * - Pdu
       - Protocol Data Unit
-      - 协议数据单元
+      - 协议数据单元(Protocol Data Unit)
 
     * - PID
       - Parameter Identifier
-      - 参数ID，用于OBD 0x01/0x02
+      - 参数ID，用于OBD 0x01/0x02(Parameter ID, used for OBD 0x01/0x02)
 
     * - RCRRP
       - Response correctly received - response pending
-      - 立即发送一帧NRC0x78 Pending回复
+      - 立即发送一帧NRC0x78 Pending回复(Immediately send a single NRC 0x78 (Pending) response)
 
     * - RID
       - Routine Identifier
-      - 例程ID
+      - 例程ID(Routine ID)
 
     * - ROE
       - ResponseOnEvent
-      - 根据事件做诊断响应，用于UDS 0x86
+      - 根据事件做诊断响应，用于UDS 0x86(Diagnostic response based on events, used for UDS 0x86)
 
     * - RTE
       - Runtime Environment
-      - 介于SWC和BSW间的虚拟总线环境
+      - 介于SWC和BSW间的虚拟总线环境(Virtual bus environment between SWC and BSW)
 
     * - SID
       - Service Identifier
-      - 服务ID
+      - 服务ID(Service ID)
 
     * - SW-C
       - Software-Component
-      - 应用设计单元模块
+      - 应用设计单元模块(Application Design Unit Module)
 
     * - TP
       - Transport Protocol
-      - TP数据传输协议
+      - TP数据传输协议(TP Data Transmission Protocol)
 
     * - UDS
       - Unified diagnostic services
-      - 诊断服务的标准
+      - 诊断服务的标准(Standard for diagnostic services)
 
     * - CS
       - Client-Server
-      - 客户端-服务端的RTE通信方式，以调用函数接口的方式进行通信
+      - 客户端-服务端的RTE通信方式，以调用函数接口的方式进行通信(Client-Server RTE communication mode, in which communication is performed by calling function interfaces)
 
     * - SR
       - Sender-Receiver
-      - 发送方-接收方的RTE通信方式，以数据传递的方式进行通信
+      - 发送方-接收方的RTE通信方式，以数据传递的方式进行通信(Sender-Receiver RTE communication mode, in which communication is performed by data transfer)
 
     * - CanTp
       - CAN Transport Layer
-      - CAN传输模块
+      - CAN传输模块(CAN Transport Module)
 
     * - DoIP
       - Diagnostic Over IP
-      - 以太网传输模块
+      - 以太网传输模块(Ethernet Transport Module)
 
     * - PduR
       - Pdu Router
-      - Pdu路由模块
+      - Pdu路由模块(Pdu Router Module)
 
 简介(Introduction)
 ========================

@@ -78,9 +78,10 @@ PduR
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - on-the-fly gatewaying
      - 网关能力：在两个TP模块之间进行路由，在接收到所有数据之前(当达到指定阈值时)开始转发数据。(Gateway capability: Routes between two TP modules and starts forwarding data before all data is received (when the specified threshold is reached).)
@@ -97,17 +98,18 @@ PduR
    * - FIFO buffering
      - Buffer策略：队列深度大于1，采用First in first out(Buffer strategy: Queue depth greater than 1, using First In First Out)
 
-简写(Abbreviations)
+简写(Abbreviation)
 ------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - <SrcLo>
      - Lower layer communication interface module acting as a source of the I-PDU

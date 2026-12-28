@@ -1,4 +1,4 @@
-====================
+﻿====================
 CanTsyn
 ====================
 
@@ -34,8 +34,8 @@ CanTsyn
    * - 2026/01/15
      - caihong.liu
      - V1.1
-     - 增加
-     - 补充3.0版本特性描述
+     - 增加(Add)
+     - 补充3.0版本特性描述(Add the feature description of version 3.0)
 
 参考文档(References)
 --------------------------------------------------------------------------------------------------------
@@ -62,17 +62,17 @@ CanTsyn
 ====================================================================
 
 
-术语(Terms)
+术语(Term)
 --------------------------------------------------------------------------------------------------------
 
-.. :align: center   表格内容居中(Table contents are centered)
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Global Time Domain
      - 全局时间域(Global Time Domain)
@@ -90,48 +90,49 @@ CanTsyn
      - 后续消息(Subsequent Message)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - <Bus>TSyn
      - A bus specific Time Synchronization module
-     - 特定总线时间同步模块
+     - 特定总线时间同步模块(Bus-specific time synchronization module)
 
    * - CanTSyn
      - Time Synchronization module for CAN
-     - CAN 时间同步模块
+     - CAN 时间同步模块(CAN Time Synchronization Module)
 
    * - CRC
      - Cyclic Redundancy Checksum
-     - 循环冗余检验
+     - 循环冗余检验(Cyclic Redundancy Check)
 
    * - DET
      - Default Error Tracer
-     - 默认错误跟踪器
+     - 默认错误跟踪器(Default Error Tracer)
 
    * - DLC
      - Data Length Code
-     - 数据长度代码
+     - 数据长度代码(Data Length Code)
 
    * - StbM
      - Synchronized Time-Base Manager
-     - 同步的时间基管理
+     - 同步的时间基管理(Synchronized Time Base Manager)
 
    * - TS
      - Time Slave
-     - 时间从属
+     - 时间从属(Time Slave)
 
    * - Timesync
      - Time Synchronization
-     - 时间同步
+     - 时间同步(Time Synchronization)
 
 简介(Introduction)
 ===================================================

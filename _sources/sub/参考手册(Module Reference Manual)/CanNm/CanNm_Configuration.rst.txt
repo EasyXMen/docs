@@ -1,10 +1,10 @@
-配置(Configuration)
+﻿配置(Configuration)
 ===============================
 
 基础配置(Basic Configuration)
 --------------------------------
 
-- CanNmGlobalConfig需要配置CanNmMainFunctionPeriod，单位为毫秒(ms)。作为CanNm主函数的运行周期，所有的计时器都在每次主函数中递减一次。
+- CanNmGlobalConfig需要配置CanNmMainFunctionPeriod，单位为毫秒(ms).作为CanNm主函数的运行周期，所有的计时器都在每次主函数中递减一次。
 
   The CanNmGlobalConfig requires configuration of the CanNmMainFunctionPeriod in milliseconds (ms). This period defines the execution cycle of the CanNm main function, during which all managed timers are decremented once.
 
@@ -125,7 +125,7 @@ The fast transmission mechanism first requires configuring CanNmImmediateNmTrans
    
    (CanNmChannelConfig load reduction)
 
-车辆唤醒 Vehicle Wake-up
+车辆唤醒 (Vehicle Wake-up)
 ------------------------------------------
 
 车辆唤醒功能是通过在接收到的网络管理报文中检测UserData字段中指定bit触发。

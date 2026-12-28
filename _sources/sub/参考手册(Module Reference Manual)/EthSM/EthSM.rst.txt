@@ -1,4 +1,4 @@
-====================
+﻿====================
 EthSM
 ====================
 
@@ -48,23 +48,17 @@ EthSM
      - AUTOSAR_CP_SWS_EthernetStateManager.pdf
      - R23-11
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
 
-术语 Terms
-----------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
-
- None
-
-
-简写 Abbreviations
+简写(Abbreviation)
 ----------------------------------------------------------
 
 .. list-table::
    :widths: 10 20
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)

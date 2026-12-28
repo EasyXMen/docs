@@ -1,4 +1,4 @@
-====================
+﻿====================
 KeyM
 ====================
 
@@ -59,21 +59,21 @@ KeyM
 
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================
 
 
-术语 Terms
+术语(Term)
 ------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
-   :header-rows: 2
+   :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Callback
      - 在本文档中，术语 “callback” 用于API services，其旨在向其他BSW modules发送通知。(For the purpose of this file, the term "callback" is used for API services, which are intended for sending notifications to other BSW modules.)
@@ -82,39 +82,40 @@ KeyM
    * - Class
      - Class代表一组具有相似电气特性的信号。(Class represents a group of signals with similar electrical characteristics.)
    * - Client / Server communication
-     - 本定义摘录自[9]：客户端 - 服务器(Client-server)通信涉及两个实体，即作为service 请求方(或使用者)的client，以及提供service的server。client发起通信，请求server执行某项service，必要时会传输一个参数集(parameter set)。以RTE形式存在的server，会等待来自client的传入通信请求，执行所请求的service，并将响应(response)发送至client的请求。因此，通过通信的发起方向，可对AUTOSAR软件组件(AUTOSAR Software Component)是client还是server进行分类。(This definition is excerpted from [9]: Client-server communication involves two entities, i.e., the client as the service requester (or user), and the server providing services.) The client initiates communication to request the server to execute some service, and also, where necessary, transmits a parameter set. The server in the form of RTE waits for the inward transmission communication requests from client, executes the requested service, and sends response to the client's request. Therefore, classify whether the AUTOSAR Software Component is a client or a server by the initiation direction of communication.
+     - 本定义摘录自[9]：客户端 - 服务器(Client-server)通信涉及两个实体，即作为service 请求方(或使用者)的client，以及提供service的server。client发起通信，请求server执行某项service，必要时会传输一个参数集(parameter set).以RTE形式存在的server，会等待来自client的传入通信请求，执行所请求的service，并将响应(response)发送至client的请求。因此，通过通信的发起方向，可对AUTOSAR软件组件(AUTOSAR Software Component)是client还是server进行分类。(This definition is excerpted from [9]: Client-server communication involves two entities, i.e., the client as the service requester (or user), and the server providing services.) The client initiates communication to request the server to execute some service, and also, where necessary, transmits a parameter set. The server in the form of RTE waits for the inward transmission communication requests from client, executes the requested service, and sends response to the client's request. Therefore, classify whether the AUTOSAR Software Component is a client or a server by the initiation direction of communication.
 
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - KeyM
      - Key Manager
-     - 密钥管理器
+     - 密钥管理器(Key Manager)
    * - PKI
      - Public Key Infrastructure
-     - 公钥基础设施
+     - 公钥基础设施(Public Key Infrastructure)
    * - CSR
      - Certificate Signing Request
-     - 证书签名请求
+     - 证书签名请求(Certificate Signing Request)
    * - CSM
      - Crypto Service Manager
-     - 加密服务管理器
+     - 加密服务管理器(Crypto Service Manager)
    * - CRL
      - Certificate Revocation List
-     - 证书吊销列表
+     - 证书吊销列表(Certificate Revocation List)
    * - CA
      - Certificate Authority
-     - 证书认证
+     - 证书认证(Certificate Authentication)
    * - OID
      - Object Identifier
      - 一个字节长度的数组用于识别一个或者一组证书元素.(An array of byte length is used for identifying one or a set of certificate elements)
@@ -135,6 +136,8 @@ The functions of keys and certificates account for a large proportion in encrypt
    KeyM模块架构图(KeyM module architecture figure).
 
 如图 :ref:`KeyM_fig_Architecture` 所示，KeyM模块处于AUTOSAR架构中的服务层。
+
+As shown in the figure :ref:`KeyM_fig_Architecture`, the KeyM module is located in the Service Layer of the AUTOSAR architecture.
 
 功能描述 Functional Description
 ====================================================

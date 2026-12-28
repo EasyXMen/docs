@@ -1,4 +1,4 @@
-==========================================
+﻿==========================================
 iRte
 ==========================================
 
@@ -92,17 +92,18 @@ iRte
      - R23-11
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ==========================================================
 
-术语 Terms
+术语(Term)
 ----------------------------------------------------------------------------------------------------
 .. list-table::
    :widths: 25 35
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Term)(Term)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - BswSchduleEntity
      - Bsw模块调度实体(Bsw module scheduling entity)
@@ -120,55 +121,56 @@ iRte
        AutoStart OsTask with prefix "iSoft_Auto", created by RTE automatically
 
 
-简写 Abbreviations
+简写(Abbreviation)
 ----------------------------------------------------------------------------------------------------
 .. list-table::
    :widths: 10 30 20
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - iRTE
      - i-Soft Runtime Environment
-     - 普华基础模块运行时环境
+     - 普华基础模块运行时环境(Puhua basic module run-time environment)
 
    * - BSW
      - Basic Software
-     - 基础软件
+     - 基础软件(Basic Software)
 
    * - BSWMD
      - Basic Software Module Description
-     - 基础软件模块描述
+     - 基础软件模块描述(BSW Module Description)
 
    * - ECU
      - Electronic Control Unit
-     - 电子控制单元
+     - 电子控制单元(Electronic Control Unit)
 
    * - AUTOSAR
      - Automotive Open System Architecture
-     - 汽车开放系统架构
+     - 汽车开放系统架构(AUTomotive Open System ARchitecture)
 
    * - C/S
      - Client-server communication
-     - 客户端服务器通信
+     - 客户端服务器通信(Client-Server Communication)
 
    * - ECUC
      - AUTOSAR ECU Configuration
-     - AUTOSAR ECU配置
+     - AUTOSAR ECU配置(AUTOSAR ECU Configuration)
 
    * - IOC
      - Inter-OsApplication Communication
-     - 跨Os应用通信
+     - 跨Os应用通信(Inter-OS-Application Communication)
 
    * - API
      - Application Programming Interface
-     - 应用程序编程接口
+     - 应用程序编程接口(Application Programming Interface)
 
    * - SchM
      - Schedule Manager
-     - 调度管理
+     - 调度管理(Schedule Management)
 
 简介 Introduction
 ==========================================================
@@ -507,18 +509,18 @@ None.
 
 .. _idevelop_flow:
 
-工具开发流程概述
-----------------------
-- 完成除OS和iRTE之外的所有BSW模块配置；
-- 补充必要的OS信息如OS核数；
-- 更新全部BSW模块的模块描述文件(包括iRTE本身的模块描述文件)；
-- 手动进行iRTE、OS配置或通过iRTE-OS同步功能自动生成推荐Demo配置（iRTE模块和OS模块）；
-- 如果选用了iRTE-OS同步功能，需要基于自动生成的推荐OS、iRTE Demo配置，结合使用场景进行调整适配；
-- 先生成iRTE代码，后生成OS代码（全工程生成顺序为其它BSW→iRTE→OS）；
+工具开发流程概述 Tool Development Process Overview
+--------------------------------------------------
+- 完成除OS和iRTE之外的所有BSW模块配置(Complete the configuration of all BSW modules except OS and iRTE);
+- 补充必要的OS信息如OS核数(Supplement the necessary OS information, such as the number of OS cores);
+- 更新全部BSW模块的模块描述文件(包括iRTE本身的模块描述文件)(Update the module description files of all BSW modules, including that of iRTE itself);
+- 手动进行iRTE、OS配置或通过iRTE-OS同步功能自动生成推荐Demo配置（iRTE模块和OS模块）(Configure iRTE and OS manually, or automatically generate the recommended demo configuration (iRTE module and OS module) through the iRTE-OS synchronization function);
+- 如果选用了iRTE-OS同步功能，需要基于自动生成的推荐OS、iRTE Demo配置，结合使用场景进行调整适配(If the iRTE-OS synchronization function is selected, the automatically generated recommended OS and iRTE demo configuration must be adjusted and adapted to the usage scenario);
+- 先生成iRTE代码，后生成OS代码（全工程生成顺序为其它BSW→iRTE→OS）(Generate the iRTE code first and then the OS code; the generation order of the whole project is other BSW → iRTE → OS);
 
 
-Bswmd文件更新
-----------------------
+Bswmd文件更新 Bswmd File Update
+-------------------------------
 基于BSW模块的设计，工具可更新全部或单个描述文件用来模块的设计，工具可更新全部或单个描述文件用来模块的设计，工具可更新全部或单个描述文件用来BSW模块在接口层面、 BswEntity调度的需求 ，内存映射信息。
 
 Based on the BSW module design, the tool can update all or one description file for module design; update all or one description file for module design; update all or one description file for interface level, BswEntity scheduling requirements, and memory mapping information of the BSW module.

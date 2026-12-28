@@ -1,4 +1,4 @@
-=========================================
+﻿=========================================
 Rte
 =========================================
 
@@ -90,14 +90,15 @@ Rte
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 ----------------
 .. list-table::
    :widths: 25 35
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - RunnableEntity
      - SWC运行实体(SWC runnable entity)
@@ -155,60 +156,61 @@ Rte
 
  
 
-简写(Abbreviations)
+简写(Abbreviation)
 --------------------------
 .. list-table::
    :widths: 15 25 20
    :header-rows: 1
+   :stub-columns: 1
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
    * - RTE
      - Runtime Environment
-     - 运行时环境
+     - 运行时环境(Run-Time Environment)
    * - SWC
      - Software Component
-     - 软件组件
+     - 软件组件(Software Component)
    * - BSW
      - Basic Software
-     - 基础软件
+     - 基础软件(Basic Software)
    * - BSWMD
      - Basic Software Module Description
-     - 基础软件模块描述
+     - 基础软件模块描述(BSW Module Description)
    * - COM
      - Communication
-     - 通信
+     - 通信(Communication)
    * - ECU
      - Electronic Control Unit
-     - 电子控制单元
+     - 电子控制单元(Electronic Control Unit)
    * - AUTOSAR
      - Automotive Open System Architecture
-     - 汽车开放系统架构
+     - 汽车开放系统架构(AUTomotive Open System ARchitecture)
    * - C/S
      - Client-server communication
-     - 客户端服务器通信
+     - 客户端服务器通信(Client-Server Communication)
    * - ECUC
      - AUTOSAR ECU Configuration
-     - AUTOSAR ECU配置
+     - AUTOSAR ECU配置(AUTOSAR ECU Configuration)
    * - IOC
      - Inter-OsApplication Communication
-     - 跨Os应用通信
+     - 跨Os应用通信(Inter-OS-Application Communication)
    * - S/R
      - Sender-receiver communication
-     - 发送方接收方通信
+     - 发送方接收方通信(Sender-Receiver Communication)
    * - VFB
      - Virtual Function Bus
-     - 虚拟功能总线
+     - 虚拟功能总线(Virtual Function Bus)
    * - API
      - Application Programming Interface
-     - 应用程序编程接口
+     - 应用程序编程接口(Application Programming Interface)
    * - NVM
      - Non-volatile Memory Manager 
-     - 非易失性存储管理
+     - 非易失性存储管理(Non-Volatile Memory Management)
    * - SchM
      - Schedule Manager
-     - 调度管理
+     - 调度管理(Schedule Management)
 
 简介(Introduction)
 ==============================

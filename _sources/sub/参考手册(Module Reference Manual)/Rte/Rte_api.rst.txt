@@ -1,4 +1,4 @@
-接口描述(Interface Description)
+﻿接口描述(Interface Description)
 =====================================
      
 Rte生命周期(Rte Lifecycle)
@@ -95,7 +95,7 @@ RTE generates APIs by default. Rte_Stop releases system and communication resour
      - RTE资源释放失败(RTE resource release failed)
               
 
-CallBack回调
+CallBack回调(CallBack)
 -------------------------------------
 
 Rte_COMCbk_<sn>

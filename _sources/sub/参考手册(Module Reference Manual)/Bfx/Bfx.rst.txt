@@ -1,4 +1,4 @@
-===================
+﻿===================
 Bfx
 ===================
 
@@ -50,31 +50,26 @@ Bfx
 ========================================
 
 
-术语(Terms)
------------------
-
-None
-
-
-简写(Abbreviations)
+简写(Abbreviation)
 ---------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
-     - 英文全称(Full English name)
-     - 中文解释(Chinese explanation)
+     - 全称(Full name)
+     - 解释(Explain)
 
    * - Bfx
      - Bitfield functions for fixed point
-     - 定点数bit操作
+     - 定点数bit操作(Bit operations on fixed-point numbers)
 
    * - DET
      - Default Error Tracer
-     - 默认错误追踪
+     - 默认错误追踪(Default Error Tracing)
 
 简介(Introduction)
 =======================

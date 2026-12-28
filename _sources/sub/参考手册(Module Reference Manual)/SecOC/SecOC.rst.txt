@@ -1,4 +1,4 @@
-====================
+﻿====================
 SecOC
 ====================
 
@@ -65,21 +65,21 @@ SecOC
      - R23-11  
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ====================================================================
 
 
-术语 Terms
+术语(Term)
 --------------------------------------------------------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Authentic I-PDU
      - 真实 I-PDU 是任意的 AUTOSAR I-PDU，其内容在网络传输过程中通过安全 I-PDU 进行保护。安全内容包括完整的 I-PDU 或 I-PDU 的一部分。(A Real I-PDU is an arbitrary AUTOSAR I-PDU whose content is protected by a secure I-PDU during network transmission.) The security content includes all or part of I-PDU.
@@ -97,33 +97,34 @@ SecOC
      - 安全 I-PDU 是一种 AUTOSAR I-PDU，它包含真实 I-PDU 的有效负载并辅以额外的身份验证信息。(Secure I-PDU is a kind of AUTOSAR I-PDU that contains the payload of real I-PDU and comes with additional authentication information.)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 --------------------------------------------------------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - CSM
      - The AUTOSAR Crypto Service Manager
-     - AUTOSAR 加密服务管理器
+     - AUTOSAR 加密服务管理器(AUTOSAR Crypto Service Manager)
 
    * - SecOC
      - Secure Onboard Communication
-     - 安全机载通信
+     - 安全机载通信(Secure Onboard Communication)
   
    * - MAC
      - Message Authentication Code
-     - 信息认证码
+     - 信息认证码(Message Authentication Code)
 
    * - FV
      - Freshness Value
-     - 新鲜度值
+     - 新鲜度值(Freshness Value)
 
 简介 Introduction
 ==================================
@@ -846,8 +847,8 @@ Collection配置 Configuration of Collection
 
    SecOCCollection.
 
-SecOC Cluster配置
-----------------------
+SecOC Cluster配置(SecOC Cluster Configuration)
+----------------------------------------------
 
 Rx Pdu与Tx Pdu具有相同的配置SecOCClusterKeyID，分别关联各自的Key ID（秘钥标识符，用于表示自身所属的SecOC Cluster）。
 
@@ -861,3 +862,5 @@ Rx Pdu与Tx Pdu具有相同的配置SecOCClusterKeyID，分别关联各自的Key
 - 1: SecOCClusterKeyID用于标识Tx/Rx PDU所属的SecOC Cluster，
 
   SecOCRxAuthServiceConfigRef选择CsmJob之后，与CsmJob关联的KeyId会自动填充到SecOCClusterKeyID
+
+  SecOCClusterKeyID identifies the SecOC Cluster to which the Tx/Rx PDU belongs. After SecOCRxAuthServiceConfigRef selects a CsmJob, the KeyId associated with the CsmJob is automatically filled into SecOCClusterKeyID.

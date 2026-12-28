@@ -1,4 +1,4 @@
-===================
+﻿===================
 IpduM
 ===================
 
@@ -53,21 +53,21 @@ IpduM
      - R23-11 
 
 
-术语与简写 Terms and Abbreviations
+术语与简写(Terms and Abbreviations)
 ==============================================================
 
 
-术语 Terms
+术语(Term)
 ------------------------------------------------------
-.. :align: center   表格内容居中(Table contents are centered)
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
-   * - 术语(Terms)
-     - 解释(Explanation)
+   * - 术语(Term)
+     - 解释(Explain)
 
    * - Container PDU
      - 包含N个I-PDU(Contained I-PDU)及其各自Header的PDU(A PDU that contains N I-PDUs (Contained I-PDUs) and their respective Headers)
@@ -79,30 +79,31 @@ IpduM
      - 它一般包含一个动态部分与一个静态部分,分别由不同的COM I-PDU来实例化(It generally consists of a dynamic part and a static part, which are instantiated by different COM I-PDUs respectively)
 
 
-简写 Abbreviations
+简写(Abbreviation)
 ------------------------------------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - I-PDU
      - Interaction Layer Protocol Data Unit
-     - 交互层协议数据单元
+     - 交互层协议数据单元(Interaction Layer Protocol Data Unit)
    * - DET
      - Default Error Tracer
-     - 开发错误检测
+     - 开发错误检测(Development Error Detection)
    * - IpduM
      - I-PDU Multiplexer
-     - I-PDU复用
+     - I-PDU复用(I-PDU Multiplexing)
    * - SF
      - selector field
-     - IpduMSelectorField选择字段
+     - IpduMSelectorField选择字段(IpduMSelectorField selection field)
 
 简介 Introduction
 ===============================

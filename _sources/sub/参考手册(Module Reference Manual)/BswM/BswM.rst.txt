@@ -1,4 +1,4 @@
-===================
+﻿===================
 BswM
 ===================
 
@@ -68,17 +68,17 @@ BswM
 ============================================
 
 
-术语(Terms)
+术语(Term)
 --------------------
-   .. :align: center   表格内容居中
 
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    
    * - BSW Mode
@@ -97,33 +97,34 @@ BswM
              
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 ------------------------
 
 .. list-table::
    :widths: 10 20 30
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - BSW
      - Basic Software
-     - 基础软件
+     - 基础软件(Basic Software)
 
    * - BswM
      - BSW Mode Manager
-     - BSW 模式管理器
+     - BSW 模式管理器(BSW Mode Manager)
   
    * - ECU
      - Electrical Control Unit
-     - 电子控制单元
+     - 电子控制单元(Electronic Control Unit)
 
    * - RTE
      - Real Time Environment
-     - 运行时环境
+     - 运行时环境(Run-Time Environment)
 
 简介(Introduction)
 ===========================
@@ -627,7 +628,7 @@ The first step is to define the operational logic. For instance, to control a li
   
    In BswMModeCondition, configure the equation for BswMLogicalExpression:
      
-   - 通过配置BswMConditionType选择等式两边比较类型，(对于 BSWM_EQUALS 和 BSWM_EQUALS_NOT，通过 BswMConditionMode 引用的 BswMModeRequestPort端口与在BswMConditionValue中配置的值进行相等或不相等的比较。对于 BSWM_EVENT_IS_SET 和 BSWM_EVENT_IS_CLEARED，通过 BswMConditionMode 引用的 BswMEventRequestPort 端口被检查是否已设置或清除(未设置)。
+   - 通过配置BswMConditionType选择等式两边比较类型，(对于 BSWM_EQUALS 和 BSWM_EQUALS_NOT，通过 BswMConditionMode 引用的 BswMModeRequestPort端口与在BswMConditionValue中配置的值进行相等或不相等的比较。对于 BSWM_EVENT_IS_SET 和 BSWM_EVENT_IS_CLEARED，通过 BswMConditionMode 引用的 BswMEventRequestPort 端口被检查是否已设置或清除(未设置).
 
      Configure BswMConditionType to select the comparison type: for BSWM_EQUALS and BSWM_EQUALS_NOT, this means comparing the BswMModeRequestPort referenced by BswMConditionMode for equality or inequality with the value in BswMConditionValue; whereas for BSWM_EVENT_IS_SET and BSWM_EVENT_IS_CLEARED, it means checking whether the BswMEventRequestPort referenced by BswMConditionMode is set or cleared (not set).
 
@@ -682,7 +683,7 @@ The first step is to define the operational logic. For instance, to control a li
 
    Configure the left-side value of the equation, which can be BswMEventRequestPort or BswMModeRequestPort.
 
-   - 通过配置BswMRequestProcessing决定模式请求的处理方式(延迟或立即)。
+   - 通过配置BswMRequestProcessing决定模式请求的处理方式(延迟或立即).
 
      Determine the processing method of mode requests (delayed or immediate) by configuring BswMRequestProcessing.
 
@@ -714,7 +715,7 @@ The first step is to define the operational logic. For instance, to control a li
 
    Configure the action list to be executed. In the tool, configure BswMModeControl->BswMActionList (used by BswMRule)
 
-   - 通过配置BswMActionListExecution选择动作类型(触发执行或条件执行)。
+   - 通过配置BswMActionListExecution选择动作类型(触发执行或条件执行).
 
      Select the action type (trigger execution or conditional execution) by configuring BswMActionListExecution.
 

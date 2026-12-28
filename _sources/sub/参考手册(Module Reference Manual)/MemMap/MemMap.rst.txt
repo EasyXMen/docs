@@ -1,4 +1,4 @@
-===================
+﻿===================
 MemMap
 ===================
 
@@ -58,15 +58,16 @@ MemMap
 术语与简写(Terms and Abbreviations)
 ========================================
 
-术语(Terms)
+术语(Term)
 ---------------------------------------
 
 .. list-table::
    :widths: 10 40
    :header-rows: 1
+   :stub-columns: 1
 
    * - 术语(Term)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - 内存映射(Memory Mapping)
      - 代码和数据映射到特定内存段的机制(A mechanism for mapping code and data to specific memory segments)
@@ -90,21 +91,22 @@ MemMap
      - 对未使用"工具配置映射","名称推导映射"和"手动映射"的MEMORY-SECTION,使用其引用的SW-ADDR-METHOD的映射规则。SW-ADDR-METHOD只能通过工具配置映射,工具会为默认的SW-ADDR-METHOD创建映射规则,自定义的SW-ADDR-METHOD则需要用户通过配置工具映射(For MEMORY-SECTIONs that do not use "Tool Configuration Mapping", "Name Derivation Mapping" and "Manual Mapping", the mapping rules of the referenced SW-ADDR-METHOD are used. SW-ADDR-METHOD can only be mapped through tool configuration. The tool will create mapping rules for the default SW-ADDR-METHOD, while custom SW-ADDR-METHODs require users to map through the configuration tool)
 
 
-简写(Abbreviations)
+简写(Abbreviation)
 ----------------------------
 
 .. list-table::
    :widths: 15 20 25
    :header-rows: 1
+   :stub-columns: 1
 
 
    * - 简写(Abbreviation)
      - 全称(Full name)
-     - 解释(Explanation)
+     - 解释(Explain)
 
    * - MAKW
      - Memory Allocation Key Word
-     - 内存映射关键字
+     - 内存映射关键字(Memory Allocation Key Word)
 
 
 简介(Introduction)
